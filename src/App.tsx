@@ -1,5 +1,6 @@
 import { href, useRoute } from "./router";
 import { HomePage } from "./pages/HomePage";
+import { SetPage } from "./pages/SetPage";
 
 export function App() {
   const route = useRoute();
@@ -19,7 +20,7 @@ export function App() {
         </nav>
       </header>
       <main className="content">
-        <HomePage />
+        {route.page === "set" ? <SetPage setId={route.setId} /> : <HomePage />}
       </main>
     </div>
   );

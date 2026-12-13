@@ -23,3 +23,9 @@ branch and prints the Markdown links.
   on the phone. Routes use the URL hash, so Pages needs no rewrites.
 - **React + Vite + TypeScript**, plain CSS with colour tokens (light and dark).
   Few dependencies, so the app stays easy to change for an agent.
+- **Exercise sets are JSON files in `sets/`.** They are bundled at build
+  time and checked by a unit test, so a bad set fails CI, not the page.
+- **Exercise types are plugins** (`src/exercises/`). A type is a schema, a
+  view and a list of its Dutch text. The views use shared components
+  (`ChoiceList`, `TextAnswer`, `Feedback`), so every type looks and behaves
+  the same. To add a type, write one file and list it in `registry.ts`.
