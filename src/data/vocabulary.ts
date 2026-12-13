@@ -30,6 +30,8 @@ export function forms(word: string): string[] {
   const result = new Set([word]);
   // Nouns: plural and diminutive. Adjectives: -e, comparative, superlative.
   for (const ending of ["en", "s", "'s", "e", "er", "ste", "je", "tje"]) result.add(word + ending);
+  // volwassene → volwassenen
+  if (word.endsWith("e")) result.add(word + "n");
   // groot → grote, duur → dure: a double vowel becomes single before -e(n).
   const long = word.match(/^(.*)(aa|ee|oo|uu)([^aeiou])$/);
   if (long) for (const ending of ["e", "en", "er"]) result.add(long[1] + long[2][0] + long[3] + ending);

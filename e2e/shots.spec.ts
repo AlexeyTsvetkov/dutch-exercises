@@ -87,3 +87,16 @@ test.describe("results on a phone, dark", () => {
     await shot(page, "results-phone-dark");
   });
 });
+
+test("reading with a glossary", async ({ page }) => {
+  await page.goto("/#/set/reading-02");
+  await page.getByRole("button", { name: "Volgende week dinsdag." }).click();
+  await shot(page, "reading-glossary");
+});
+
+test("sentence translation", async ({ page }) => {
+  await page.goto("/#/set/translate-01");
+  await page.getByRole("textbox").fill("Ik heb morgen een afspraak bij de tandarts");
+  await page.keyboard.press("Enter");
+  await shot(page, "translate");
+});

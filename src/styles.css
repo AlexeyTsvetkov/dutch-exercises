@@ -586,6 +586,10 @@ input {
   font-size: 14px;
 }
 
+.glossary-label {
+  color: var(--muted);
+}
+
 .glossary div {
   display: flex;
   gap: 6px;

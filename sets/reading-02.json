@@ -1,0 +1,87 @@
+{
+  "id": "reading-02",
+  "title": "Reading: an e-mail about a meeting",
+  "description": "An e-mail from a colleague: day, time, and what to do.",
+  "created": "2026-12-13",
+  "tags": [
+    "reading",
+    "exam"
+  ],
+  "newWords": [
+    "e-mail",
+    "Linda"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "reading",
+      "label": "E-mail",
+      "title": "Vergadering",
+      "timeLimitMinutes": 4,
+      "glossary": {
+        "beste": "dear (informal)",
+        "om half tien": "at half past nine"
+      },
+      "text": "Beste collega's,\n\nVolgende week donderdag hebben wij een vergadering over het nieuwe programma. De vergadering begint om half tien en duurt ongeveer een uur. Wij zitten in de grote kamer naast de keuken.\n\nKunt u niet komen? Stuur mij dan uiterlijk dinsdag een bericht. Neem ook het document mee. U krijgt het morgen per e-mail.\n\nMet vriendelijke groet,\nLinda de Vries",
+      "questions": [
+        {
+          "id": "1",
+          "question": "Wanneer is de vergadering?",
+          "options": [
+            "Volgende week dinsdag.",
+            "Volgende week donderdag.",
+            "Morgen."
+          ],
+          "answer": "Volgende week donderdag.",
+          "words": [
+            "donderdag",
+            "dinsdag"
+          ],
+          "explanation": "dinsdag = Tuesday, donderdag = Thursday. Dinsdag is the deadline for the message."
+        },
+        {
+          "id": "2",
+          "question": "Hoe lang duurt de vergadering?",
+          "options": [
+            "Een half uur.",
+            "Ongeveer een uur.",
+            "Tot half tien."
+          ],
+          "answer": "Ongeveer een uur.",
+          "words": [
+            "duren",
+            "ongeveer"
+          ]
+        },
+        {
+          "id": "3",
+          "question": "U kunt niet komen. Wat doet u?",
+          "options": [
+            "U belt Linda op donderdag.",
+            "U stuurt Linda uiterlijk dinsdag een bericht.",
+            "U stuurt Linda morgen het document."
+          ],
+          "answer": "U stuurt Linda uiterlijk dinsdag een bericht.",
+          "words": [
+            "uiterlijk",
+            "sturen"
+          ]
+        },
+        {
+          "id": "4",
+          "question": "Wat moet u meenemen naar de vergadering?",
+          "options": [
+            "Het document.",
+            "Uw telefoon.",
+            "Koffie."
+          ],
+          "answer": "Het document.",
+          "words": [
+            "meenemen"
+          ],
+          "explanation": "*Neem ook het document mee*: **meenemen**, the particle **mee** is at the end."
+        }
+      ]
+    }
+  ]
+}
