@@ -105,6 +105,11 @@ For "which word does not fit", use `choice` with the words as options and
 - **Grammar only from the plan's current phase**, and no idioms where the
   English uses another verb.
 - About 5–15 answers a set: one sitting of 5–10 minutes.
+- **Each exercise stands alone.** The *Vandaag* page mixes exercises from
+  all sets (`src/data/today.ts`): words that are due again, weak words and
+  the least practised skill, about 10 minutes. So an exercise must make
+  sense without the exercises around it, and its `words` decide when it is
+  picked.
 
 ### Audio
 

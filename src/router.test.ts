@@ -7,6 +7,8 @@ describe("router", () => {
     expect(parseRoute("#/results")).toEqual({ page: "results" });
     expect(parseRoute("#/set/reading-01")).toEqual({ page: "set", setId: "reading-01" });
     expect(parseRoute("#/nonsense")).toEqual({ page: "home" });
+    expect(parseRoute("#/sets")).toEqual({ page: "library" });
+    expect(parseRoute("#/today")).toEqual({ page: "today" });
   });
 
   it("round-trips set ids", () => {

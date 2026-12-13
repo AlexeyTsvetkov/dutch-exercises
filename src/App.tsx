@@ -1,7 +1,14 @@
-import { href, useRoute } from "./router";
-import { HomePage } from "./pages/HomePage";
+import { href, useRoute, type Route } from "./router";
+import { LibraryPage } from "./pages/LibraryPage";
 import { ResultsPage } from "./pages/ResultsPage";
 import { SetPage } from "./pages/SetPage";
+import { TodayPage, TodayPlayPage } from "./pages/TodayPage";
+
+const nav: { label: string; route: Route; active: Route["page"][] }[] = [
+  { label: "Vandaag", route: { page: "home" }, active: ["home", "today"] },
+  { label: "Oefeningen", route: { page: "library" }, active: ["library", "set"] },
+  { label: "Resultaten", route: { page: "results" }, active: ["results"] },
+];
 
 export function App() {
   const route = useRoute();
@@ -12,18 +19,19 @@ export function App() {
           Oefenen
         </a>
         <nav className="nav">
-          <a href={href({ page: "home" })} aria-current={route.page !== "results" ? "page" : undefined}>
-            Oefeningen
-          </a>
-          <a href={href({ page: "results" })} aria-current={route.page === "results" ? "page" : undefined}>
-            Resultaten
-          </a>
+          {nav.map((item) => (
+            <a key={item.label} href={href(item.route)} aria-current={item.active.includes(route.page) ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))}
         </nav>
       </header>
       <main className="content">
+        {route.page === "home" && <TodayPage />}
+        {route.page === "today" && <TodayPlayPage />}
+        {route.page === "library" && <LibraryPage />}
         {route.page === "set" && <SetPage setId={route.setId} />}
         {route.page === "results" && <ResultsPage />}
-        {route.page === "home" && <HomePage />}
       </main>
     </div>
   );

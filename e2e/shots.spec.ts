@@ -9,7 +9,7 @@ async function shot(page: Page, name: string) {
 test.use({ viewport: { width: 900, height: 640 } });
 
 test("home", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/sets");
   await shot(page, "home");
 });
 
@@ -76,8 +76,13 @@ test.describe("results", () => {
     await line.screenshot({ path: "shots/word-growth.png" });
   });
 
-  test("home with scores", async ({ page }) => {
+  test("today", async ({ page }) => {
     await page.goto("/");
+    await shot(page, "today");
+  });
+
+  test("home with scores", async ({ page }) => {
+    await page.goto("/#/sets");
     await shot(page, "home-scores");
   });
 });

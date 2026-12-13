@@ -7,7 +7,7 @@ import { useAttempts } from "../data/store";
 import { getKind } from "../exercises/registry";
 import { href } from "../router";
 
-export function HomePage() {
+export function LibraryPage() {
   const { sets, errors } = library;
   const last = lastBySet(useAttempts());
   const groups = skills

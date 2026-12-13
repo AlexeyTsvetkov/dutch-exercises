@@ -1,4 +1,3 @@
-import { href } from "../router";
 import { Button } from "./Button";
 import { RichText } from "./RichText";
 import type { AttemptExercise } from "../data/attempts";
@@ -7,9 +6,11 @@ import { scored } from "../exercises/types";
 interface Props {
   results: AttemptExercise[];
   onRestart(): void;
+  /** Where the secondary button goes. */
+  back: { label: string; href: string };
 }
 
-export function Summary({ results, onRestart }: Props) {
+export function Summary({ results, onRestart, back }: Props) {
   const items = scored(results.flatMap((r) => r.items));
   const written = results.flatMap((r) => r.items).length - items.length;
   const correct = items.filter((item) => item.correct).length;
@@ -51,8 +52,8 @@ export function Summary({ results, onRestart }: Props) {
         </section>
       )}
       <div className="player-actions">
-        <a className="button button-secondary" href={href({ page: "home" })}>
-          Alle oefeningen
+        <a className="button button-secondary" href={back.href}>
+          {back.label}
         </a>
         <Button onClick={onRestart}>Opnieuw</Button>
       </div>

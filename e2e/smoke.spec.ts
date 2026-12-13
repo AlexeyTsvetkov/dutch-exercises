@@ -40,9 +40,25 @@ async function answerAnything(page: Page) {
 }
 
 test("lists the sets", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#/sets");
   await expect(page.getByRole("heading", { name: "Oefeningen" })).toBeVisible();
   await expect(page.locator(".set-row").first()).toBeVisible();
+});
+
+test("plays today's mix, and the next mix is new", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Vandaag", exact: true })).toBeVisible();
+  const first = await page.locator(".mix-row").allTextContents();
+  await page.getByRole("link", { name: "Beginnen" }).click();
+  const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
+  expect(total).toBe(first.length);
+  for (let i = 0; i < total; i++) {
+    await answerAnything(page);
+    await page.getByRole("button", { name: /Verder|Naar de score/ }).click();
+  }
+  await page.getByRole("link", { name: "Vandaag" }).last().click();
+  await expect(page.locator(".mix-row").first()).toBeVisible();
+  expect(await page.locator(".mix-row").allTextContents()).not.toEqual(first);
 });
 
 for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01", "writing-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {

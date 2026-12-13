@@ -33,7 +33,7 @@ export function wordProgress(attempts: Attempt[]): Map<string, WordProgress> {
   for (const attempt of ordered) {
     const date = localDate(attempt.finishedAt);
     for (const exercise of attempt.exercises) {
-      const context = `${attempt.setId}/${exercise.exerciseId}`;
+      const context = `${exercise.setId ?? attempt.setId}/${exercise.exerciseId}`;
       for (const item of scored(exercise.items)) {
         if (!item.correct) continue;
         const mode: Mode = item.mode ?? getKind(exercise.type)?.mode ?? "recognize";

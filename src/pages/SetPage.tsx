@@ -9,7 +9,7 @@ export function SetPage({ setId }: { setId: string }) {
   if (!set) {
     return (
       <EmptyState title="Deze oefening bestaat niet">
-        <a href={href({ page: "home" })}>Alle oefeningen</a>
+        <a href={href({ page: "library" })}>Alle oefeningen</a>
       </EmptyState>
     );
   }
