@@ -1,0 +1,699 @@
+'s avonds
+'s middags
+'s ochtends
+aankruisen
+aanvragen
+acht
+achter
+achttien
+afzeggen
+al
+alleen
+als
+alsjeblieft
+alstublieft
+altijd
+andere
+april
+augustus
+begin
+beginnen
+begint
+begrijp
+begrijpen
+begrijpt
+bel
+belangrijk
+bellen
+belt
+ben
+bent
+bereikbaar
+beschikbaar
+bestellen
+betaal
+betaalt
+betalen
+beter
+bewaren
+bezet
+bezoeken
+bezorgen
+bij
+binnen
+binnenkort
+blijf
+blijft
+blijven
+breng
+brengen
+brengt
+buiten
+contant
+controleren
+daar
+daarna
+dagelijks
+dan
+dank je wel
+dat
+de aanbieding
+de aankomst
+de aanvraag
+de achternaam
+de activiteit
+de afspraak
+de apotheek
+de arm
+de auto
+de avond
+de baan
+de baas
+de badkamer
+de balie
+de bank
+de basisschool
+de belasting
+de bestelling
+de betaling
+de bewoner
+de bezoeker
+de bibliotheek
+de bijsluiter
+de bladzijde
+de bladzijden
+de boete
+de brief
+de brievenbus
+de broek
+de broer
+de brug
+de buik
+de buren
+de bus
+de buurman
+de buurt
+de chauffeur
+de collega
+de cursus
+de dag
+de datum
+de deelnemer
+de deur
+de dienstregeling
+de docent
+de dochter
+de dokter
+de euro
+de familie
+de feestdag
+de fiets
+de file
+de foto
+de geboortedatum
+de gemeente
+de halte
+de hand
+de handtekening
+de heer
+de herfst
+de hond
+de hoofdpijn
+de huisarts
+de huisartsenpost
+de huur
+de huurder
+de informatie
+de ingang
+de inschrijving
+de jas
+de kaas
+de kamer
+de kassa
+de kassabon
+de kast
+de keel
+de keuken
+de kinderopvang
+de klacht
+de klant
+de klantenservice
+de klas
+de koffie
+de koorts
+de kopie
+de korting
+de kosten
+de leeftijd
+de leerling
+de lekkage
+de lente
+de les
+de lift
+de maand
+de maat
+de man
+de markt
+de mededeling
+de medewerker
+de melk
+de mensen
+de middag
+de minuut
+de moeder
+de monteur
+de muur
+de naam
+de ochtend
+de opdracht
+de openingstijden
+de oppas
+de ouderavond
+de ouders
+de overlast
+de parkeerplaats
+de pas
+de patiënt
+de pauze
+de persoon
+de pijn
+de pinpas
+de planning
+de politie
+de postcode
+de prijs
+de regel
+de reis
+de reiziger
+de rekening
+de reparatie
+de rug
+de schoenen
+de school
+de slaapkamer
+de sleutel
+de sneeuw
+de sollicitatie
+de stad
+de straat
+de supermarkt
+de taal
+de tafel
+de tand
+de tandarts
+de tekst
+de telefoon
+de thee
+de tijd
+de toeslag
+de tram
+de trap
+de trein
+de trui
+de tuin
+de uitgang
+de uitkering
+de uitnodiging
+de uitslag
+de vader
+de vakantie
+de verandering
+de verdieping
+de vergadering
+de vergunning
+de verhuurder
+de verjaardag
+de verpleegkundige
+de vertraging
+de verwarming
+de verzekering
+de vloer
+de voet
+de volwassene
+de voornaam
+de vraag
+de vriend
+de vrije dag
+de vrijwilliger
+de vrouw
+de vuilniszak
+de wachtkamer
+de website
+de webwinkel
+de week
+de weg
+de werkdag
+de werkgever
+de werknemer
+de wind
+de winkel
+de winter
+de woning
+de woonkamer
+de zin
+de zomer
+de zon
+de zoon
+de zorgverzekering
+de zus
+december
+dertien
+dertig
+deze
+dicht
+dichtbij
+die
+dinsdag
+dit
+doe
+doen
+doet
+donderdag
+drie
+drieëntachtig
+dringend
+drink
+drinken
+drinkt
+droog
+druk
+duizend
+duren
+dus
+duur
+eenentwintig
+eerder
+eerst
+eet
+eigen
+elf
+elke dag
+en
+ervaren
+eten
+februari
+fietsen
+fout
+ga
+gaan
+gaat
+geachte
+gebruiken
+geef
+geeft
+geen
+geldig
+genoeg
+gesloten
+getrouwd
+geven
+gezond
+gisteren
+goed
+goedkoop
+graag
+gratis
+groot
+haal
+haalt
+haar auto
+halen
+half negen
+heb
+hebben
+hebt
+heeft
+help
+helpen
+helpt
+het abonnement
+het adres
+het afval
+het antwoord
+het appartement
+het bedrag
+het been
+het begin
+het bericht
+het bezoek
+het brood
+het burgerservicenummer
+het buurthuis
+het centrum
+het contract
+het dak
+het document
+het dorp
+het e-mailadres
+het einde
+het eten
+het formulier
+het gebouw
+het geld
+het gemeentehuis
+het gesprek
+het hoofd
+het huis
+het huiswerk
+het identiteitsbewijs
+het inkomen
+het jaar
+het kaartje
+het kantoor
+het kind
+het kwartier
+het land
+het lawaai
+het levensgevaar
+het licht
+het lid
+het medicijn
+het nummer
+het onderzoek
+het oog
+het oor
+het pakket
+het park
+het paspoort
+het perron
+het plein
+het programma
+het raam
+het rapport
+het recept
+Het regent.
+het rekeningnummer
+het rijbewijs
+het salaris
+het schoolreisje
+het spreekuur
+het station
+het telefoonnummer
+het toilet
+het uur
+het verkeer
+het vertrek
+het wachtwoord
+het water
+het weekend
+het weer
+het werk
+het woord
+het ziekenhuis
+het zwembad
+hier
+hoe
+Hoe gaat het?
+hoe laat
+hoesten
+hoeveel
+honderd
+hoog
+hun
+huren
+iedereen
+iemand
+iets
+Ik meld me ziek.
+Ik voel me ziek
+in
+inleveren
+inloggen
+innemen
+inschrijven
+instappen
+invullen
+is
+ja
+januari
+jouw
+juist
+juli
+jullie
+juni
+kan
+kapot
+ken
+kennen
+kent
+kiezen
+klein
+koken
+kom
+komen
+komt
+kook
+kookt
+koop
+koopt
+kopen
+kort
+kosten
+koud
+krijg
+krijgen
+krijgt
+kun
+kunnen
+kunt
+kwart over drie
+kwart voor vier
+laag
+laat
+lang
+langzaam
+laten zien
+leeg
+leer
+leert
+lees
+leest
+lekker
+lenen
+leren
+Let op!
+lezen
+lig
+liggen
+ligt
+links
+loop
+loopt
+lopen
+maak
+maakt
+maandag
+maandelijks
+maar
+maart
+mag
+maken
+makkelijk
+meedoen
+meenemen
+meer
+mei
+met
+Met vriendelijke groet
+meteen
+mevrouw
+mijn
+minstens
+moe
+moeilijk
+moet
+moeten
+mogelijk
+mogen
+mooi
+morgen
+na
+naar
+naar huis
+naast
+namelijk
+nat
+nee
+neem
+neemt
+negen
+negenenveertig
+negentien
+negentig
+niemand
+niet
+niet meer
+niets
+nieuw
+nodig
+nodig hebben
+nog
+nooit
+november
+nu
+of
+oktober
+omdat
+ondertekenen
+ongeveer
+ons huis
+ontvangen
+onze auto
+ook
+op
+open
+ophalen
+opnieuw
+opzeggen
+oud
+over
+overdag
+overstappen
+parkeren
+per post
+persoonlijk
+pinnen
+precies
+rechtdoor
+rechts
+reizen
+repareren
+reserveren
+roken
+ruilen
+rustig
+samen
+schoon
+schoonmaken
+schrijf
+schrijft
+schrijven
+september
+sinds
+slaap
+slaapt
+slapen
+slecht
+sluiten
+snel
+solliciteren
+soms
+sta
+staan
+staat
+sturen
+stuur
+stuurt
+tachtig
+te laat
+tegelijk
+tegenover
+telefonisch
+terugbrengen
+terugsturen
+thuis
+tien
+tijdens
+toegestaan
+tot
+tot en met
+tussen
+twaalf
+twee
+twee keer per week
+tweeëntwintig
+twintig
+u
+u hoeft niet
+uit
+uiterlijk
+uitstappen
+uw
+vaak
+van
+vanaf
+vandaag
+veertien
+veertig
+ver
+veranderen
+verboden
+verdienen
+vergeten
+verhuizen
+verlengen
+verplicht
+vertrekken
+via
+vier
+vierendertig
+vies
+vijf
+vijftien
+vijftig
+vind
+vinden
+vindt
+vol
+volgende week
+voor
+vorige week
+vraag
+vraagt
+vragen
+vrij
+vrijdag
+vroeg
+vul
+vult
+waar
+waarom
+wacht
+wachten
+wanneer
+want
+warm
+wat
+weet
+wekelijks
+welk
+welke
+werk
+werken
+werkt
+weten
+wie
+Wie ben jij?
+wil
+willen
+wilt
+woensdag
+wonen
+woon
+woont
+zaterdag
+zeg
+zeggen
+zegt
+zelf
+zes
+zestien
+zestig
+zeven
+zeventien
+zeventig
+zie
+ziek
+zien
+ziet
+zijn
+zijn auto
+zit
+zitten
+zoek
+zoeken
+zoekt
+zondag
+zonder
+zwaar
+één

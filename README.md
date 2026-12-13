@@ -14,6 +14,9 @@ pnpm e2e          # browser tests (Playwright)
 pnpm shots        # screenshots for PR descriptions, in shots/
 ```
 
+`pnpm check-sets` checks the sets and lists the Dutch words that are not in
+`vocab/` (the words seen in Anki). `AGENTS.md` explains how to write sets.
+
 `scripts/publish-shots pr-<n>` uploads the screenshots to the `pr-assets`
 branch and prints the Markdown links.
 

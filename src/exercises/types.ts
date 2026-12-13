@@ -29,6 +29,8 @@ export interface ExerciseKind<T extends { type: string } = { type: string }> {
   View: ComponentType<ExerciseViewProps<T>>;
   /** All Dutch text in the exercise, for the vocabulary check. */
   dutchText(exercise: T): string[];
+  /** Words the exercise explains itself (a glossary). The vocabulary check accepts them. */
+  explainedWords?(exercise: T): string[];
   /** How many answers the exercise asks for. One if not set. */
   questionCount?(exercise: T): number;
 }

@@ -1,0 +1,95 @@
+# Agent notes
+
+The app shows Dutch exercise sets to one learner (A2 level, the A2 Lezen
+exam on 2027-01-25). Agents write the sets; the learner does them in the
+browser (https://alexeytsvetkov.github.io/dutch-exercises/) and exports the
+results for the teacher.
+
+## Commands
+
+```sh
+pnpm check-sets [id ...]   # format errors (fail) and unknown Dutch words (to judge)
+pnpm test                  # unit tests, including "every set is valid"
+pnpm e2e                   # browser tests; they play every set to the end
+pnpm shots                 # screenshots for PRs, in shots/
+pnpm report <file.json>    # the statistics of an exported results file, as text
+```
+
+## Writing a set
+
+A set is one file, `sets/<id>.json`; the id is the file name. Lowercase,
+digits and dashes, numbered by topic: `reading-02`, `articles-03`.
+
+```json
+{
+  "id": "reading-02",
+  "title": "Reading: an e-mail from work",
+  "description": "One sentence: what it practises.",
+  "created": "2026-12-14",
+  "tags": ["reading", "exam"],
+  "newWords": [],
+  "exercises": [ ... ]
+}
+```
+
+Every exercise has an `id` (unique in the set) and a `type`, and may have
+`words` (the tested words, written as in Anki: `het gebouw`) and an
+`explanation` (shown after the answer; `**bold**` works). Fill in `words`:
+the results page counts mistakes per word, and that is how the teacher
+finds weak words.
+
+| type | for | fields |
+|---|---|---|
+| `choice` | one question, 2–6 options | `prompt` (`___` is a gap), `options`, `answer`, `instruction`, `keepOrder` |
+| `typed` | translate, fill a gap | `prompt`, `promptLang` (`nl` default, `en` for English prompts), `answers` (all accepted; the first is shown), `instruction`, `hint` |
+| `reading` | the exam format | `label` (`E-mail`, `Brief`, `Mededeling`, `Advertentie`), `title`, `text` (empty line = paragraph), `questions` [{`id`, `question`, `options` (3), `answer`, `explanation`, `words`}], `glossary` {word: meaning}, `timeLimitMinutes` |
+| `order` | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
+
+Examples of each type: the files in `sets/`.
+
+### Content rules
+
+- **Only words the learner has seen.** `vocab/seen.txt` is the export from
+  Anki (refresh it with `seen_words.py` from the dotfiles `dutch-anki` skill
+  before you write); `vocab/core.txt` has the words from the first lessons.
+  Run `pnpm check-sets <id>`: for each word it lists, use a known word, or
+  keep it on purpose and put it in `newWords` or in the reading `glossary`.
+  The check knows the common inflections only, so a listed form of a known
+  word (an irregular past tense) is fine if the learner had it.
+- **One correct answer.** For `typed`, list every correct variant in
+  `answers`. Case, spaces and final punctuation are ignored; accents count.
+- **Reading texts look like the exam**: a practical text (letter, e-mail,
+  notice, advert, website), questions in Dutch with three options, close
+  distractors taken from the text.
+- **Grammar only from the plan's current phase**, and no idioms where the
+  English uses another verb.
+- About 5–15 answers a set: one sitting of 5–10 minutes.
+
+### Workflow
+
+Work in a branch and a PR, one PR per batch of sets. Run `pnpm check-sets`
+and `pnpm test`, push, wait for CI, and squash-merge. Pages deploys `main`.
+For a set, the PR description lists the sets and what they practise; no
+screenshots unless the set uses something new.
+
+## Reading the results
+
+The learner exports `oefenen-results-<date>.json` from the Results page
+(usually to `~/Downloads`). `pnpm report <file>` prints the trend, the
+correct % per exercise type, the weak words and the recent mistakes. Use
+it to choose the next sets.
+
+## Adding an exercise type
+
+A type is one file in `src/exercises/` that exports an `ExerciseKind`
+(`types.ts`): a zod schema, a view and `dutchText`. List it in
+`registry.ts`. Build the view from the shared components in
+`src/components/` (`ChoiceList`, `TextAnswer`, `TileBank`, `Feedback`,
+`Passage`), so it looks like the others, and call `onComplete` once with one
+`ItemResult` per answer. Add an example set, make sure the e2e helper in
+`e2e/smoke.spec.ts` can answer it, add a screenshot to `e2e/shots.spec.ts`,
+and show it in the PR (`scripts/publish-shots pr-<n>`).
+
+Results are stored by `src/data/store.ts` (localStorage). The export
+format is `ResultsExport` in `src/data/attempts.ts`; bump its `version` if
+the shape changes.

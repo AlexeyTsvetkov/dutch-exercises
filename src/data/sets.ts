@@ -8,6 +8,8 @@ const setSchema = z.object({
   /** The date the set was made, YYYY-MM-DD. The list shows the newest first. */
   created: z.iso.date(),
   tags: z.array(z.string()).default([]),
+  /** Words outside the learner's list that the set uses on purpose. The vocabulary check accepts them. */
+  newWords: z.array(z.string()).default([]),
   exercises: z.array(z.looseObject({ type: z.string(), id: z.string() })).min(1),
 });
 
@@ -71,11 +73,3 @@ export function loadSets(files: Record<string, unknown>): LoadResult {
   return { sets, errors };
 }
 
-const files = import.meta.glob("../../sets/*.json", { eager: true, import: "default" });
-
-/** The sets in `sets/`, bundled at build time. */
-export const library = loadSets(files);
-
-export function findSet(id: string): ExerciseSet | undefined {
-  return library.sets.find((set) => set.id === id);
-}
