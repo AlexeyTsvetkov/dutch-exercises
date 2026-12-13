@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
+import { ActivityPanel } from "../components/ActivityPanel";
 import { EmptyState } from "../components/EmptyState";
 import { Player } from "../components/Player";
 import { ProgressBar } from "../components/ProgressBar";
 import { library } from "../data/library";
 import { exerciseSkill } from "../data/sets";
 import { skillLabels } from "../data/skills";
-import { streak } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
 import { GOAL_MINUTES, minutesToday, mixSet, reasonLabels, todayMix } from "../data/today";
 import { getKind } from "../exercises/registry";
@@ -17,7 +17,6 @@ export function TodayPage() {
   const [now] = useState(() => new Date());
   const mix = useMemo(() => todayMix(library.sets, attempts, now), [attempts, now]);
   const minutes = minutesToday(attempts, now);
-  const run = streak(attempts, now);
   const total = Math.round(mix.reduce((sum, m) => sum + m.seconds, 0) / 60);
   const reached = minutes >= GOAL_MINUTES;
 
@@ -29,11 +28,11 @@ export function TodayPage() {
           <span>
             <strong>{minutes}</strong> van {GOAL_MINUTES} minuten {reached && "✓"}
           </span>
-          <span className="muted">
-            Reeks: {run.days} {run.days === 1 ? "dag" : "dagen"}
-          </span>
         </div>
         <ProgressBar value={Math.min(minutes, GOAL_MINUTES)} max={GOAL_MINUTES} />
+      </section>
+      <section className="results-section">
+        <ActivityPanel attempts={attempts} today={now} />
       </section>
 
       {mix.length === 0 ? (

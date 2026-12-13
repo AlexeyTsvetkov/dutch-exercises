@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
+import { ActivityPanel } from "../components/ActivityPanel";
 import { Button } from "../components/Button";
-import { Heatmap } from "../components/charts/Heatmap";
 import { LineChart } from "../components/charts/LineChart";
 import { RadarChart } from "../components/charts/RadarChart";
 import { EmptyState } from "../components/EmptyState";
@@ -8,7 +8,7 @@ import { StatTile } from "../components/StatTile";
 import { ankiWords } from "../data/anki";
 import { downloadResults, readResults } from "../data/files";
 import { findSet } from "../data/library";
-import { accuracy, activity, addDays, bySkill, localDate, overview, REST_DAYS, streak, weakWords } from "../data/stats";
+import { accuracy, addDays, bySkill, localDate, overview, REST_DAYS, weakWords } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
 import { skillLabels } from "../data/skills";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordGrowth, wordProgress, type WordProgress } from "../data/words";
@@ -121,7 +121,6 @@ export function ResultsPage() {
   }
 
   const total = overview(attempts);
-  const run = streak(attempts, today);
   const skills = bySkill(attempts);
   const words = weakWords(attempts).slice(0, 15);
   const recent = [...attempts].reverse().slice(0, 8);
@@ -132,11 +131,6 @@ export function ResultsPage() {
       {message && <p className="message">{message}</p>}
 
       <div className="stat-grid">
-        <StatTile
-          label="Reeks"
-          value={`${run.days} ${run.days === 1 ? "dag" : "dagen"}`}
-          detail={run.practisedToday ? "vandaag geoefend ✓" : run.days === 0 ? `langste: ${run.longest}` : run.restLeft === 0 ? "oefen vandaag" : `nog ${run.restLeft} rustdag${run.restLeft === 1 ? "" : "en"}`}
-        />
         <StatTile label="Goed" value={percent(accuracy(total))} detail={`${total.correct} van ${total.answers}`} />
         <StatTile label="Oefeningen" value={String(total.attempts)} detail={`op ${total.days} dagen`} />
         <StatTile label="Tijd" value={`${total.minutes} min`} />
@@ -144,11 +138,8 @@ export function ResultsPage() {
 
       <section className="results-section">
         <h2 className="section-title">Activiteit</h2>
-        <Heatmap days={activity(attempts, today, 52)} />
-        <p className="chart-note muted">
-          A streak counts the days you practise. Up to {REST_DAYS} rest days in a row do not break it. Longest streak:{" "}
-          {run.longest} {run.longest === 1 ? "day" : "days"}.
-        </p>
+        <ActivityPanel attempts={attempts} today={today} />
+        <p className="chart-note muted">A streak counts the days you practise. Up to {REST_DAYS} rest days in a row do not break it.</p>
       </section>
 
       {wordsSection}

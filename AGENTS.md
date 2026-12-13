@@ -174,7 +174,8 @@ drift to the generic look of generated UIs.
 - **Lists, not cards.** Group things with thin rules and space. Radius is
   6px for controls and 2px for documents. No pill badges.
 - **No decoration without meaning.** No icons, dots or illustrations
-  unless they carry information (✓ and ✗ do).
+  unless they carry information (✓ and ✗ do; the streak flame is filled
+  while the streak is alive and an outline when it is broken).
 - **Real documents.** A reading text looks like what it is: `Passage`
   picks the look from `label` (an e-mail with a subject line, a notice, an
   advert). A new label can get its own `.passage-<label>` style.

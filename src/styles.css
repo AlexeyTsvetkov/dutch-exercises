@@ -116,6 +116,17 @@ input {
   gap: 20px;
 }
 
+@media (max-width: 420px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .nav {
+    gap: 12px;
+    font-size: 15px;
+  }
+}
+
 .nav a {
   text-decoration: none;
   color: var(--muted);
@@ -1226,6 +1237,70 @@ input {
 
 .set-group + .set-group {
   margin-top: 36px;
+}
+
+/* Streak and activity */
+
+.activity-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .activity-panel {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 170px;
+}
+
+.streak p {
+  margin: 0;
+}
+
+.flame {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.flame-alive {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.streak-days {
+  font-family: var(--font-nl);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.streak-days span {
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.streak-status {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.streak-longest {
+  font-size: 13px;
 }
 
 /* Charts */
