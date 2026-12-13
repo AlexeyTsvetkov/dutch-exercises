@@ -728,6 +728,73 @@ input {
   background: var(--bad-soft);
 }
 
+/* Cloze */
+
+.cloze {
+  display: grid;
+  gap: 16px;
+}
+
+.cloze-text {
+  font-size: 19px;
+  line-height: 2.1;
+}
+
+.cloze-text p {
+  margin: 0 0 8px;
+}
+
+.cloze-input,
+.cloze-slot {
+  font: inherit;
+  margin: 0 2px;
+  padding: 0 4px;
+  border: none;
+  border-bottom: 2px solid var(--text);
+  border-radius: 0;
+  background: var(--surface);
+  line-height: 1.4;
+}
+
+.cloze-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.cloze-input::placeholder {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cloze-slot {
+  min-width: 4.5em;
+  cursor: pointer;
+}
+
+.cloze-slot:disabled {
+  cursor: default;
+  color: inherit;
+}
+
+.cloze-good {
+  border-bottom-color: var(--good);
+  background: var(--good-soft);
+}
+
+.cloze-bad {
+  border-bottom-color: var(--bad);
+  background: var(--bad-soft);
+  text-decoration: line-through;
+}
+
+.cloze-fix {
+  margin-right: 4px;
+  font-weight: 700;
+  color: var(--good);
+}
+
 /* Results */
 
 .page-header {
