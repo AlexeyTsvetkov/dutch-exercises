@@ -1,7 +1,10 @@
 // Prints the statistics of an exported results file as text, for the teacher (an agent).
 // Usage: pnpm report <oefenen-results.json> [--days 14]
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseExport } from "../src/data/attempts";
+import { parseSeenList } from "../src/data/vocabulary";
+import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordProgress } from "../src/data/words";
 import { accuracy, bySkill, byType, daily, overview, weakWords } from "../src/data/stats";
 
 const args = process.argv.slice(2);
@@ -32,6 +35,20 @@ console.log("\n## Words to practise (wrong / answers, last answer)");
 for (const word of weakWords(attempts)) {
   console.log(`${word.word.padEnd(28)} ${word.wrong}/${word.answers}  ${word.lastWrong ? "last wrong" : "last right"}`);
 }
+
+const anki = parseSeenList(readFileSync(join(import.meta.dirname, "../vocab/seen.txt"), "utf8")).filter((w) => !w.form);
+const progress = wordProgress(attempts);
+const levels = levelCounts(progress, anki.map((w) => w.word));
+console.log(`\n## Word levels: ${levels.seen} seen, ${levels.recognized} recognized, ${levels.used} used`);
+const list = (words: string[]) => (words.length ? words.join(", ") : "-");
+const steps = [...progress.values()];
+console.log(`Almost recognized (correct in 1-${RECOGNIZED_CONTEXTS - 1} contexts; use them in new contexts):`);
+console.log(`  ${list(steps.filter((p) => p.level === "seen").sort((a, b) => b.recognized - a.recognized).map((p) => `${p.word} (${p.recognized})`))}`);
+console.log(`Recognized, not used yet (written correctly in <${USED_CONTEXTS} contexts; ask to write them):`);
+console.log(`  ${list(steps.filter((p) => p.level === "recognized").map((p) => `${p.word} (${p.used})`))}`);
+const untested = anki.filter((w) => !progress.has(w.word)).sort((a, b) => a.date.localeCompare(b.date));
+console.log(`In Anki, never tested in the app: ${untested.length}. The oldest:`);
+console.log(`  ${list(untested.slice(0, 30).map((w) => w.word))}`);
 
 console.log("\n## Mistakes in the last 5 sets");
 for (const attempt of attempts.slice(-5)) {

@@ -49,6 +49,7 @@ export const choiceKind: ExerciseKind<ChoiceExercise> = {
   type: "choice",
   label: "Kiezen",
   skill: "vocabulary",
+  mode: "recognize",
   schema,
   View: ChoiceView,
   dutchText: (ex) => [ex.prompt, ...ex.options],

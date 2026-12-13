@@ -46,9 +46,29 @@ without the skill ("An e-mail from work", not "Reading: ..."). The tag
 
 Every exercise has an `id` (unique in the set) and a `type`, and may have
 `words` (the tested words, written as in Anki: `het gebouw`) and an
-`explanation` (shown after the answer; `**bold**` works). Fill in `words`:
-the results page counts mistakes per word, and that is how the teacher
-finds weak words.
+`explanation` (shown after the answer; `**bold**` works). Always fill in
+`words` (per question in a reading text): the word levels and the weak
+words come from them. `pnpm check-sets` lists answers without words, and
+words that are not written as in Anki.
+
+### Word levels
+
+The point of the app is to take words from Anki into many contexts. Each
+word has a level:
+
+| level | when |
+|---|---|
+| seen | it is in Anki |
+| recognized | a correct answer that tests it in 3 different exercises |
+| used | written correctly by the learner in 2 different exercises |
+
+An exercise is one context, however often the learner repeats it. A type
+says if its answers recognize or produce their words (`mode` in its
+`ExerciseKind`; `typed` produces, the others recognize). `pnpm report`
+lists the words that are almost recognized, the recognized words that are
+not used yet, and the Anki words never tested. Build the next sets from
+those lists: put an almost-recognized word in a new context, and ask the
+learner to write a recognized one.
 
 | type | skill | for | fields |
 |---|---|---|---|
@@ -62,8 +82,9 @@ Examples of each type: the files in `sets/`.
 ### Content rules
 
 - **Only words the learner has seen.** `vocab/seen.txt` is the export from
-  Anki (refresh it with `seen_words.py` from the dotfiles `dutch-anki` skill
-  before you write); `vocab/core.txt` has the words from the first lessons.
+  Anki, with the date of the first review (refresh it with `seen_words.py`
+  from the dotfiles `dutch-anki` skill before you write, and commit it: the
+  app shows the count); `vocab/core.txt` has the words from the first lessons.
   Run `pnpm check-sets <id>`: for each word it lists, use a known word, or
   keep it on purpose and put it in `newWords` or in the reading `glossary`.
   The check knows the common inflections only, so a listed form of a known

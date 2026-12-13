@@ -748,6 +748,12 @@ input {
   border-bottom: 1px solid var(--border);
 }
 
+.stat-grid-plain {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
 .stat-tile {
   display: grid;
   gap: 2px;

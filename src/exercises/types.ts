@@ -2,6 +2,12 @@ import type { ComponentType } from "react";
 import { z } from "zod";
 import { skillSchema, type Skill } from "../data/skills";
 
+/**
+ * How an answer uses its words: `recognize` (understand them: choose, read)
+ * or `produce` (write them yourself).
+ */
+export type Mode = "recognize" | "produce";
+
 /** One scored answer. A multi-part exercise (a reading text) gives one per question. */
 export interface ItemResult {
   /** The question id inside a multi-part exercise. */
@@ -13,6 +19,8 @@ export interface ItemResult {
   expected: string;
   /** The words this answer tests, for the per-word statistics. */
   words?: string[];
+  /** Set by the player from the type, unless the view knows better. */
+  mode?: Mode;
 }
 
 export interface ExerciseViewProps<T> {
@@ -28,6 +36,8 @@ export interface ExerciseKind<T extends { type: string } = { type: string }> {
   label: string;
   /** The skill it trains, unless the exercise or its set says otherwise. */
   skill: Skill;
+  /** How its answers use their words, unless an answer says otherwise. */
+  mode: Mode;
   schema: z.ZodType<T>;
   View: ComponentType<ExerciseViewProps<T>>;
   /** All Dutch text in the exercise, for the vocabulary check. */

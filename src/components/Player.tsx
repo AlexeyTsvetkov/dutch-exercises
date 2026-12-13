@@ -54,7 +54,8 @@ export function Player({ set, onFinish }: Props) {
   const kind = getKind(exercise.type)!;
   const complete = (items: ItemResult[]) => {
     const ms = Date.now() - shownAt.current;
-    const next = [...results, { exerciseId: exercise.id, type: exercise.type, skill: exerciseSkill(set, exercise), ms, items }];
+    const withMode = items.map((item) => ({ ...item, mode: item.mode ?? kind.mode }));
+    const next = [...results, { exerciseId: exercise.id, type: exercise.type, skill: exerciseSkill(set, exercise), ms, items: withMode }];
     setResults(next);
     if (next.length === set.exercises.length) {
       onFinish?.({

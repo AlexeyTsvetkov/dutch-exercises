@@ -66,10 +66,24 @@ export function unknownWords(texts: string[], known: Set<string>): Map<string, n
   return unknown;
 }
 
-/** Reads a word list: one entry per line, `#` starts a comment. */
+/** Reads a word list: one entry per line, `#` starts a comment. Columns after a tab are ignored. */
 export function parseWordList(text: string): string[] {
+  return parseSeenList(text).map((entry) => entry.word);
+}
+
+export interface SeenWord {
+  word: string;
+  /** The first Anki review, YYYY-MM-DD; empty for the core list. */
+  date: string;
+  /** A verb form (werkt, ben), not a word of its own. */
+  form: boolean;
+}
+
+/** Reads the export of `seen_words.py`: `<dutch>\t<date>[\tform]` per line. */
+export function parseSeenList(text: string): SeenWord[] {
   return text
     .split("\n")
-    .map((line) => line.replace(/#.*/, "").trim())
-    .filter(Boolean);
+    .map((line) => line.replace(/#.*/, "").split("\t").map((column) => column.trim()))
+    .filter(([word]) => word)
+    .map(([word, date = "", form]) => ({ word, date, form: form === "form" }));
 }

@@ -89,6 +89,8 @@ export const orderKind: ExerciseKind<OrderExercise> = {
   type: "order",
   label: "Volgorde",
   skill: "grammar",
+  // The tiles give the words; ordering them shows you understand them, not that you can recall them.
+  mode: "recognize",
   schema,
   View: OrderView,
   dutchText: (ex) => [ex.sentence, ...(ex.alternatives ?? [])],

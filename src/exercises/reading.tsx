@@ -114,6 +114,7 @@ export const readingKind: ExerciseKind<ReadingExercise> = {
   type: "reading",
   label: "Lezen",
   skill: "reading",
+  mode: "recognize",
   schema,
   View: ReadingView,
   questionCount: (ex) => ex.questions.length,
