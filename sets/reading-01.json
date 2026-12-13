@@ -1,0 +1,80 @@
+{
+  "id": "reading-01",
+  "title": "Reading: the library is closed",
+  "description": "A notice in the exam format, with a suggested time.",
+  "created": "2026-12-13",
+  "tags": [
+    "reading",
+    "exam"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "reading",
+      "label": "Mededeling",
+      "title": "Bibliotheek gesloten",
+      "timeLimitMinutes": 4,
+      "text": "Geachte bezoeker,\n\nVan maandag 6 januari tot en met vrijdag 10 januari is de bibliotheek gesloten. Wij krijgen een nieuwe vloer.\n\nIn deze week kunt u niets lenen. Wilt u iets terugbrengen? Dat kan. Doe het in de brievenbus naast de ingang.\n\nWilt u iets lenen? Dan kunt u het op onze website reserveren. U kunt het vanaf maandag 13 januari bij de balie ophalen.\n\nMet vriendelijke groet,\nDe medewerkers van de bibliotheek",
+      "questions": [
+        {
+          "id": "1",
+          "question": "Waarom is de bibliotheek gesloten?",
+          "options": [
+            "De bibliotheek krijgt een nieuwe vloer.",
+            "De medewerkers hebben vakantie.",
+            "Het is een feestdag."
+          ],
+          "answer": "De bibliotheek krijgt een nieuwe vloer.",
+          "words": [
+            "de vloer"
+          ]
+        },
+        {
+          "id": "2",
+          "question": "U wilt in deze week iets terugbrengen. Wat doet u?",
+          "options": [
+            "U wacht tot maandag 13 januari.",
+            "U doet het in de brievenbus.",
+            "U brengt het naar de balie."
+          ],
+          "answer": "U doet het in de brievenbus.",
+          "words": [
+            "terugbrengen",
+            "de brievenbus",
+            "naast",
+            "de ingang"
+          ],
+          "explanation": "The text says: **Doe het in de brievenbus naast de ingang.**"
+        },
+        {
+          "id": "3",
+          "question": "Wanneer kunt u iets ophalen?",
+          "options": [
+            "Vanaf maandag 6 januari.",
+            "Op vrijdag 10 januari.",
+            "Vanaf maandag 13 januari."
+          ],
+          "answer": "Vanaf maandag 13 januari.",
+          "words": [
+            "ophalen",
+            "vanaf"
+          ]
+        },
+        {
+          "id": "4",
+          "question": "Hoe kunt u in deze week iets reserveren?",
+          "options": [
+            "Op de website.",
+            "Bij de balie.",
+            "Per post."
+          ],
+          "answer": "Op de website.",
+          "words": [
+            "reserveren",
+            "de website"
+          ]
+        }
+      ]
+    }
+  ]
+}

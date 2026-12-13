@@ -45,3 +45,19 @@ test.describe("phone, dark", () => {
     await shot(page, "phone-dark");
   });
 });
+
+test("reading", async ({ page }) => {
+  await page.goto("/#/set/reading-01");
+  await page.getByRole("button", { name: "De bibliotheek krijgt een nieuwe vloer." }).click();
+  await page.getByRole("button", { name: "U brengt het naar de balie." }).click();
+  await shot(page, "reading");
+});
+
+test("word order", async ({ page }) => {
+  await page.goto("/#/set/word-order-01");
+  for (const word of ["morgen", "ga"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await shot(page, "order");
+  for (const word of ["ik", "naar", "de", "markt"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await shot(page, "order-correct");
+});

@@ -541,3 +541,137 @@ input {
   color: var(--good);
   font-weight: 600;
 }
+
+/* Reading */
+
+.passage {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.passage p {
+  margin: 0 0 12px;
+}
+
+.passage p:last-child {
+  margin-bottom: 0;
+}
+
+.passage-label {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.passage .passage-label {
+  margin-bottom: 4px;
+}
+
+.passage-title {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.questions {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  counter-reset: question;
+}
+
+.question {
+  display: grid;
+  gap: 10px;
+  counter-increment: question;
+}
+
+.question-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.question-text::before {
+  content: counter(question) ". ";
+  color: var(--muted);
+}
+
+.stopwatch {
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stopwatch-over {
+  color: var(--bad);
+}
+
+/* Word order */
+
+.tiles {
+  display: grid;
+  gap: 12px;
+}
+
+.tile-line,
+.tile-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  align-items: center;
+}
+
+.tile-line {
+  padding: 6px 0 10px;
+  border-bottom: 2px solid var(--border);
+}
+
+.tile-placeholder {
+  font-size: 14px;
+}
+
+.tile {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tile-line-good {
+  border-color: var(--good);
+}
+
+.tile-line-good .tile {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.tile-line-bad {
+  border-color: var(--bad);
+}
+
+.tile-line-bad .tile {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.tile:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.tile:disabled {
+  cursor: default;
+}
