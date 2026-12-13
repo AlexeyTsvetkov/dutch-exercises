@@ -1,4 +1,5 @@
 import { test, type Page } from "@playwright/test";
+import { sampleAttempts, seedAttempts } from "./fixtures";
 
 // Screenshots for PR descriptions: `pnpm shots` writes them to shots/.
 async function shot(page: Page, name: string) {
@@ -60,4 +61,29 @@ test("word order", async ({ page }) => {
   for (const word of ["ik", "naar", "de", "markt"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
   await page.getByRole("button", { name: "Check" }).click();
   await shot(page, "order-correct");
+});
+
+test.describe("results", () => {
+  test.beforeEach(async ({ page }) => seedAttempts(page, sampleAttempts()));
+
+  test("results page", async ({ page }) => {
+    await page.goto("/#/results");
+    await page.locator(".activity-day").nth(12).hover();
+    await shot(page, "results");
+  });
+
+  test("home with scores", async ({ page }) => {
+    await page.goto("/");
+    await shot(page, "home-scores");
+  });
+});
+
+test.describe("results on a phone, dark", () => {
+  test.use({ viewport: { width: 390, height: 760 }, colorScheme: "dark" });
+  test.beforeEach(async ({ page }) => seedAttempts(page, sampleAttempts()));
+
+  test("results page on a phone", async ({ page }) => {
+    await page.goto("/#/results");
+    await shot(page, "results-phone-dark");
+  });
 });

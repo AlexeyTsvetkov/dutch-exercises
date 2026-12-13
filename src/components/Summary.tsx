@@ -2,11 +2,11 @@ import type { ExerciseSet } from "../data/sets";
 import { href } from "../router";
 import { Button } from "./Button";
 import { RichText } from "./RichText";
-import type { ExerciseResult } from "./Player";
+import type { AttemptExercise } from "../data/attempts";
 
 interface Props {
   set: ExerciseSet;
-  results: ExerciseResult[];
+  results: AttemptExercise[];
   onRestart(): void;
 }
 
