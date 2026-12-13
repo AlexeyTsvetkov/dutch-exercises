@@ -13,6 +13,8 @@ export interface Attempt {
 
 export interface AttemptExercise {
   exerciseId: string;
+  /** The set the exercise comes from, when it is not the attempt's set (a Today mix). */
+  setId?: string;
   type: string;
   /** Missing in results from before skills existed; then the type's skill counts. */
   skill?: Skill;

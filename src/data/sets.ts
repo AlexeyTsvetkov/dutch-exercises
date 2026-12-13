@@ -22,6 +22,8 @@ export interface Exercise {
   id: string;
   words?: string[];
   skill?: Skill;
+  /** In a mix: where the exercise comes from. */
+  source?: { setId: string; exerciseId: string };
   [key: string]: unknown;
 }
 

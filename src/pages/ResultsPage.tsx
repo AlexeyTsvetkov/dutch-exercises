@@ -216,7 +216,7 @@ export function ResultsPage() {
             const correct = items.filter((i) => i.correct).length;
             return (
               <li key={attempt.id}>
-                <a href={href({ page: "set", setId: attempt.setId })}>{findSet(attempt.setId)?.title ?? attempt.setTitle}</a>
+                <a href={attempt.setId === "today" ? href({ page: "home" }) : href({ page: "set", setId: attempt.setId })}>{findSet(attempt.setId)?.title ?? attempt.setTitle}</a>
                 <span className="muted">{localDate(attempt.finishedAt)}</span>
                 <span className="num">
                   {items.length ? `${correct} / ${items.length}` : "✎"}

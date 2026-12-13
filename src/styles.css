@@ -276,6 +276,73 @@ input {
   color: var(--accent);
 }
 
+/* Today */
+
+.goal {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.goal-head strong {
+  font-family: var(--font-nl);
+  font-size: 28px;
+}
+
+.goal .progress {
+  height: 6px;
+}
+
+.mix-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2px 12px;
+  align-items: baseline;
+  padding: 12px 0;
+}
+
+.mix-kind {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.mix-reason {
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.mix-words {
+  color: var(--text);
+}
+
+.mix-start {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 480px) {
+  .mix-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mix-reason {
+    grid-column: 1;
+  }
+}
+
 /* Player */
 
 .player {
