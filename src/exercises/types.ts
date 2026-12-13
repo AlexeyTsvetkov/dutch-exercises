@@ -21,6 +21,13 @@ export interface ItemResult {
   words?: string[];
   /** Set by the player from the type, unless the view knows better. */
   mode?: Mode;
+  /** False for free writing: the teacher reads it, so it has no score and no word level. */
+  graded?: boolean;
+}
+
+/** The answers that have a score. */
+export function scored(items: ItemResult[]): ItemResult[] {
+  return items.filter((item) => item.graded !== false);
 }
 
 export interface ExerciseViewProps<T> {

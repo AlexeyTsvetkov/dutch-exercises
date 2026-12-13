@@ -1,5 +1,5 @@
 import { getKind } from "../exercises/registry";
-import type { Mode } from "../exercises/types";
+import { scored, type Mode } from "../exercises/types";
 import type { Attempt } from "./attempts";
 import { addDays, localDate } from "./stats";
 
@@ -34,7 +34,7 @@ export function wordProgress(attempts: Attempt[]): Map<string, WordProgress> {
     const date = localDate(attempt.finishedAt);
     for (const exercise of attempt.exercises) {
       const context = `${attempt.setId}/${exercise.exerciseId}`;
-      for (const item of exercise.items) {
+      for (const item of scored(exercise.items)) {
         if (!item.correct) continue;
         const mode: Mode = item.mode ?? getKind(exercise.type)?.mode ?? "recognize";
         for (const word of item.words ?? []) {

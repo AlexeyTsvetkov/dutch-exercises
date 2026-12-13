@@ -2,6 +2,7 @@ import { href } from "../router";
 import { Button } from "./Button";
 import { RichText } from "./RichText";
 import type { AttemptExercise } from "../data/attempts";
+import { scored } from "../exercises/types";
 
 interface Props {
   results: AttemptExercise[];
@@ -9,19 +10,28 @@ interface Props {
 }
 
 export function Summary({ results, onRestart }: Props) {
-  const items = results.flatMap((r) => r.items);
+  const items = scored(results.flatMap((r) => r.items));
+  const written = results.flatMap((r) => r.items).length - items.length;
   const correct = items.filter((item) => item.correct).length;
   const mistakes = items.filter((item) => !item.correct);
   const percent = items.length ? Math.round((correct / items.length) * 100) : 0;
 
   return (
     <div className="summary">
-      <section className="summary-score">
-        <p className="score">
-          {correct} / {items.length}
+      {items.length > 0 && (
+        <section className="summary-score">
+          <p className="score">
+            {correct} / {items.length}
+          </p>
+          <p className="muted">{percent}% goed</p>
+        </section>
+      )}
+      {written > 0 && (
+        <p className="message">
+          {written === 1 ? "Your text is saved." : `Your ${written} texts are saved.`} Export your results on the Resultaten page, and your
+          teacher reads them and makes the next exercises from your mistakes.
         </p>
-        <p className="muted">{percent}% goed</p>
-      </section>
+      )}
       {mistakes.length > 0 && (
         <section>
           <h2 className="section-title">Fouten</h2>

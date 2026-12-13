@@ -1,0 +1,26 @@
+{
+  "id": "writing-01",
+  "title": "Write a message and about your home",
+  "description": "Two short texts in your own words. Your teacher corrects them and makes the next exercises from your mistakes.",
+  "created": "2026-12-14",
+  "tags": [],
+  "newWords": ["beste", "Alexey"],
+  "exercises": [
+    {
+      "id": "ziek",
+      "type": "writing",
+      "prompt": "Write a message to a colleague. You are sick, so you cannot come to the meeting tomorrow. Say when you are back.",
+      "use": ["ziek", "morgen", "de vergadering", "komen", "Met vriendelijke groet"],
+      "sentences": 3,
+      "example": "Beste Linda,\nIk ben ziek. Ik kan morgen niet naar de vergadering komen. Ik ben maandag weer op mijn werk.\nMet vriendelijke groet,\nAlexey"
+    },
+    {
+      "id": "huis",
+      "type": "writing",
+      "prompt": "Where do you live? Write about your home and your Saturday: what do you do there?",
+      "use": ["wonen", "het huis", "de keuken", "zaterdag", "koken"],
+      "sentences": 4,
+      "example": "Ik woon in een klein huis in de stad. Het huis heeft een grote keuken. Op zaterdag koop ik eten op de markt. Dan koken wij samen."
+    }
+  ]
+}

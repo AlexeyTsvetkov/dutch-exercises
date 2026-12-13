@@ -1,4 +1,5 @@
 import { getKind } from "../exercises/registry";
+import { scored } from "../exercises/types";
 import type { Attempt } from "./attempts";
 import { skills, type Skill } from "./skills";
 
@@ -19,7 +20,7 @@ export function localDate(iso: string | Date): string {
 
 function items(attempts: Attempt[]) {
   return attempts.flatMap((attempt) =>
-    attempt.exercises.flatMap((exercise) => exercise.items.map((item) => ({ attempt, exercise, item }))),
+    attempt.exercises.flatMap((exercise) => scored(exercise.items).map((item) => ({ attempt, exercise, item }))),
   );
 }
 
@@ -116,7 +117,7 @@ export function lastBySet(attempts: Attempt[]): Map<string, SetStat> {
       continue;
     }
     result.set(attempt.setId, {
-      ...tally(attempt.exercises.flatMap((e) => e.items)),
+      ...tally(scored(attempt.exercises.flatMap((e) => e.items))),
       attempts: count,
       lastAt: attempt.finishedAt,
     });

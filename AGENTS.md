@@ -81,6 +81,7 @@ learner to write a recognized one.
 | `match` | vocabulary | associations: opposites, verb + noun, de/het, categories | either `pairs` [{`left`, `right`, `words`}] (2–8; each right item fits only one left item) or `groups` [{`name`, `items`}] (2–4 groups; an item is a string, or {`text`, `word`} when the tested word differs: `{"text": "huis", "word": "het huis"}`), `instruction` |
 | `dialogue` | writing | a conversation; the learner says some lines | `you` (the learner's speaker), `lines`: said lines {`speaker`, `text`} and turns {`speaker`, `options` + `answer` (choose: recognize) or `answers` + `hint` (type: produce), `explanation`, `words`}, `title`, `instruction`. Distractors must be wrong in the situation, not only in grammar. A dialogue with only choices trains `reading`: set `skill` |
 | `listening` | listening | a clip to listen to | `text` (what the clip says; shown after the answer), `questions` (as in `reading`: recognize) or nothing for a dictation (type what you hear: produce, with `alternatives` and `words`), `instruction`. Needs its clip: see below |
+| `writing` | writing | free writing, 3–5 sentences, read by the teacher | `prompt` (`promptLang`, default `en`), `use` (words to use, as in Anki; they are the exercise's words), `sentences`, `example` (shown after the learner hands the text in). No score and no word level: correct the texts from `pnpm report`, and make the next set from the mistakes |
 
 For "which word does not fit", use `choice` with the words as options and
 `keepOrder`. Examples of each type: the files in `sets/`.

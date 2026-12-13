@@ -52,6 +52,14 @@ const untested = anki.filter((w) => !progress.has(w.word)).sort((a, b) => a.date
 console.log(`In Anki, never tested in the app: ${untested.length}. The oldest:`);
 console.log(`  ${list(untested.slice(0, 30).map((w) => w.word))}`);
 
+const texts = attempts.flatMap((a) => a.exercises.flatMap((e) => e.items.filter((i) => i.graded === false).map((i) => ({ at: a.finishedAt, ...i }))));
+console.log(`\n## Free writing to correct: ${texts.length} texts`);
+for (const t of texts) {
+  console.log(`${t.at.slice(0, 16)} | ${t.prompt}`);
+  console.log(`  Use: ${(t.words ?? []).join(", ")}`);
+  console.log(t.given.split("\n").map((line) => `  > ${line}`).join("\n"));
+}
+
 console.log("\n## Mistakes in the last 5 sets");
 for (const attempt of attempts.slice(-5)) {
   const mistakes = attempt.exercises.flatMap((e) => e.items.filter((i) => !i.correct).map((i) => ({ ...i, type: e.type })));

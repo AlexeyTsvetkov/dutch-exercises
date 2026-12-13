@@ -12,6 +12,7 @@ import { accuracy, activity, addDays, bySkill, localDate, overview, REST_DAYS, s
 import { attemptStore, useAttempts } from "../data/store";
 import { skillLabels } from "../data/skills";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordGrowth, wordProgress, type WordProgress } from "../data/words";
+import { scored } from "../exercises/types";
 import { href } from "../router";
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -211,14 +212,14 @@ export function ResultsPage() {
         <h2 className="section-title">Laatste oefeningen</h2>
         <ul className="recent">
           {recent.map((attempt) => {
-            const items = attempt.exercises.flatMap((e) => e.items);
+            const items = scored(attempt.exercises.flatMap((e) => e.items));
             const correct = items.filter((i) => i.correct).length;
             return (
               <li key={attempt.id}>
                 <a href={href({ page: "set", setId: attempt.setId })}>{findSet(attempt.setId)?.title ?? attempt.setTitle}</a>
                 <span className="muted">{localDate(attempt.finishedAt)}</span>
                 <span className="num">
-                  {correct} / {items.length}
+                  {items.length ? `${correct} / ${items.length}` : "✎"}
                 </span>
               </li>
             );
