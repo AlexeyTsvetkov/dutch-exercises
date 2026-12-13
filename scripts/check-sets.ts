@@ -38,11 +38,7 @@ for (const file of files) {
   const unknown = unknownWords(texts, knownWords([...lists, ...explained]));
   const list = [...unknown].map(([word, count]) => (count > 1 ? `${word} (${count})` : word)).join(", ");
   const entries = new Set([...lists, ...set.newWords]);
-  type Answer = { id: string; words?: string[] };
-  // A reading text has its words per question.
-  const answers = set.exercises.flatMap((exercise): Answer[] =>
-    Array.isArray(exercise.questions) ? (exercise.questions as Answer[]).map((q) => ({ ...q, id: `${exercise.id}/${q.id}` })) : [exercise],
-  );
+  const answers = set.exercises.flatMap((exercise) => getKind(exercise.type)!.answerWords?.(exercise) ?? [exercise]);
   const untested = answers.filter((a) => !a.words?.length).map((a) => a.id);
   const strange = [...new Set(answers.flatMap((a) => a.words ?? []).filter((word) => !entries.has(word)))];
   const notes = [

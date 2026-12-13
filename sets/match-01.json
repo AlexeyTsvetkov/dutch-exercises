@@ -1,0 +1,83 @@
+{
+  "id": "match-01",
+  "title": "Words that belong together",
+  "description": "Opposites, verbs that go with a noun, de or het, and when or where.",
+  "created": "2026-12-14",
+  "tags": [],
+  "newWords": [],
+  "exercises": [
+    {
+      "id": "opposites",
+      "type": "match",
+      "instruction": "Wat is het tegenovergestelde? (the opposite)",
+      "pairs": [
+        { "left": "open", "right": "dicht", "words": ["open", "dicht"] },
+        { "left": "duur", "right": "goedkoop", "words": ["duur", "goedkoop"] },
+        { "left": "vol", "right": "leeg", "words": ["vol", "leeg"] },
+        { "left": "schoon", "right": "vies", "words": ["schoon", "vies"] },
+        { "left": "makkelijk", "right": "moeilijk", "words": ["makkelijk", "moeilijk"] },
+        { "left": "vroeg", "right": "laat", "words": ["vroeg", "laat"] }
+      ]
+    },
+    {
+      "id": "verbs",
+      "type": "match",
+      "instruction": "Which verb goes with the noun?",
+      "pairs": [
+        { "left": "het formulier", "right": "invullen", "words": ["het formulier", "invullen"] },
+        { "left": "het abonnement", "right": "opzeggen", "words": ["het abonnement", "opzeggen"] },
+        { "left": "de afspraak", "right": "afzeggen", "words": ["de afspraak", "afzeggen"] },
+        { "left": "de rekening", "right": "betalen", "words": ["de rekening", "betalen"] },
+        { "left": "het rijbewijs", "right": "aanvragen", "words": ["het rijbewijs", "aanvragen"] }
+      ],
+      "explanation": "*Opzeggen* ends a contract (an abonnement); *afzeggen* cancels one appointment."
+    },
+    {
+      "id": "de-het",
+      "type": "match",
+      "skill": "grammar",
+      "instruction": "de or het?",
+      "groups": [
+        {
+          "name": "de",
+          "items": [
+            { "text": "vergadering", "word": "de vergadering" },
+            { "text": "informatie", "word": "de informatie" },
+            { "text": "keuken", "word": "de keuken" },
+            { "text": "rekening", "word": "de rekening" }
+          ]
+        },
+        {
+          "name": "het",
+          "items": [
+            { "text": "gebouw", "word": "het gebouw" },
+            { "text": "abonnement", "word": "het abonnement" },
+            { "text": "kaartje", "word": "het kaartje" },
+            { "text": "centrum", "word": "het centrum" }
+          ]
+        }
+      ],
+      "explanation": "-ing, -tie: **de**. ge-, -ment, -je, -um: **het**."
+    },
+    {
+      "id": "when-where",
+      "type": "match",
+      "instruction": "Wanneer of waar?",
+      "groups": [
+        { "name": "wanneer?", "items": ["gisteren", "binnenkort", "meteen", "overdag"] },
+        { "name": "waar?", "items": ["buiten", "thuis", "links", "tegenover"] }
+      ]
+    },
+    {
+      "id": "odd-one-out",
+      "type": "choice",
+      "instruction": "Welk woord past niet? (which word does not fit)",
+      "prompt": "maandag · woensdag · januari · zaterdag",
+      "options": ["maandag", "woensdag", "januari", "zaterdag"],
+      "answer": "januari",
+      "keepOrder": true,
+      "words": ["januari"],
+      "explanation": "*Januari* is a month; the others are days."
+    }
+  ]
+}

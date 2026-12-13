@@ -118,6 +118,7 @@ export const readingKind: ExerciseKind<ReadingExercise> = {
   schema,
   View: ReadingView,
   questionCount: (ex) => ex.questions.length,
+  answerWords: (ex) => ex.questions.map((q) => ({ id: `${ex.id}/${q.id}`, words: q.words })),
   explainedWords: (ex) => Object.keys(ex.glossary ?? {}),
   dutchText: (ex) => [
     ...(ex.title ? [ex.title] : []),

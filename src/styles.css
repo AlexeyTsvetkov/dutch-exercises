@@ -795,6 +795,71 @@ input {
   color: var(--good);
 }
 
+/* Match */
+
+.match {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.match-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 14px;
+  text-align: left;
+  font-size: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.match-row:disabled {
+  cursor: default;
+}
+
+.match-right {
+  color: var(--muted);
+}
+
+.match-active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.match-good {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.match-bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.match-good .match-right,
+.match-bad .match-right {
+  color: var(--text);
+}
+
+.match-bad .match-right {
+  text-decoration: line-through;
+}
+
+.match-fix {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 700;
+  color: var(--good);
+  text-decoration: none;
+}
+
 /* Results */
 
 .page-header {

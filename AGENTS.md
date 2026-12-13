@@ -77,8 +77,10 @@ learner to write a recognized one.
 | `reading` | reading | a text with questions | `label` (`E-mail`, `Brief`, `Mededeling`, `Advertentie`), `title`, `text` (empty line = paragraph), `questions` [{`id`, `question`, `options` (3), `answer`, `explanation`, `words`}], `glossary` {word: meaning}, `timeLimitMinutes` |
 | `order` | grammar | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
 | `cloze` | vocabulary | known words in a new short text | `text` with `{{huis}}` gaps (`{{huis\|woning}}` accepts both), `bank` (tiles to place: recognize; without it the learner types: produce), `distractors` (extra tiles), `hints` (one per gap, shown in the empty field), `words` (one per gap, in order), `title`, `instruction` |
+| `match` | vocabulary | associations: opposites, verb + noun, de/het, categories | either `pairs` [{`left`, `right`, `words`}] (2–8; each right item fits only one left item) or `groups` [{`name`, `items`}] (2–4 groups; an item is a string, or {`text`, `word`} when the tested word differs: `{"text": "huis", "word": "het huis"}`), `instruction` |
 
-Examples of each type: the files in `sets/`.
+For "which word does not fit", use `choice` with the words as options and
+`keepOrder`. Examples of each type: the files in `sets/`.
 
 ### Content rules
 
@@ -121,7 +123,8 @@ A type is one file in `src/exercises/` that exports an `ExerciseKind`
 `registry.ts`. Build the view from the shared components in
 `src/components/` (`ChoiceList`, `TextAnswer`, `TileBank`, `Feedback`,
 `Passage`), so it looks like the others, and call `onComplete` once with one
-`ItemResult` per answer. Add an example set, make sure the e2e helper in
+`ItemResult` per answer. If an exercise has more than one answer, add
+`questionCount` and `answerWords`, so the list and `check-sets` count them. Add an example set, make sure the e2e helper in
 `e2e/smoke.spec.ts` can answer it, add a screenshot to `e2e/shots.spec.ts`,
 and show it in the PR (`scripts/publish-shots pr-<n>`).
 
