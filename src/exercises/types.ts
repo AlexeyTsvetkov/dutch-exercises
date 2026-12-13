@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { z } from "zod";
+import { skillSchema, type Skill } from "../data/skills";
 
 /** One scored answer. A multi-part exercise (a reading text) gives one per question. */
 export interface ItemResult {
@@ -23,8 +24,10 @@ export interface ExerciseViewProps<T> {
 /** An exercise type: how its JSON looks, how it is shown, and which Dutch it contains. */
 export interface ExerciseKind<T extends { type: string } = { type: string }> {
   type: T["type"];
-  /** A short name for the badge, for example "Choose". */
+  /** A short Dutch name, shown above the exercise, for example "Kiezen". */
   label: string;
+  /** The skill it trains, unless the exercise or its set says otherwise. */
+  skill: Skill;
   schema: z.ZodType<T>;
   View: ComponentType<ExerciseViewProps<T>>;
   /** All Dutch text in the exercise, for the vocabulary check. */
@@ -42,4 +45,6 @@ export const baseExercise = z.object({
   words: z.array(z.string()).optional(),
   /** Shown after the answer. */
   explanation: z.string().optional(),
+  /** Overrides the skill of the set and of the type. */
+  skill: skillSchema.optional(),
 });

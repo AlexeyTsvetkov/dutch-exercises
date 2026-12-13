@@ -1,4 +1,6 @@
+import { getKind } from "../exercises/registry";
 import type { Attempt } from "./attempts";
+import { skills, type Skill } from "./skills";
 
 export interface Tally {
   answers: number;
@@ -64,6 +66,16 @@ export function byType(attempts: Attempt[]): ({ type: string } & Tally)[] {
   const groups = new Map<string, { correct: boolean }[]>();
   for (const { exercise, item } of items(attempts)) groups.set(exercise.type, [...(groups.get(exercise.type) ?? []), item]);
   return [...groups].map(([type, list]) => ({ type, ...tally(list) })).sort((a, b) => b.answers - a.answers);
+}
+
+/** Answers per skill, for every skill, in the fixed order. */
+export function bySkill(attempts: Attempt[]): ({ skill: Skill } & Tally)[] {
+  const groups = new Map<Skill, { correct: boolean }[]>();
+  for (const { exercise, item } of items(attempts)) {
+    const skill = exercise.skill ?? getKind(exercise.type)?.skill ?? "vocabulary";
+    groups.set(skill, [...(groups.get(skill) ?? []), item]);
+  }
+  return skills.map((skill) => ({ skill, ...tally(groups.get(skill) ?? []) }));
 }
 
 export interface WordStat extends Tally {

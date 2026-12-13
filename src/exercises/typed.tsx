@@ -46,7 +46,8 @@ function TypedView({ exercise, onComplete }: ExerciseViewProps<TypedExercise>) {
 
 export const typedKind: ExerciseKind<TypedExercise> = {
   type: "typed",
-  label: "Schrijven",
+  label: "Typen",
+  skill: "writing",
   schema,
   View: TypedView,
   dutchText: (ex) => [...(ex.promptLang === "nl" ? [ex.prompt] : []), ...ex.answers],

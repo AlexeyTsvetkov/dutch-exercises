@@ -5,9 +5,10 @@ import { EmptyState } from "../components/EmptyState";
 import { MeterList } from "../components/MeterList";
 import { StatTile } from "../components/StatTile";
 import { downloadResults, readResults } from "../data/files";
-import { accuracy, byType, daily, localDate, overview, weakWords } from "../data/stats";
+import { findSet } from "../data/library";
+import { accuracy, bySkill, daily, localDate, overview, weakWords } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
-import { getKind } from "../exercises/registry";
+import { skillLabels } from "../data/skills";
 import { href } from "../router";
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -88,13 +89,15 @@ export function ResultsPage() {
       </section>
 
       <section className="results-section">
-        <h2 className="section-title">Goed per type</h2>
+        <h2 className="section-title">Goed per vaardigheid</h2>
         <MeterList
-          meters={byType(attempts).map((t) => ({
-            label: getKind(t.type)?.label ?? t.type,
-            value: accuracy(t),
-            detail: `${t.answers} antwoorden`,
-          }))}
+          meters={bySkill(attempts)
+            .filter((s) => s.answers > 0)
+            .map((s) => ({
+              label: skillLabels[s.skill],
+              value: accuracy(s),
+              detail: `${s.answers} antwoorden`,
+            }))}
         />
       </section>
 
@@ -134,7 +137,7 @@ export function ResultsPage() {
             const correct = items.filter((i) => i.correct).length;
             return (
               <li key={attempt.id}>
-                <a href={href({ page: "set", setId: attempt.setId })}>{attempt.setTitle}</a>
+                <a href={href({ page: "set", setId: attempt.setId })}>{findSet(attempt.setId)?.title ?? attempt.setTitle}</a>
                 <span className="muted">{localDate(attempt.finishedAt)}</span>
                 <span className="num">
                   {correct} / {items.length}

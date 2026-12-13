@@ -88,6 +88,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
 export const orderKind: ExerciseKind<OrderExercise> = {
   type: "order",
   label: "Volgorde",
+  skill: "grammar",
   schema,
   View: OrderView,
   dutchText: (ex) => [ex.sentence, ...(ex.alternatives ?? [])],
