@@ -1,7 +1,9 @@
 # Agent notes
 
-The app shows Dutch exercise sets to one learner (A2 level, the A2 Lezen
-exam on 2027-01-25). Agents write the sets; the learner does them in the
+The app shows Dutch exercise sets to one learner. The goal is to learn
+Dutch in general: words from Anki, used in many contexts, for reading,
+listening, writing and speaking. The A2 Lezen exam (2027-01-25) is one
+milestone, not the frame. Agents write the sets; the learner does them in the
 browser (https://alexeytsvetkov.github.io/dutch-exercises/) and exports the
 results for the teacher.
 
@@ -23,14 +25,24 @@ digits and dashes, numbered by topic: `reading-02`, `articles-03`.
 ```json
 {
   "id": "reading-02",
-  "title": "Reading: an e-mail from work",
+  "title": "An e-mail from work",
   "description": "One sentence: what it practises.",
   "created": "2026-12-14",
-  "tags": ["reading", "exam"],
+  "skill": "reading",
+  "tags": ["exam"],
   "newWords": [],
   "exercises": [ ... ]
 }
 ```
+
+The home page groups sets by **skill**: `reading`, `listening`,
+`writing`, `grammar`, `vocabulary`. Each type has a default skill (in the
+table); `skill` on the set sets it for all its exercises, and `skill` on an
+exercise overrides both. The results count answers per skill, so pick the
+skill the answer really trains: a de/het choice is `grammar`, not the
+`vocabulary` default of `choice`. The title says what the set is about,
+without the skill ("An e-mail from work", not "Reading: ..."). The tag
+`exam` marks the A2 exam format; the list shows it as *A2-examen*.
 
 Every exercise has an `id` (unique in the set) and a `type`, and may have
 `words` (the tested words, written as in Anki: `het gebouw`) and an
@@ -38,12 +50,12 @@ Every exercise has an `id` (unique in the set) and a `type`, and may have
 the results page counts mistakes per word, and that is how the teacher
 finds weak words.
 
-| type | for | fields |
-|---|---|---|
-| `choice` | one question, 2–6 options | `prompt` (`___` is a gap), `options`, `answer`, `instruction`, `keepOrder` |
-| `typed` | translate, fill a gap | `prompt`, `promptLang` (`nl` default, `en` for English prompts), `answers` (all accepted; the first is shown), `instruction`, `hint` |
-| `reading` | the exam format | `label` (`E-mail`, `Brief`, `Mededeling`, `Advertentie`), `title`, `text` (empty line = paragraph), `questions` [{`id`, `question`, `options` (3), `answer`, `explanation`, `words`}], `glossary` {word: meaning}, `timeLimitMinutes` |
-| `order` | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
+| type | skill | for | fields |
+|---|---|---|---|
+| `choice` | vocabulary | one question, 2–6 options | `prompt` (`___` is a gap), `options`, `answer`, `instruction`, `keepOrder` |
+| `typed` | writing | translate, fill a gap | `prompt`, `promptLang` (`nl` default, `en` for English prompts), `answers` (all accepted; the first is shown), `instruction`, `hint` |
+| `reading` | reading | a text with questions | `label` (`E-mail`, `Brief`, `Mededeling`, `Advertentie`), `title`, `text` (empty line = paragraph), `questions` [{`id`, `question`, `options` (3), `answer`, `explanation`, `words`}], `glossary` {word: meaning}, `timeLimitMinutes` |
+| `order` | grammar | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
 
 Examples of each type: the files in `sets/`.
 
@@ -58,8 +70,9 @@ Examples of each type: the files in `sets/`.
   word (an irregular past tense) is fine if the learner had it.
 - **One correct answer.** For `typed`, list every correct variant in
   `answers`. Case, spaces and final punctuation are ignored; accents count.
-- **Reading texts look like the exam**: a practical text (letter, e-mail,
-  notice, advert, website), questions in Dutch with three options, close
+- **Reading texts are real-life texts**: a letter, e-mail, notice, advert,
+  website, chat message or a short story. Questions in Dutch. For the
+  `exam` tag, follow the exam: a practical text, three options, close
   distractors taken from the text.
 - **Grammar only from the plan's current phase**, and no idioms where the
   English uses another verb.

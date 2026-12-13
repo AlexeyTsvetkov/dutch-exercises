@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mergeAttempts, parseExport, type Attempt } from "./attempts";
-import { byType, daily, lastBySet, overview, weakWords } from "./stats";
+import { bySkill, byType, daily, lastBySet, overview, weakWords } from "./stats";
 
 function attempt(id: string, finishedAt: string, answers: [string, boolean, string[]?][], setId = "s"): Attempt {
   return {
@@ -69,5 +69,17 @@ describe("export", () => {
   it("rejects other files", () => {
     expect(() => parseExport({ hello: 1 })).toThrow("not an Oefenen results file");
     expect(parseExport({ app: "oefenen", version: 1, exportedAt: "", attempts: [first] })).toEqual([first]);
+  });
+});
+
+describe("bySkill", () => {
+  it("uses the recorded skill, or the type's for old results, and lists every skill", () => {
+    const withSkill = attempt("c", "2026-12-13T10:00:00", [["typed", true]]);
+    withSkill.exercises[0].skill = "grammar";
+    const result = bySkill([first, withSkill]);
+    expect(result.map((s) => s.skill)).toEqual(["reading", "listening", "writing", "grammar", "vocabulary"]);
+    expect(result.find((s) => s.skill === "vocabulary")).toMatchObject({ answers: 2, correct: 1 });
+    expect(result.find((s) => s.skill === "writing")).toMatchObject({ answers: 1, correct: 0 });
+    expect(result.find((s) => s.skill === "grammar")).toMatchObject({ answers: 1, correct: 1 });
   });
 });

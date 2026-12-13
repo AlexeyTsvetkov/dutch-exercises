@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Attempt, AttemptExercise } from "../data/attempts";
-import type { ExerciseSet } from "../data/sets";
+import { exerciseSkill, type ExerciseSet } from "../data/sets";
 import { getKind } from "../exercises/registry";
 import type { ItemResult } from "../exercises/types";
 import { Button } from "./Button";
@@ -54,7 +54,7 @@ export function Player({ set, onFinish }: Props) {
   const kind = getKind(exercise.type)!;
   const complete = (items: ItemResult[]) => {
     const ms = Date.now() - shownAt.current;
-    const next = [...results, { exerciseId: exercise.id, type: exercise.type, ms, items }];
+    const next = [...results, { exerciseId: exercise.id, type: exercise.type, skill: exerciseSkill(set, exercise), ms, items }];
     setResults(next);
     if (next.length === set.exercises.length) {
       onFinish?.({

@@ -113,6 +113,7 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
 export const readingKind: ExerciseKind<ReadingExercise> = {
   type: "reading",
   label: "Lezen",
+  skill: "reading",
   schema,
   View: ReadingView,
   questionCount: (ex) => ex.questions.length,

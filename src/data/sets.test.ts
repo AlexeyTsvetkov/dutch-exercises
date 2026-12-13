@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { library } from "./library";
-import { parseSet } from "./sets";
+import { exerciseSkill, parseSet, setSkill } from "./sets";
+import type { Skill } from "./skills";
 
 const valid = {
   id: "demo",
@@ -38,6 +39,31 @@ describe("parseSet", () => {
     expect(parseSet("sets/other.json", valid).errors).toEqual([
       'sets/other.json: id "demo" must match the file name "other"',
     ]);
+  });
+});
+
+describe("skills", () => {
+  const set = (skill?: Skill) => parseSet("sets/demo.json", {
+    id: "demo",
+    title: "Demo",
+    created: "2026-12-14",
+    skill,
+    exercises: [
+      { id: "1", type: "reading", text: "Tekst.", questions: [1, 2, 3].map((n) => ({ id: `q${n}`, question: "Vraag?", options: ["a", "b"], answer: "a" })) },
+      { id: "2", type: "typed", prompt: "huis", answers: ["het huis"], skill: "vocabulary" },
+      { id: "3", type: "typed", prompt: "kamer", answers: ["de kamer"] },
+    ],
+  }).set!;
+
+  it("takes the exercise's skill, then the set's, then the type's", () => {
+    const [reading, vocab, typed] = set().exercises;
+    expect([exerciseSkill(set(), reading), exerciseSkill(set(), vocab), exerciseSkill(set(), typed)]).toEqual(["reading", "vocabulary", "writing"]);
+    expect(exerciseSkill(set("grammar"), typed)).toBe("grammar");
+  });
+
+  it("lists a set under the skill of most of its answers", () => {
+    expect(setSkill(set())).toBe("reading");
+    expect(setSkill(set("grammar"))).toBe("grammar");
   });
 });
 

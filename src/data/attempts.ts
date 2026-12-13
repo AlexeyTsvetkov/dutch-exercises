@@ -1,4 +1,5 @@
 import type { ItemResult } from "../exercises/types";
+import type { Skill } from "./skills";
 
 /** One finished run of a set. This is what the results page and the export use. */
 export interface Attempt {
@@ -13,6 +14,8 @@ export interface Attempt {
 export interface AttemptExercise {
   exerciseId: string;
   type: string;
+  /** Missing in results from before skills existed; then the type's skill counts. */
+  skill?: Skill;
   /** Time from showing the exercise to the last answer. */
   ms: number;
   items: ItemResult[];

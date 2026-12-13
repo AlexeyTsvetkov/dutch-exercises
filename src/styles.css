@@ -856,7 +856,7 @@ input {
 
 .meter {
   display: grid;
-  grid-template-columns: 90px 1fr auto;
+  grid-template-columns: 110px 1fr auto;
   align-items: center;
   gap: 12px;
   font-size: 15px;
@@ -951,4 +951,8 @@ input {
   color: var(--bad);
   text-decoration: underline;
   cursor: pointer;
+}
+
+.set-group + .set-group {
+  margin-top: 36px;
 }

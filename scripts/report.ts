@@ -2,7 +2,7 @@
 // Usage: pnpm report <oefenen-results.json> [--days 14]
 import { readFileSync } from "node:fs";
 import { parseExport } from "../src/data/attempts";
-import { accuracy, byType, daily, overview, weakWords } from "../src/data/stats";
+import { accuracy, bySkill, byType, daily, overview, weakWords } from "../src/data/stats";
 
 const args = process.argv.slice(2);
 const file = args.find((arg) => !arg.startsWith("--"));
@@ -21,6 +21,9 @@ console.log(`## Last ${days} days`);
 for (const day of daily(attempts, new Date(), days)) {
   console.log(`${day.date}  ${day.answers ? `${String(day.answers).padStart(3)} answers  ${pct(day)}` : "  -"}`);
 }
+
+console.log("\n## By skill");
+for (const skill of bySkill(attempts)) console.log(`${skill.skill.padEnd(10)} ${String(skill.answers).padStart(4)} answers  ${skill.answers ? pct(skill) : "-"}`);
 
 console.log("\n## By exercise type");
 for (const type of byType(attempts)) console.log(`${type.type.padEnd(10)} ${String(type.answers).padStart(4)} answers  ${pct(type)}`);

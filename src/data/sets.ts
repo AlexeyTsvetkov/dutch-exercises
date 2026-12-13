@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { getKind } from "../exercises/registry";
+import { skills, skillSchema, type Skill } from "./skills";
 
 const setSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/, "use lowercase letters, digits and dashes"),
@@ -7,6 +8,9 @@ const setSchema = z.object({
   description: z.string().optional(),
   /** The date the set was made, YYYY-MM-DD. The list shows the newest first. */
   created: z.iso.date(),
+  /** The skill of all its exercises, unless an exercise says otherwise. */
+  skill: skillSchema.optional(),
+  /** "exam" marks the A2 exam format. */
   tags: z.array(z.string()).default([]),
   /** Words outside the learner's list that the set uses on purpose. The vocabulary check accepts them. */
   newWords: z.array(z.string()).default([]),
@@ -17,6 +21,7 @@ export interface Exercise {
   type: string;
   id: string;
   words?: string[];
+  skill?: Skill;
   [key: string]: unknown;
 }
 
@@ -73,3 +78,20 @@ export function loadSets(files: Record<string, unknown>): LoadResult {
   return { sets, errors };
 }
 
+
+/** The skill an exercise trains: its own, else the set's, else its type's. */
+export function exerciseSkill(set: Pick<ExerciseSet, "skill">, exercise: Exercise): Skill {
+  return exercise.skill ?? set.skill ?? getKind(exercise.type)?.skill ?? "vocabulary";
+}
+
+/** The skill a set is listed under: its own, else the one most of its answers train. */
+export function setSkill(set: ExerciseSet): Skill {
+  if (set.skill) return set.skill;
+  const counts = new Map<Skill, number>();
+  for (const exercise of set.exercises) {
+    const n = getKind(exercise.type)?.questionCount?.(exercise) ?? 1;
+    const skill = exerciseSkill(set, exercise);
+    counts.set(skill, (counts.get(skill) ?? 0) + n);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1] || skills.indexOf(a[0]) - skills.indexOf(b[0]))[0][0];
+}

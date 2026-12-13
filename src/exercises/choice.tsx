@@ -48,6 +48,7 @@ function ChoiceView({ exercise, onComplete }: ExerciseViewProps<ChoiceExercise>)
 export const choiceKind: ExerciseKind<ChoiceExercise> = {
   type: "choice",
   label: "Kiezen",
+  skill: "vocabulary",
   schema,
   View: ChoiceView,
   dutchText: (ex) => [ex.prompt, ...ex.options],
