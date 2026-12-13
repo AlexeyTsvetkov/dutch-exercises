@@ -102,6 +102,7 @@ export const readingKind: ExerciseKind<ReadingExercise> = {
   label: "Read",
   schema,
   View: ReadingView,
+  questionCount: (ex) => ex.questions.length,
   dutchText: (ex) => [
     ...(ex.title ? [ex.title] : []),
     ex.text,

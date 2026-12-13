@@ -29,3 +29,9 @@ branch and prints the Markdown links.
   view and a list of its Dutch text. The views use shared components
   (`ChoiceList`, `TextAnswer`, `Feedback`), so every type looks and behaves
   the same. To add a type, write one file and list it in `registry.ts`.
+- **Results stay in the browser** (localStorage), one record per finished
+  set, with every answer, the tested words and the time. Export and import
+  move them between the phone and the laptop, and to the teacher:
+  `pnpm report <export.json>` prints the same statistics as text. No account
+  and no backend; if syncing becomes a pain, the store is one small module
+  (`src/data/store.ts`) to replace.

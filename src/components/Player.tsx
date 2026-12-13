@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { Attempt, AttemptExercise } from "../data/attempts";
 import type { ExerciseSet } from "../data/sets";
 import { getKind } from "../exercises/registry";
 import type { ItemResult } from "../exercises/types";
@@ -6,24 +7,20 @@ import { Button } from "./Button";
 import { ProgressBar } from "./ProgressBar";
 import { Summary } from "./Summary";
 
-export interface ExerciseResult {
-  exerciseId: string;
-  type: string;
-  items: ItemResult[];
-}
-
 interface Props {
   set: ExerciseSet;
   /** Called when the last exercise is answered. */
-  onFinish?(results: ExerciseResult[]): void;
+  onFinish?(attempt: Attempt): void;
 }
 
 /** Shows the exercises of a set one by one, then a summary. */
 export function Player({ set, onFinish }: Props) {
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
-  const [results, setResults] = useState<ExerciseResult[]>([]);
+  const [results, setResults] = useState<AttemptExercise[]>([]);
   const continueRef = useRef<HTMLButtonElement>(null);
+  const startedAt = useRef(0);
+  const shownAt = useRef(0);
 
   const exercise = set.exercises[index];
   const done = results.length > index;
@@ -32,6 +29,14 @@ export function Player({ set, onFinish }: Props) {
   useEffect(() => {
     if (done) continueRef.current?.focus();
   }, [done]);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, [round]);
+
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [index, round]);
 
   if (finished) {
     return (
@@ -49,9 +54,19 @@ export function Player({ set, onFinish }: Props) {
 
   const kind = getKind(exercise.type)!;
   const complete = (items: ItemResult[]) => {
-    const next = [...results, { exerciseId: exercise.id, type: exercise.type, items }];
+    const ms = Date.now() - shownAt.current;
+    const next = [...results, { exerciseId: exercise.id, type: exercise.type, ms, items }];
     setResults(next);
-    if (next.length === set.exercises.length) onFinish?.(next);
+    if (next.length === set.exercises.length) {
+      onFinish?.({
+        id: crypto.randomUUID(),
+        setId: set.id,
+        setTitle: set.title,
+        startedAt: new Date(startedAt.current).toISOString(),
+        finishedAt: new Date().toISOString(),
+        exercises: next,
+      });
+    }
   };
 
   return (
