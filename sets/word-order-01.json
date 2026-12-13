@@ -12,6 +12,11 @@
       "id": "1",
       "type": "order",
       "sentence": "Morgen ga ik naar de markt.",
+      "words": [
+        "morgen",
+        "gaan",
+        "de markt"
+      ],
       "translation": "Tomorrow I am going to the market.",
       "alternatives": [
         "Ik ga morgen naar de markt."
@@ -22,6 +27,11 @@
       "id": "2",
       "type": "order",
       "sentence": "Ik moet het formulier invullen.",
+      "words": [
+        "moeten",
+        "het formulier",
+        "invullen"
+      ],
       "translation": "I have to fill in the form.",
       "explanation": "With a modal verb, the infinitive goes to the end."
     },
@@ -29,6 +39,11 @@
       "id": "3",
       "type": "order",
       "sentence": "Ik haal de sleutel morgen op.",
+      "words": [
+        "de sleutel",
+        "ophalen",
+        "morgen"
+      ],
       "translation": "I will pick up the key tomorrow.",
       "alternatives": [
         "Ik haal morgen de sleutel op.",
@@ -40,6 +55,11 @@
       "id": "4",
       "type": "order",
       "sentence": "Op maandag werk ik thuis.",
+      "words": [
+        "maandag",
+        "werken",
+        "thuis"
+      ],
       "translation": "On Monday I work at home.",
       "alternatives": [
         "Ik werk op maandag thuis."
@@ -50,6 +70,10 @@
       "id": "5",
       "type": "order",
       "sentence": "Kunt u mij helpen?",
+      "words": [
+        "kunnen",
+        "helpen"
+      ],
       "translation": "Can you help me?",
       "explanation": "A question: the verb first, the infinitive at the end."
     },
@@ -57,6 +81,11 @@
       "id": "6",
       "type": "order",
       "sentence": "Hoe laat vertrekt de trein?",
+      "words": [
+        "hoe laat",
+        "vertrekken",
+        "de trein"
+      ],
       "translation": "What time does the train leave?",
       "chunks": [
         "Hoe laat",
@@ -68,6 +97,11 @@
       "id": "7",
       "type": "order",
       "sentence": "Vandaag is de bibliotheek gesloten.",
+      "words": [
+        "vandaag",
+        "de bibliotheek",
+        "gesloten"
+      ],
       "translation": "The library is closed today.",
       "alternatives": [
         "De bibliotheek is vandaag gesloten."

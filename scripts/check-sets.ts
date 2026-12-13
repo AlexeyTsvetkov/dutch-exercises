@@ -1,5 +1,6 @@
-// Checks exercise sets before they are committed: the format, and the Dutch
-// words the learner has not seen yet.
+// Checks exercise sets before they are committed: the format, the Dutch
+// words the learner has not seen yet, and the tested `words` (each answer
+// should name them, as in Anki, for the word levels).
 // Usage: pnpm check-sets [set-id ...]
 // Without ids it checks every set. It fails only on format errors; the
 // unknown words are for the author to judge (an inflection it does not know,
@@ -36,7 +37,20 @@ for (const file of files) {
   }
   const unknown = unknownWords(texts, knownWords([...lists, ...explained]));
   const list = [...unknown].map(([word, count]) => (count > 1 ? `${word} (${count})` : word)).join(", ");
-  console.log(`${unknown.size ? "?" : "✓"} ${file}${unknown.size ? `: ${unknown.size} unknown: ${list}` : ""}`);
+  const entries = new Set([...lists, ...set.newWords]);
+  type Answer = { id: string; words?: string[] };
+  // A reading text has its words per question.
+  const answers = set.exercises.flatMap((exercise): Answer[] =>
+    Array.isArray(exercise.questions) ? (exercise.questions as Answer[]).map((q) => ({ ...q, id: `${exercise.id}/${q.id}` })) : [exercise],
+  );
+  const untested = answers.filter((a) => !a.words?.length).map((a) => a.id);
+  const strange = [...new Set(answers.flatMap((a) => a.words ?? []).filter((word) => !entries.has(word)))];
+  const notes = [
+    unknown.size && `${unknown.size} unknown: ${list}`,
+    untested.length && `no words: ${untested.join(", ")}`,
+    strange.length && `words not as in Anki: ${strange.join(", ")}`,
+  ].filter(Boolean);
+  console.log(`${notes.length ? "?" : "✓"} ${file}${notes.length ? `\n  ${notes.join("\n  ")}` : ""}`);
 }
 
 if (ids.length && files.length < ids.length) {

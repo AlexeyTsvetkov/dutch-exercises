@@ -48,6 +48,7 @@ export const typedKind: ExerciseKind<TypedExercise> = {
   type: "typed",
   label: "Typen",
   skill: "writing",
+  mode: "produce",
   schema,
   View: TypedView,
   dutchText: (ex) => [...(ex.promptLang === "nl" ? [ex.prompt] : []), ...ex.answers],

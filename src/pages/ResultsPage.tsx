@@ -4,11 +4,13 @@ import { Button } from "../components/Button";
 import { EmptyState } from "../components/EmptyState";
 import { MeterList } from "../components/MeterList";
 import { StatTile } from "../components/StatTile";
+import { ankiWords } from "../data/anki";
 import { downloadResults, readResults } from "../data/files";
 import { findSet } from "../data/library";
 import { accuracy, bySkill, daily, localDate, overview, weakWords } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
 import { skillLabels } from "../data/skills";
+import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordProgress } from "../data/words";
 import { href } from "../router";
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -69,6 +71,10 @@ export function ResultsPage() {
 
   const total = overview(attempts);
   const words = weakWords(attempts).slice(0, 15);
+  const levels = levelCounts(
+    wordProgress(attempts),
+    ankiWords.filter((w) => !w.form).map((w) => w.word),
+  );
   const recent = [...attempts].reverse().slice(0, 8);
 
   return (
@@ -82,6 +88,15 @@ export function ResultsPage() {
         <StatTile label="Dagen" value={String(total.days)} />
         <StatTile label="Tijd" value={`${total.minutes} min`} />
       </div>
+
+      <section className="results-section">
+        <h2 className="section-title">Woorden</h2>
+        <div className="stat-grid stat-grid-plain">
+          <StatTile label="Gezien" value={String(levels.seen)} detail="in Anki" />
+          <StatTile label="Herkend" value={String(levels.recognized)} detail={`goed in ${RECOGNIZED_CONTEXTS}+ oefeningen`} />
+          <StatTile label="Gebruikt" value={String(levels.used)} detail={`${USED_CONTEXTS}+ keer zelf geschreven`} />
+        </div>
+      </section>
 
       <section className="results-section">
         <h2 className="section-title">Laatste 14 dagen</h2>
