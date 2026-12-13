@@ -860,6 +860,53 @@ input {
   text-decoration: none;
 }
 
+/* Dialogue: the other speaker on the left, the learner on the right. */
+
+.dialogue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.bubble {
+  display: grid;
+  gap: 6px;
+  max-width: 85%;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 18px;
+}
+
+.bubble-mine {
+  justify-self: end;
+  background: var(--surface-2);
+}
+
+.bubble-open {
+  width: 85%;
+  background: transparent;
+  border-style: dashed;
+}
+
+.bubble-speaker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.bubble-wrong {
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+.bubble .feedback {
+  font-size: 15px;
+}
+
 /* Results */
 
 .page-header {

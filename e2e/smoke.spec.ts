@@ -3,7 +3,16 @@ import { expect, test, type Page } from "@playwright/test";
 /** Answers the current exercise with whatever is on the screen. */
 async function answerAnything(page: Page) {
   const input = page.getByRole("textbox", { name: "Answer" });
-  if (await page.locator(".match").isVisible()) {
+  if (await page.locator(".dialogue").isVisible()) {
+    const open = page.locator(".bubble-open");
+    while ((await open.count()) > 0) {
+      const field = open.getByRole("textbox");
+      if (await field.isVisible()) {
+        await field.fill("iets");
+        await field.press("Enter");
+      } else await open.locator(".choice").first().click();
+    }
+  } else if (await page.locator(".match").isVisible()) {
     const check = page.getByRole("button", { name: "Controleren" });
     while (await check.isDisabled()) await page.locator(".tile-bank .tile").first().click();
     await check.click();
@@ -33,7 +42,7 @@ test("lists the sets", async ({ page }) => {
   await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
-for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
+for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
   await page.goto(`/#/set/${setId}`);
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
 

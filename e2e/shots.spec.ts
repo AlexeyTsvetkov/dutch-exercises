@@ -134,3 +134,15 @@ test("match pairs and groups", async ({ page }) => {
   for (const group of ["de", "de", "het"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${group}$`) }).click();
   await shot(page, "match-groups");
 });
+
+test("dialogue", async ({ page }) => {
+  await page.goto("/#/set/dialogue-01");
+  await page.getByRole("button", { name: "Ik wil graag een afspraak maken." }).click();
+  await page.getByRole("button", { name: "Ik ben morgen ziek." }).click();
+  await shot(page, "dialogue-choice");
+  await page.getByRole("button", { name: "Ja, graag." }).click();
+  await page.keyboard.press("Enter");
+  await page.getByRole("textbox").fill("Ik wil mijn pas verlengen");
+  await page.keyboard.press("Enter");
+  await shot(page, "dialogue-typed");
+});

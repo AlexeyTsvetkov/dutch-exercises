@@ -78,6 +78,7 @@ learner to write a recognized one.
 | `order` | grammar | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
 | `cloze` | vocabulary | known words in a new short text | `text` with `{{huis}}` gaps (`{{huis\|woning}}` accepts both), `bank` (tiles to place: recognize; without it the learner types: produce), `distractors` (extra tiles), `hints` (one per gap, shown in the empty field), `words` (one per gap, in order), `title`, `instruction` |
 | `match` | vocabulary | associations: opposites, verb + noun, de/het, categories | either `pairs` [{`left`, `right`, `words`}] (2–8; each right item fits only one left item) or `groups` [{`name`, `items`}] (2–4 groups; an item is a string, or {`text`, `word`} when the tested word differs: `{"text": "huis", "word": "het huis"}`), `instruction` |
+| `dialogue` | writing | a conversation; the learner says some lines | `you` (the learner's speaker), `lines`: said lines {`speaker`, `text`} and turns {`speaker`, `options` + `answer` (choose: recognize) or `answers` + `hint` (type: produce), `explanation`, `words`}, `title`, `instruction`. Distractors must be wrong in the situation, not only in grammar. A dialogue with only choices trains `reading`: set `skill` |
 
 For "which word does not fit", use `choice` with the words as options and
 `keepOrder`. Examples of each type: the files in `sets/`.

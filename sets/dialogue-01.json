@@ -1,0 +1,73 @@
+{
+  "id": "dialogue-01",
+  "title": "At the doctor's and at the library",
+  "description": "Short conversations: choose the right line, then write your own.",
+  "created": "2026-12-14",
+  "tags": [],
+  "newWords": ["hallo"],
+  "exercises": [
+    {
+      "id": "huisarts",
+      "type": "dialogue",
+      "skill": "reading",
+      "title": "Bij de huisarts",
+      "instruction": "You call the doctor's. Choose what you say.",
+      "you": "U",
+      "lines": [
+        { "speaker": "Medewerker", "text": "Hallo, met de huisarts. Kan ik u helpen?" },
+        {
+          "speaker": "U",
+          "options": ["Ik wil graag een afspraak maken.", "Ik wil graag een kaartje kopen.", "Ik heb gisteren een afspraak."],
+          "answer": "Ik wil graag een afspraak maken.",
+          "words": ["de afspraak", "maken"]
+        },
+        { "speaker": "Medewerker", "text": "Waarom wilt u een afspraak?" },
+        {
+          "speaker": "U",
+          "options": ["Ik ben ziek. Ik heb sinds gisteren koorts.", "Ik ben morgen ziek.", "Ik heb een nieuwe fiets."],
+          "answer": "Ik ben ziek. Ik heb sinds gisteren koorts.",
+          "words": ["ziek", "sinds", "de koorts"],
+          "explanation": "*Morgen ziek* is in the future: you do not know that yet."
+        },
+        { "speaker": "Medewerker", "text": "Kunt u morgen komen?" },
+        {
+          "speaker": "U",
+          "options": ["Ja, graag.", "Nee, gisteren.", "Ja, ik heb koorts."],
+          "answer": "Ja, graag.",
+          "words": ["graag"]
+        }
+      ]
+    },
+    {
+      "id": "bibliotheek",
+      "type": "dialogue",
+      "title": "In de bibliotheek",
+      "instruction": "Write what you say. The hint tells you what to say.",
+      "you": "U",
+      "lines": [
+        { "speaker": "Medewerker", "text": "Hallo, kan ik u helpen?" },
+        {
+          "speaker": "U",
+          "hint": "I want to extend my library card (de pas, verlengen).",
+          "answers": ["Ik wil mijn pas verlengen.", "Ik wil graag mijn pas verlengen.", "Ik wil mijn pas graag verlengen."],
+          "words": ["de pas", "verlengen"],
+          "explanation": "*Willen* is in second place; the infinitive *verlengen* goes to the end."
+        },
+        { "speaker": "Medewerker", "text": "Dat kan. Wilt u pinnen of contant betalen?" },
+        {
+          "speaker": "U",
+          "hint": "I pay by card (pinnen).",
+          "answers": ["Ik wil pinnen.", "Ik wil graag pinnen.", "Ik pin.", "Pinnen, graag.", "Pinnen."],
+          "words": ["pinnen"]
+        },
+        { "speaker": "Medewerker", "text": "Alstublieft. Uw pas is weer geldig." },
+        {
+          "speaker": "U",
+          "options": ["Dank je wel!", "Tot gisteren!", "Hoe laat?"],
+          "answer": "Dank je wel!",
+          "words": ["dank je wel"]
+        }
+      ]
+    }
+  ]
+}
