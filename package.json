@@ -12,7 +12,8 @@
     "typecheck": "tsc -b",
     "e2e": "playwright test",
     "shots": "SHOTS=1 playwright test e2e/shots.spec.ts",
-    "report": "tsx scripts/report.ts"
+    "report": "tsx scripts/report.ts",
+    "check-sets": "tsx scripts/check-sets.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

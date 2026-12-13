@@ -28,6 +28,8 @@ const schema = baseExercise
     /** The text. An empty line starts a new paragraph. */
     text: z.string().min(1),
     questions: z.array(question).min(1),
+    /** New words with their meaning, shown under the text: { "de huurder": "tenant" }. */
+    glossary: z.record(z.string(), z.string()).optional(),
     /** A suggested time, shown as a stopwatch. */
     timeLimitMinutes: z.number().positive().optional(),
   })
@@ -71,6 +73,16 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
         </p>
       )}
       <Passage label={exercise.label} title={exercise.title} text={exercise.text} />
+      {exercise.glossary && (
+        <dl className="glossary">
+          {Object.entries(exercise.glossary).map(([word, meaning]) => (
+            <div key={word}>
+              <dt lang="nl">{word}</dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <ol className="questions">
         {exercise.questions.map((q, i) => {
           const selected = answers[q.id];
@@ -103,6 +115,7 @@ export const readingKind: ExerciseKind<ReadingExercise> = {
   schema,
   View: ReadingView,
   questionCount: (ex) => ex.questions.length,
+  explainedWords: (ex) => Object.keys(ex.glossary ?? {}),
   dutchText: (ex) => [
     ...(ex.title ? [ex.title] : []),
     ex.text,

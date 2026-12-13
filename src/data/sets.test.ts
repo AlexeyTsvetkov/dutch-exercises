@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { library, parseSet } from "./sets";
+import { library } from "./library";
+import { parseSet } from "./sets";
 
 const valid = {
   id: "demo",

@@ -1,6 +1,6 @@
 import { EmptyState } from "../components/EmptyState";
 import { Player } from "../components/Player";
-import { findSet } from "../data/sets";
+import { findSet } from "../data/library";
 import { attemptStore } from "../data/store";
 import { href } from "../router";
 

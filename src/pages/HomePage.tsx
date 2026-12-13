@@ -1,5 +1,5 @@
 import { EmptyState } from "../components/EmptyState";
-import { library } from "../data/sets";
+import { library } from "../data/library";
 import { accuracy, lastBySet } from "../data/stats";
 import { useAttempts } from "../data/store";
 import { getKind } from "../exercises/registry";
