@@ -1,0 +1,26 @@
+import { href, useRoute } from "./router";
+import { HomePage } from "./pages/HomePage";
+
+export function App() {
+  const route = useRoute();
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <a className="brand" href={href({ page: "home" })}>
+          Oefenen
+        </a>
+        <nav className="nav">
+          <a href={href({ page: "home" })} aria-current={route.page !== "results" ? "page" : undefined}>
+            Practice
+          </a>
+          <a href={href({ page: "results" })} aria-current={route.page === "results" ? "page" : undefined}>
+            Results
+          </a>
+        </nav>
+      </header>
+      <main className="content">
+        <HomePage />
+      </main>
+    </div>
+  );
+}
