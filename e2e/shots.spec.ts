@@ -68,8 +68,12 @@ test.describe("results", () => {
 
   test("results page", async ({ page }) => {
     await page.goto("/#/results");
-    await page.locator(".activity-day").nth(12).hover();
+    await page.locator(".heat").nth(170).hover();
     await shot(page, "results");
+    const line = page.locator(".chart svg").nth(1);
+    const box = (await line.boundingBox())!;
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
+    await line.screenshot({ path: "shots/word-growth.png" });
   });
 
   test("home with scores", async ({ page }) => {

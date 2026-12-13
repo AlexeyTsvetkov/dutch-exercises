@@ -1,7 +1,7 @@
 import { getKind } from "../exercises/registry";
 import type { Mode } from "../exercises/types";
 import type { Attempt } from "./attempts";
-import { localDate } from "./stats";
+import { addDays, localDate } from "./stats";
 
 /**
  * How deep a word goes. Anki gives `seen`; understanding it in several
@@ -74,4 +74,37 @@ export function levelCounts(progress: Map<string, WordProgress>, ankiWords: stri
     recognized: list.filter((p) => p.level !== "seen").length,
     used: list.filter((p) => p.level === "used").length,
   };
+}
+
+export interface GrowthPoint extends LevelCounts {
+  date: string;
+}
+
+/** The level counts at the end of each day, from the first Anki review to `today`. */
+export function wordGrowth(progress: Map<string, WordProgress>, anki: { word: string; date: string }[], today: string): GrowthPoint[] {
+  const firstSeen = new Map<string, string>();
+  for (const { word, date } of anki) if (date) firstSeen.set(word, date);
+  const add = (counts: Map<string, number>, date: string) => counts.set(date, (counts.get(date) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  const recognized = new Map<string, number>();
+  const used = new Map<string, number>();
+  for (const date of firstSeen.values()) add(seen, date);
+  for (const p of progress.values()) {
+    // A word tested in the app but not in Anki counts as seen when it was recognized.
+    if (!firstSeen.has(p.word) && p.recognizedOn) add(seen, p.recognizedOn);
+    if (p.recognizedOn) add(recognized, p.recognizedOn);
+    else if (p.usedOn) add(recognized, p.usedOn);
+    if (p.usedOn) add(used, p.usedOn);
+  }
+  const dates = [...seen.keys(), ...recognized.keys()].sort();
+  if (dates.length === 0) return [];
+  const points: GrowthPoint[] = [];
+  const total = { seen: 0, recognized: 0, used: 0 };
+  for (let date = dates[0]; date <= today; date = addDays(date, 1)) {
+    total.seen += seen.get(date) ?? 0;
+    total.recognized += recognized.get(date) ?? 0;
+    total.used += used.get(date) ?? 0;
+    points.push({ date, ...total });
+  }
+  return points;
 }

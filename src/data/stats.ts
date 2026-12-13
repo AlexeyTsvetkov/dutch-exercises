@@ -123,3 +123,66 @@ export function lastBySet(attempts: Attempt[]): Map<string, SetStat> {
   }
   return result;
 }
+
+/** Adds days to a local date, YYYY-MM-DD. */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return localDate(d);
+}
+
+/** Answers per day for whole weeks, Monday to Sunday, ending with the week of `today`. */
+export function activity(attempts: Attempt[], today: Date, weeks: number): Day[] {
+  const end = localDate(today);
+  const mondayOffset = (new Date(`${end}T12:00:00`).getDay() + 6) % 7;
+  const start = addDays(end, -mondayOffset - (weeks - 1) * 7);
+  const byDate = new Map<string, { correct: boolean }[]>();
+  for (const { attempt, item } of items(attempts)) {
+    const date = localDate(attempt.finishedAt);
+    byDate.set(date, [...(byDate.get(date) ?? []), item]);
+  }
+  return Array.from({ length: weeks * 7 }, (_, i) => {
+    const date = addDays(start, i);
+    return { date, ...tally(byDate.get(date) ?? []) };
+  });
+}
+
+/** Rest days in a row that do not break a streak. */
+export const REST_DAYS = 2;
+
+export interface Streak {
+  /** Practice days in the current streak; 0 if it is broken. */
+  days: number;
+  longest: number;
+  practisedToday: boolean;
+  /** Days the learner can skip before the streak breaks: from tomorrow if practised today, else from today. */
+  restLeft: number;
+}
+
+/**
+ * A streak is a run of practice days where no more than `REST_DAYS` days in
+ * a row are missed. One or two days off do not break it, so a missed day is
+ * not a reason to stop.
+ */
+export function streak(attempts: Attempt[], today: Date): Streak {
+  const dates = [...new Set(attempts.map((a) => localDate(a.finishedAt)))].sort();
+  const runs: number[] = [];
+  let previous: string | undefined;
+  for (const date of dates) {
+    if (previous && date > addDays(previous, REST_DAYS + 1)) runs.push(0);
+    if (runs.length === 0) runs.push(0);
+    runs[runs.length - 1]++;
+    previous = date;
+  }
+  const todayDate = localDate(today);
+  // Missed days after the last practice, today not counted: today is not over.
+  const missed = previous ? Math.round((Date.parse(todayDate) - Date.parse(previous)) / 86_400_000) - 1 : Infinity;
+  const practisedToday = previous === todayDate;
+  const alive = practisedToday || missed <= REST_DAYS;
+  return {
+    days: alive ? runs[runs.length - 1] : 0,
+    longest: Math.max(0, ...runs),
+    practisedToday,
+    restLeft: practisedToday ? REST_DAYS : alive ? REST_DAYS - missed : 0,
+  };
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mergeAttempts, parseExport, type Attempt } from "./attempts";
-import { bySkill, byType, daily, lastBySet, overview, weakWords } from "./stats";
+import { activity, bySkill, byType, daily, streak, lastBySet, overview, weakWords } from "./stats";
 
 function attempt(id: string, finishedAt: string, answers: [string, boolean, string[]?][], setId = "s"): Attempt {
   return {
@@ -81,5 +81,38 @@ describe("bySkill", () => {
     expect(result.find((s) => s.skill === "vocabulary")).toMatchObject({ answers: 2, correct: 1 });
     expect(result.find((s) => s.skill === "writing")).toMatchObject({ answers: 1, correct: 0 });
     expect(result.find((s) => s.skill === "grammar")).toMatchObject({ answers: 1, correct: 1 });
+  });
+});
+
+describe("streak", () => {
+  const on = (...dates: string[]) => dates.map((date, i) => attempt(`s${i}`, `${date}T20:00:00`, [["choice", true]]));
+  const today = new Date("2026-12-14T09:00:00");
+
+  it("allows up to two rest days in a row", () => {
+    expect(streak(on("2026-12-05", "2026-12-08", "2026-12-11", "2026-12-12"), today)).toEqual({
+      days: 4,
+      longest: 4,
+      practisedToday: false,
+      restLeft: 1,
+    });
+  });
+
+  it("breaks after three rest days in a row, and keeps the longest", () => {
+    const result = streak(on("2026-12-01", "2026-12-02", "2026-12-03", "2026-12-07", "2026-12-08"), new Date("2026-12-12T09:00:00"));
+    expect(result).toMatchObject({ days: 0, longest: 3, restLeft: 0 });
+  });
+
+  it("counts today", () => {
+    expect(streak(on("2026-12-13", "2026-12-14"), today)).toMatchObject({ days: 2, practisedToday: true, restLeft: 2 });
+  });
+});
+
+describe("activity", () => {
+  it("gives whole weeks from Monday, ending with this week", () => {
+    const days = activity([first, second], new Date("2026-12-16T12:00:00"), 2);
+    expect(days).toHaveLength(14);
+    expect(days[0].date).toBe("2026-12-07");
+    expect(days[13].date).toBe("2026-12-20");
+    expect(days.find((d) => d.date === "2026-12-10")?.answers).toBe(3);
   });
 });
