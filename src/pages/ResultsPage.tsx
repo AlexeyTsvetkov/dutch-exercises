@@ -51,7 +51,7 @@ export function ResultsPage() {
 
   const header = (
     <div className="page-header">
-      <h1 className="page-title">Results</h1>
+      <h1 className="page-title">Resultaten</h1>
       {actions}
     </div>
   );
@@ -61,7 +61,7 @@ export function ResultsPage() {
       <>
         {header}
         {message && <p className="message">{message}</p>}
-        <EmptyState title="No results yet">Finish a set, and your answers appear here.</EmptyState>
+        <EmptyState title="Nog geen resultaten">Finish a set, and your answers appear here.</EmptyState>
       </>
     );
   }
@@ -76,39 +76,39 @@ export function ResultsPage() {
       {message && <p className="message">{message}</p>}
 
       <div className="stat-grid">
-        <StatTile label="Correct" value={percent(accuracy(total))} detail={`${total.correct} of ${total.answers} answers`} />
-        <StatTile label="Sets done" value={String(total.attempts)} />
-        <StatTile label="Days" value={String(total.days)} detail="with practice" />
-        <StatTile label="Time" value={`${total.minutes} min`} />
+        <StatTile label="Goed" value={percent(accuracy(total))} detail={`${total.correct} van ${total.answers}`} />
+        <StatTile label="Oefeningen" value={String(total.attempts)} />
+        <StatTile label="Dagen" value={String(total.days)} />
+        <StatTile label="Tijd" value={`${total.minutes} min`} />
       </div>
 
-      <section className="card results-section">
-        <h2 className="section-title">Last 14 days</h2>
+      <section className="results-section">
+        <h2 className="section-title">Laatste 14 dagen</h2>
         <ActivityChart days={daily(attempts, today)} />
       </section>
 
-      <section className="card results-section">
-        <h2 className="section-title">Correct by exercise type</h2>
+      <section className="results-section">
+        <h2 className="section-title">Goed per type</h2>
         <MeterList
           meters={byType(attempts).map((t) => ({
             label: getKind(t.type)?.label ?? t.type,
             value: accuracy(t),
-            detail: `${t.answers} answers`,
+            detail: `${t.answers} antwoorden`,
           }))}
         />
       </section>
 
-      <section className="card results-section">
-        <h2 className="section-title">Words to practise</h2>
+      <section className="results-section">
+        <h2 className="section-title">Moeilijke woorden</h2>
         {words.length === 0 ? (
-          <p className="muted">No word is causing mistakes now.</p>
+          <p className="muted">Geen moeilijke woorden.</p>
         ) : (
           <table className="table">
             <thead>
               <tr>
-                <th>Word</th>
-                <th>Wrong</th>
-                <th>Last answer</th>
+                <th>Woord</th>
+                <th>Fout</th>
+                <th>Laatste antwoord</th>
               </tr>
             </thead>
             <tbody>
@@ -116,9 +116,9 @@ export function ResultsPage() {
                 <tr key={word.word}>
                   <td lang="nl">{word.word}</td>
                   <td className="num">
-                    {word.wrong} of {word.answers}
+                    {word.wrong} van {word.answers}
                   </td>
-                  <td>{word.lastWrong ? <span className="pill-bad">✗ wrong</span> : <span className="pill-good">✓ right</span>}</td>
+                  <td>{word.lastWrong ? <span className="pill-bad">✗ fout</span> : <span className="pill-good">✓ goed</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -126,8 +126,8 @@ export function ResultsPage() {
         )}
       </section>
 
-      <section className="card results-section">
-        <h2 className="section-title">Recent sets</h2>
+      <section className="results-section">
+        <h2 className="section-title">Laatste oefeningen</h2>
         <ul className="recent">
           {recent.map((attempt) => {
             const items = attempt.exercises.flatMap((e) => e.items);

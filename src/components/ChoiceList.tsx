@@ -42,7 +42,7 @@ export function ChoiceList({ options, answer, selected, onSelect, keyboard = tru
             <span className="choice-key" aria-hidden>
               {state === "choice-good" ? "✓" : state === "choice-bad" ? "✗" : i + 1}
             </span>
-            {option}
+            <span lang="nl">{option}</span>
           </button>
         );
       })}

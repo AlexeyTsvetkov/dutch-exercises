@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 
 test("a finished set shows up in the results, and survives export and import", async ({ page, browser }) => {
   await page.goto("/#/set/articles-01");
-  await expect(page.getByText("New").first()).toBeHidden();
+  await expect(page.getByText("Nieuw").first()).toBeHidden();
   for (let i = 0; i < 12; i++) {
     await page.keyboard.press("1");
     await page.keyboard.press("Enter");
@@ -15,7 +15,7 @@ test("a finished set shows up in the results, and survives export and import", a
   }
   await expect(page.locator(".score")).toBeVisible();
 
-  await page.getByRole("link", { name: "Results" }).click();
+  await page.getByRole("link", { name: "Resultaten" }).click();
   await expect(page.locator(".recent li")).toHaveCount(1);
   await expect(page.getByRole("cell", { name: "het gebouw" })).toBeVisible();
 
@@ -28,7 +28,7 @@ test("a finished set shows up in the results, and survives export and import", a
   // A new browser, like another device: import the file there.
   const other = await (await browser.newContext()).newPage();
   await other.goto("/#/results");
-  await expect(other.getByText("No results yet")).toBeVisible();
+  await expect(other.getByText("Nog geen resultaten")).toBeVisible();
   await other.locator("input[type=file]").setInputFiles(file);
   await expect(other.getByText("Imported 1 new attempt.")).toBeVisible();
   await expect(other.locator(".recent li")).toHaveCount(1);

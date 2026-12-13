@@ -10,10 +10,10 @@ interface Props {
 export function Feedback({ correct, expected, explanation }: Props) {
   return (
     <div className={`feedback ${correct ? "feedback-good" : "feedback-bad"}`} role="status">
-      <p className="feedback-title">{correct ? "Correct" : "Not quite"}</p>
+      <p className="feedback-title">{correct ? "Goed!" : "Niet goed"}</p>
       {!correct && expected && (
         <p className="feedback-expected">
-          Answer: <strong>{expected}</strong>
+          Antwoord: <strong lang="nl">{expected}</strong>
         </p>
       )}
       {explanation && (

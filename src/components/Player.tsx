@@ -41,7 +41,6 @@ export function Player({ set, onFinish }: Props) {
   if (finished) {
     return (
       <Summary
-        set={set}
         results={results}
         onRestart={() => {
           setResults([]);
@@ -77,14 +76,14 @@ export function Player({ set, onFinish }: Props) {
           {index + 1} / {set.exercises.length}
         </span>
       </div>
-      <section className="card exercise" key={`${round}-${exercise.id}`}>
-        <span className="badge">{kind.label}</span>
+      <section className="exercise" key={`${round}-${exercise.id}`}>
+        <span className="exercise-kind">{kind.label}</span>
         <kind.View exercise={exercise} onComplete={complete} />
       </section>
       {done && (
         <div className="player-actions">
           <Button ref={continueRef} onClick={() => setIndex(index + 1)}>
-            {index + 1 === set.exercises.length ? "See results" : "Continue"}
+            {index + 1 === set.exercises.length ? "Naar de score" : "Verder"}
           </Button>
         </div>
       )}

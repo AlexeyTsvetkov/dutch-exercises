@@ -10,10 +10,10 @@ export function HomePage() {
   const last = lastBySet(useAttempts());
   return (
     <>
-      <h1 className="page-title">Practice</h1>
+      <h1 className="page-title">Oefeningen</h1>
       {errors.length > 0 && (
-        <div className="card notice-bad">
-          <p className="section-title">Some sets have errors and are hidden</p>
+        <div className="notice-bad">
+          <p>Some sets have errors and are hidden:</p>
           <ul>
             {errors.map((error) => (
               <li key={error}>{error}</li>
@@ -26,35 +26,25 @@ export function HomePage() {
       ) : (
         <ul className="set-list">
           {sets.map((set) => {
-            const kinds = [...new Set(set.exercises.map((ex) => getKind(ex.type)?.label))];
+            const kinds = [...new Set(set.exercises.map((ex) => getKind(ex.type)?.label))].join(", ");
             const stat = last.get(set.id);
             const questions = set.exercises.reduce((sum, ex) => sum + (getKind(ex.type)?.questionCount?.(ex) ?? 1), 0);
             return (
               <li key={set.id}>
-                <a className="card set-card" href={href({ page: "set", setId: set.id })}>
+                <a className="set-row" href={href({ page: "set", setId: set.id })}>
                   <span className="set-head">
                     <span className="set-title">{set.title}</span>
                     {stat ? (
-                      <span className={`set-score ${accuracy(stat) >= 0.8 ? "set-score-good" : ""}`} title="Last score">
+                      <span className={`set-score ${accuracy(stat) >= 0.8 ? "set-score-good" : ""}`} title="Laatste score">
                         {stat.correct}/{stat.answers}
                       </span>
                     ) : (
-                      <span className="set-new">New</span>
+                      <span className="set-new">Nieuw</span>
                     )}
                   </span>
                   {set.description && <span className="muted">{set.description}</span>}
                   <span className="set-meta">
-                    <span>{questions === 1 ? "1 question" : `${questions} questions`}</span>
-                    {kinds.map((label) => (
-                      <span key={label} className="badge">
-                        {label}
-                      </span>
-                    ))}
-                    {set.tags.map((tag) => (
-                      <span key={tag} className="tag">
-                        {tag}
-                      </span>
-                    ))}
+                    {questions === 1 ? "1 vraag" : `${questions} vragen`} · {kinds}
                   </span>
                 </a>
               </li>
