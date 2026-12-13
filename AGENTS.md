@@ -10,7 +10,8 @@ results for the teacher.
 ## Commands
 
 ```sh
-pnpm check-sets [id ...]   # format errors (fail) and unknown Dutch words (to judge)
+pnpm check-sets [id ...]   # format errors and missing audio (fail), unknown Dutch words (to judge)
+pnpm audio                 # make the clips for listening exercises (needs the dotfiles)
 pnpm test                  # unit tests, including "every set is valid"
 pnpm e2e                   # browser tests; they play every set to the end
 pnpm shots                 # screenshots for PRs, in shots/
@@ -79,6 +80,7 @@ learner to write a recognized one.
 | `cloze` | vocabulary | known words in a new short text | `text` with `{{huis}}` gaps (`{{huis\|woning}}` accepts both), `bank` (tiles to place: recognize; without it the learner types: produce), `distractors` (extra tiles), `hints` (one per gap, shown in the empty field), `words` (one per gap, in order), `title`, `instruction` |
 | `match` | vocabulary | associations: opposites, verb + noun, de/het, categories | either `pairs` [{`left`, `right`, `words`}] (2–8; each right item fits only one left item) or `groups` [{`name`, `items`}] (2–4 groups; an item is a string, or {`text`, `word`} when the tested word differs: `{"text": "huis", "word": "het huis"}`), `instruction` |
 | `dialogue` | writing | a conversation; the learner says some lines | `you` (the learner's speaker), `lines`: said lines {`speaker`, `text`} and turns {`speaker`, `options` + `answer` (choose: recognize) or `answers` + `hint` (type: produce), `explanation`, `words`}, `title`, `instruction`. Distractors must be wrong in the situation, not only in grammar. A dialogue with only choices trains `reading`: set `skill` |
+| `listening` | listening | a clip to listen to | `text` (what the clip says; shown after the answer), `questions` (as in `reading`: recognize) or nothing for a dictation (type what you hear: produce, with `alternatives` and `words`), `instruction`. Needs its clip: see below |
 
 For "which word does not fit", use `choice` with the words as options and
 `keepOrder`. Examples of each type: the files in `sets/`.
@@ -102,6 +104,17 @@ For "which word does not fit", use `choice` with the words as options and
 - **Grammar only from the plan's current phase**, and no idioms where the
   English uses another verb.
 - About 5–15 answers a set: one sitting of 5–10 minutes.
+
+### Audio
+
+A `listening` exercise needs its clip in `audio/<set id>--<exercise id>.mp3`.
+`pnpm audio` makes the missing ones and the ones whose text changed, and
+deletes clips no exercise uses; `audio/manifest.json` records the text of
+each clip. It runs `dutch-speak` from the dotfiles (Voxtral TTS, and Whisper
+must hear the same text), so it works only on the teacher's Mac; commit the
+clips. `pnpm check-sets` fails when a clip is missing or stale. Keep the
+texts short (one to three sentences) and spell numbers and times the way
+they are said (*half negen*), so that Whisper can check them.
 
 ### Workflow
 

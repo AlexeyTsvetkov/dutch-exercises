@@ -25,6 +25,8 @@ export interface ItemResult {
 
 export interface ExerciseViewProps<T> {
   exercise: T;
+  /** The URL of the exercise's audio clip, if there is one (see `src/data/audio.ts`). */
+  audio?: string;
   /** Called once, when the learner has answered everything in the exercise. */
   onComplete(results: ItemResult[]): void;
 }
