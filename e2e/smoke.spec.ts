@@ -3,7 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 /** Answers the current exercise with whatever is on the screen. */
 async function answerAnything(page: Page) {
   const input = page.getByRole("textbox", { name: "Answer" });
-  if (await page.locator(".dialogue").isVisible()) {
+  if (await page.locator(".writing").isVisible()) {
+    await page.locator(".writing").fill("Ik ben ziek. Ik kom morgen niet.");
+    await page.getByRole("button", { name: "Inleveren" }).click();
+  } else if (await page.locator(".dialogue").isVisible()) {
     const open = page.locator(".bubble-open");
     while ((await open.count()) > 0) {
       const field = open.getByRole("textbox");
@@ -42,7 +45,7 @@ test("lists the sets", async ({ page }) => {
   await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
-for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
+for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01", "writing-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
   await page.goto(`/#/set/${setId}`);
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
 
@@ -53,7 +56,8 @@ for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "
   }
 
   // The score counts questions, and a reading text has several.
-  await expect(page.locator(".score")).toHaveText(/^\d+ \/ \d+$/);
+  if (setId.startsWith("writing")) await expect(page.getByText("Your 2 texts are saved.")).toBeVisible();
+  else await expect(page.locator(".score")).toHaveText(/^\d+ \/ \d+$/);
   await page.getByRole("button", { name: "Opnieuw" }).click();
   await expect(page.locator(".player-progress .muted")).toHaveText(`1 / ${total}`);
 });

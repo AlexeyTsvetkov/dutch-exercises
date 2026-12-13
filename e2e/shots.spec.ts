@@ -163,3 +163,11 @@ test("listening", async ({ page }) => {
   await page.getByRole("button", { name: "In Utrecht overstappen." }).click();
   await shot(page, "listening-questions");
 });
+
+test("free writing", async ({ page }) => {
+  await page.goto("/#/set/writing-01");
+  await page.locator(".writing").fill("Beste Linda,\nIk ben ziek. Ik kan morgen niet naar de vergadering komen.");
+  await shot(page, "writing");
+  await page.getByRole("button", { name: "Inleveren" }).click();
+  await shot(page, "writing-done");
+});
