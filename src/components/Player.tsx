@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Attempt, AttemptExercise } from "../data/attempts";
+import { audioUrl } from "../data/audio";
 import { exerciseSkill, type ExerciseSet } from "../data/sets";
 import { getKind } from "../exercises/registry";
 import type { ItemResult } from "../exercises/types";
@@ -79,7 +80,7 @@ export function Player({ set, onFinish }: Props) {
       </div>
       <section className="exercise" key={`${round}-${exercise.id}`}>
         <span className="exercise-kind">{kind.label}</span>
-        <kind.View exercise={exercise} onComplete={complete} />
+        <kind.View exercise={exercise} audio={audioUrl(set.id, exercise.id)} onComplete={complete} />
       </section>
       {done && (
         <div className="player-actions">

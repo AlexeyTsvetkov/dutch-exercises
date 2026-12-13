@@ -10,6 +10,7 @@ import { basename, join } from "node:path";
 import { parseSet } from "../src/data/sets";
 import { knownWords, parseWordList, unknownWords } from "../src/data/vocabulary";
 import { getKind } from "../src/exercises/registry";
+import { clipProblem, neededClips, readManifest } from "./clips";
 
 const root = join(import.meta.dirname, "..");
 const ids = process.argv.slice(2);
@@ -47,6 +48,15 @@ for (const file of files) {
     strange.length && `words not as in Anki: ${strange.join(", ")}`,
   ].filter(Boolean);
   console.log(`${notes.length ? "?" : "✓"} ${file}${notes.length ? `\n  ${notes.join("\n  ")}` : ""}`);
+}
+
+// A listening exercise without its clip cannot be done: that is an error.
+const manifest = readManifest();
+for (const clip of neededClips(files)) {
+  const problem = clipProblem(clip, manifest);
+  if (!problem) continue;
+  failed = true;
+  console.log(`✗ audio/${clip.file} is ${problem}. Run pnpm audio.`);
 }
 
 if (ids.length && files.length < ids.length) {

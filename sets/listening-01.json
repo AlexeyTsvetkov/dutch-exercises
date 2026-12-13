@@ -1,0 +1,67 @@
+{
+  "id": "listening-01",
+  "title": "Short messages",
+  "description": "Write what you hear, then answer questions about an announcement and a voicemail.",
+  "created": "2026-12-14",
+  "tags": [],
+  "newWords": ["om", "hallo"],
+  "exercises": [
+    {
+      "id": "afspraak",
+      "type": "listening",
+      "text": "Ik heb morgen een afspraak bij de huisarts.",
+      "words": ["de afspraak", "de huisarts"]
+    },
+    {
+      "id": "bibliotheek",
+      "type": "listening",
+      "text": "De bibliotheek is op maandag gesloten.",
+      "words": ["de bibliotheek", "gesloten"]
+    },
+    {
+      "id": "trein",
+      "type": "listening",
+      "instruction": "An announcement at the station.",
+      "text": "Let op! De trein vertrekt vandaag niet om acht uur, maar om half negen. U moet in Utrecht overstappen.",
+      "questions": [
+        {
+          "id": "tijd",
+          "question": "Hoe laat vertrekt de trein?",
+          "options": ["Om acht uur.", "Om half negen.", "Om half acht."],
+          "answer": "Om half negen.",
+          "words": ["half negen"],
+          "explanation": "*Half negen* is half an hour before nine: 8:30."
+        },
+        {
+          "id": "doen",
+          "question": "Wat moet u doen?",
+          "options": ["In Utrecht overstappen.", "Een nieuw kaartje kopen.", "Naar huis gaan."],
+          "answer": "In Utrecht overstappen.",
+          "words": ["overstappen"]
+        }
+      ]
+    },
+    {
+      "id": "linda",
+      "type": "listening",
+      "instruction": "A voicemail from a colleague.",
+      "text": "Hallo, met Linda. Ik ben ziek. Ik kan morgen niet komen. Ik bel u volgende week.",
+      "questions": [
+        {
+          "id": "waarom",
+          "question": "Waarom komt Linda niet?",
+          "options": ["Ze is ziek.", "Ze heeft geen tijd.", "Ze moet werken."],
+          "answer": "Ze is ziek.",
+          "words": ["ziek"]
+        },
+        {
+          "id": "wanneer",
+          "question": "Wanneer belt Linda?",
+          "options": ["Vandaag.", "Morgen.", "Volgende week."],
+          "answer": "Volgende week.",
+          "words": ["volgende week", "bellen"]
+        }
+      ]
+    }
+  ]
+}

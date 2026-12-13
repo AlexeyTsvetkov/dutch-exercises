@@ -13,7 +13,8 @@
     "e2e": "playwright test",
     "shots": "SHOTS=1 playwright test e2e/shots.spec.ts",
     "report": "tsx scripts/report.ts",
-    "check-sets": "tsx scripts/check-sets.ts"
+    "check-sets": "tsx scripts/check-sets.ts",
+    "audio": "tsx scripts/audio.ts"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",

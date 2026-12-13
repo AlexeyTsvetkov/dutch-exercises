@@ -146,3 +146,20 @@ test("dialogue", async ({ page }) => {
   await page.keyboard.press("Enter");
   await shot(page, "dialogue-typed");
 });
+
+test("listening", async ({ page }) => {
+  await page.goto("/#/set/listening-01");
+  await page.getByRole("button", { name: "Luister" }).click();
+  await shot(page, "listening-dictation");
+  await page.getByRole("textbox").fill("Ik heb morgen een afspraak bij de huisarts");
+  await page.keyboard.press("Enter");
+  await shot(page, "listening-dictation-checked");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await page.getByRole("textbox").fill("x");
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Om acht uur." }).click();
+  await page.getByRole("button", { name: "In Utrecht overstappen." }).click();
+  await shot(page, "listening-questions");
+});
