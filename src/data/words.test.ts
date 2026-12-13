@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Attempt } from "./attempts";
-import { levelCounts, wordProgress } from "./words";
+import { levelCounts, wordGrowth, wordProgress } from "./words";
 
 type Answer = [exerciseId: string, type: string, correct: boolean, words: string[]];
 
@@ -65,5 +65,27 @@ describe("levelCounts", () => {
       ]),
     ];
     expect(levelCounts(wordProgress(attempts), ["het huis", "de kamer"])).toEqual({ seen: 2, recognized: 1, used: 1 });
+  });
+});
+
+describe("wordGrowth", () => {
+  it("adds up the words per day, from the first Anki date to today", () => {
+    const attempts = [
+      attempt("a", "2026-12-11T10:00:00", [
+        ["1", "typed", true, ["het huis"]],
+        ["2", "typed", true, ["het huis"]],
+        ["3", "typed", true, ["het huis"]],
+      ]),
+    ];
+    const anki = [
+      { word: "het huis", date: "2026-12-09" },
+      { word: "de kamer", date: "2026-12-10" },
+    ];
+    expect(wordGrowth(wordProgress(attempts), anki, "2026-12-12")).toEqual([
+      { date: "2026-12-09", seen: 1, recognized: 0, used: 0 },
+      { date: "2026-12-10", seen: 2, recognized: 0, used: 0 },
+      { date: "2026-12-11", seen: 2, recognized: 1, used: 1 },
+      { date: "2026-12-12", seen: 2, recognized: 1, used: 1 },
+    ]);
   });
 });

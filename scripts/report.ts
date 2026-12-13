@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseExport } from "../src/data/attempts";
 import { parseSeenList } from "../src/data/vocabulary";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordProgress } from "../src/data/words";
-import { accuracy, bySkill, byType, daily, overview, weakWords } from "../src/data/stats";
+import { accuracy, bySkill, byType, daily, overview, streak, weakWords } from "../src/data/stats";
 
 const args = process.argv.slice(2);
 const file = args.find((arg) => !arg.startsWith("--"));
@@ -18,7 +18,9 @@ const attempts = parseExport(JSON.parse(readFileSync(file, "utf8")));
 const pct = (t: { answers: number; correct: number }) => `${Math.round(accuracy(t) * 100)}%`;
 
 const total = overview(attempts);
-console.log(`# Results: ${total.attempts} sets, ${total.answers} answers, ${pct(total)} correct, ${total.days} days, ${total.minutes} min\n`);
+console.log(`# Results: ${total.attempts} sets, ${total.answers} answers, ${pct(total)} correct, ${total.days} days, ${total.minutes} min`);
+const run = streak(attempts, new Date());
+console.log(`Streak: ${run.days} days (longest ${run.longest}), ${run.practisedToday ? "practised today" : `${run.restLeft} rest days left`}\n`);
 
 console.log(`## Last ${days} days`);
 for (const day of daily(attempts, new Date(), days)) {
