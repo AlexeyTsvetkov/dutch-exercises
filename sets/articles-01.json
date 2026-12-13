@@ -1,0 +1,231 @@
+{
+  "id": "articles-01",
+  "title": "de or het: the rules",
+  "description": "Endings and compounds that tell you the article.",
+  "created": "2026-12-13",
+  "tags": [
+    "articles"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ gebouw",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het gebouw"
+      ],
+      "explanation": "Starts with **ge-** (not -ing): het."
+    },
+    {
+      "id": "2",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ vergadering",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "de",
+      "keepOrder": true,
+      "words": [
+        "de vergadering"
+      ],
+      "explanation": "Ends in **-ing**: always de."
+    },
+    {
+      "id": "3",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ kaartje",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het kaartje"
+      ],
+      "explanation": "Ends in **-je** (small): always het."
+    },
+    {
+      "id": "4",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ informatie",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "de",
+      "keepOrder": true,
+      "words": [
+        "de informatie"
+      ],
+      "explanation": "Ends in **-tie**: de."
+    },
+    {
+      "id": "5",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ abonnement",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het abonnement"
+      ],
+      "explanation": "Ends in **-ment**: het."
+    },
+    {
+      "id": "6",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ centrum",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het centrum"
+      ],
+      "explanation": "Ends in **-um**: het."
+    },
+    {
+      "id": "7",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ verdieping",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "de",
+      "keepOrder": true,
+      "words": [
+        "de verdieping"
+      ],
+      "explanation": "**-ing** wins over ver-: de."
+    },
+    {
+      "id": "8",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ wachtwoord",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het wachtwoord"
+      ],
+      "explanation": "A compound takes the article of the last part: het woord."
+    },
+    {
+      "id": "9",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ zorgverzekering",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "de",
+      "keepOrder": true,
+      "words": [
+        "de zorgverzekering"
+      ],
+      "explanation": "The last part is verzekering (-ing): de."
+    },
+    {
+      "id": "10",
+      "type": "choice",
+      "instruction": "de or het?",
+      "prompt": "___ buurthuis",
+      "options": [
+        "de",
+        "het"
+      ],
+      "answer": "het",
+      "keepOrder": true,
+      "words": [
+        "het buurthuis"
+      ],
+      "explanation": "The last part is het huis."
+    },
+    {
+      "id": "11",
+      "type": "choice",
+      "instruction": "Choose the word",
+      "prompt": "___ formulier is verplicht.",
+      "options": [
+        "Dit",
+        "Deze"
+      ],
+      "answer": "Dit",
+      "keepOrder": true,
+      "words": [
+        "het formulier",
+        "dit"
+      ],
+      "explanation": "het-word: **dit**. de-word: **deze**."
+    },
+    {
+      "id": "12",
+      "type": "choice",
+      "instruction": "Choose the word",
+      "prompt": "___ vergadering is belangrijk.",
+      "options": [
+        "Dit",
+        "Deze"
+      ],
+      "answer": "Deze",
+      "keepOrder": true,
+      "words": [
+        "de vergadering",
+        "deze"
+      ],
+      "explanation": "de-word: **deze**."
+    },
+    {
+      "id": "13",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the meeting",
+      "promptLang": "en",
+      "answers": [
+        "de vergadering"
+      ],
+      "words": [
+        "de vergadering"
+      ]
+    },
+    {
+      "id": "14",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the building",
+      "promptLang": "en",
+      "answers": [
+        "het gebouw"
+      ],
+      "words": [
+        "het gebouw"
+      ]
+    }
+  ]
+}

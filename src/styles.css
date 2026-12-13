@@ -133,3 +133,411 @@ input {
 .empty .muted {
   margin: 0;
 }
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.badge,
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 999px;
+}
+
+.badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.05s, opacity 0.15s;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.button-secondary {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* Set list */
+
+.set-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.set-card {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.set-card:hover {
+  border-color: var(--accent);
+}
+
+.set-title {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.set-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.set-meta > span:first-child {
+  margin-right: 4px;
+}
+
+.notice-bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.notice-bad ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Player */
+
+.player {
+  display: grid;
+  gap: 16px;
+}
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.exercise {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.exercise > * {
+  margin: 0;
+  width: 100%;
+}
+
+.exercise > .badge {
+  width: auto;
+}
+
+.instruction {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.prompt {
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hint::before {
+  content: "Hint: ";
+  font-weight: 600;
+}
+
+.gap {
+  display: inline-block;
+  min-width: 3em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 0.15em;
+  vertical-align: baseline;
+  height: 1em;
+}
+
+.player-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Answers */
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.choice:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.choice:disabled {
+  cursor: default;
+}
+
+.choice-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.choice-good {
+  border-color: var(--good);
+  background: var(--good-soft);
+  box-shadow: inset 0 0 0 1px var(--good);
+}
+
+.choice-bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+.choice-good .choice-key {
+  background: var(--good);
+  color: var(--surface);
+}
+
+.choice-bad .choice-key {
+  background: var(--bad);
+  color: var(--surface);
+}
+
+.choice:disabled:not(.choice-good, .choice-bad) {
+  opacity: 0.6;
+}
+
+.text-answer {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.input-good {
+  border-color: var(--good);
+  background: var(--good-soft);
+}
+
+.input-bad {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+
+.feedback {
+  border-radius: 10px;
+  padding: 12px 14px;
+  border-left: 4px solid;
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback p + p {
+  margin-top: 4px;
+}
+
+.feedback-good {
+  background: var(--good-soft);
+  border-color: var(--good);
+}
+
+.feedback-bad {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+
+.feedback-title {
+  font-weight: 700;
+}
+
+.feedback-good .feedback-title {
+  color: var(--good);
+}
+
+.feedback-bad .feedback-title {
+  color: var(--bad);
+}
+
+/* Summary */
+
+.summary {
+  display: grid;
+  gap: 16px;
+}
+
+.summary-score {
+  text-align: center;
+}
+
+.summary-score p {
+  margin: 0;
+}
+
+.score {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mistakes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.mistakes li {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mistakes li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.mistake-prompt {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mistake-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.mistake-given {
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+.mistake-expected {
+  color: var(--good);
+  font-weight: 600;
+}
