@@ -75,7 +75,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
       {given === undefined ? (
         <div>
           <Button disabled={placed.length < tiles.length} onClick={check}>
-            Check
+            Controleren
           </Button>
         </div>
       ) : (
@@ -87,7 +87,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
 
 export const orderKind: ExerciseKind<OrderExercise> = {
   type: "order",
-  label: "Order",
+  label: "Volgorde",
   schema,
   View: OrderView,
   dutchText: (ex) => [ex.sentence, ...(ex.alternatives ?? [])],

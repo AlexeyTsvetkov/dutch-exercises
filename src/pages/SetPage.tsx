@@ -8,8 +8,8 @@ export function SetPage({ setId }: { setId: string }) {
   const set = findSet(setId);
   if (!set) {
     return (
-      <EmptyState title="This set does not exist">
-        <a href={href({ page: "home" })}>Back to all sets</a>
+      <EmptyState title="Deze oefening bestaat niet">
+        <a href={href({ page: "home" })}>Alle oefeningen</a>
       </EmptyState>
     );
   }

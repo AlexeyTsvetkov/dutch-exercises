@@ -17,12 +17,13 @@ export function TileBank({ tiles, placed, onChange, locked, correct }: Props) {
         className={`tile-line ${correct === undefined ? "" : correct ? "tile-line-good" : "tile-line-bad"}`}
         aria-label="Your sentence"
       >
-        {placed.length === 0 && <span className="muted tile-placeholder">Tap the words in the right order</span>}
+        {placed.length === 0 && <span className="muted tile-placeholder">Klik op de woorden</span>}
         {placed.map((i) => (
           <button
             key={i}
             type="button"
             className="tile"
+            lang="nl"
             disabled={locked}
             onClick={() => onChange(placed.filter((p) => p !== i))}
           >
@@ -33,7 +34,7 @@ export function TileBank({ tiles, placed, onChange, locked, correct }: Props) {
       {free.length > 0 && (
         <div className="tile-bank" aria-label="Words">
           {free.map((i) => (
-            <button key={i} type="button" className="tile" disabled={locked} onClick={() => onChange([...placed, i])}>
+            <button key={i} type="button" className="tile" lang="nl" disabled={locked} onClick={() => onChange([...placed, i])}>
               {tiles[i]}
             </button>
           ))}

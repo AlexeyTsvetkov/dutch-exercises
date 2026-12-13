@@ -59,7 +59,7 @@ test("word order", async ({ page }) => {
   for (const word of ["morgen", "ga"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
   await shot(page, "order");
   for (const word of ["ik", "naar", "de", "markt"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
-  await page.getByRole("button", { name: "Check" }).click();
+  await page.getByRole("button", { name: "Controleren" }).click();
   await shot(page, "order-correct");
 });
 

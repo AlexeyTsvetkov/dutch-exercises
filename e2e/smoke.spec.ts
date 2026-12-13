@@ -9,7 +9,7 @@ async function answerAnything(page: Page) {
   } else if (await page.locator(".tile-bank").isVisible()) {
     const free = page.locator(".tile-bank .tile");
     while ((await free.count()) > 0) await free.first().click();
-    await page.getByRole("button", { name: "Check" }).click();
+    await page.getByRole("button", { name: "Controleren" }).click();
   } else {
     // A reading text has several questions; answer each one.
     const open = page.locator(".choice:enabled");
@@ -19,8 +19,8 @@ async function answerAnything(page: Page) {
 
 test("lists the sets", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Practice" })).toBeVisible();
-  await expect(page.locator(".set-card").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Oefeningen" })).toBeVisible();
+  await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
 for (const setId of ["articles-01", "reading-01", "word-order-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
@@ -29,12 +29,12 @@ for (const setId of ["articles-01", "reading-01", "word-order-01"]) test(`plays 
 
   for (let i = 0; i < total; i++) {
     await answerAnything(page);
-    await expect(page.getByRole("button", { name: /Continue|See results/ })).toBeFocused();
+    await expect(page.getByRole("button", { name: /Verder|Naar de score/ })).toBeFocused();
     await page.keyboard.press("Enter");
   }
 
   // The score counts questions, and a reading text has several.
   await expect(page.locator(".score")).toHaveText(/^\d+ \/ \d+$/);
-  await page.getByRole("button", { name: "Practice again" }).click();
+  await page.getByRole("button", { name: "Opnieuw" }).click();
   await expect(page.locator(".player-progress .muted")).toHaveText(`1 / ${total}`);
 });

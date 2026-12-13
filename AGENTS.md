@@ -93,3 +93,28 @@ and show it in the PR (`scripts/publish-shots pr-<n>`).
 Results are stored by `src/data/store.ts` (localStorage). The export
 format is `ResultsExport` in `src/data/attempts.ts`; bump its `version` if
 the shape changes.
+
+## Design
+
+Each choice has a reason; keep to these rules, so that the app does not
+drift to the generic look of generated UIs.
+
+- **Paper and ink.** A warm paper background, near-black text, one accent
+  (orange) for focus, progress and the current item. Green and red mean
+  only right and wrong. No gradients, no shadows, no glow.
+- **Two fonts with two jobs.** Dutch text is set in Literata (a serif made
+  for long reading); mark it with `lang="nl"`, and the CSS picks the font.
+  The interface uses Atkinson Hyperlegible Next, made for legibility. Both
+  are self-hosted (`@fontsource-variable`), so there are no requests to
+  other sites. Large numbers use the serif.
+- **Lists, not cards.** Group things with thin rules and space. Radius is
+  6px for controls and 2px for documents. No pill badges.
+- **No decoration without meaning.** No icons, dots or illustrations
+  unless they carry information (✓ and ✗ do).
+- **Real documents.** A reading text looks like what it is: `Passage`
+  picks the look from `label` (an e-mail with a subject line, a notice, an
+  advert). A new label can get its own `.passage-<label>` style.
+- **Dutch for the interface.** Labels, buttons and feedback are in simple
+  Dutch (*Oefeningen*, *Controleren*, *Verder*, *Goed!*). Explanations,
+  instructions and data actions (import, export, delete) stay in English,
+  where a mistake costs more than it teaches.

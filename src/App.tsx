@@ -13,10 +13,10 @@ export function App() {
         </a>
         <nav className="nav">
           <a href={href({ page: "home" })} aria-current={route.page !== "results" ? "page" : undefined}>
-            Practice
+            Oefeningen
           </a>
           <a href={href({ page: "results" })} aria-current={route.page === "results" ? "page" : undefined}>
-            Results
+            Resultaten
           </a>
         </nav>
       </header>
