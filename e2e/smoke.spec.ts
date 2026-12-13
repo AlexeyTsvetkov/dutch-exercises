@@ -3,7 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 /** Answers the current exercise with whatever is on the screen. */
 async function answerAnything(page: Page) {
   const input = page.getByRole("textbox", { name: "Answer" });
-  if (await page.locator(".cloze").isVisible()) {
+  if (await page.locator(".match").isVisible()) {
+    const check = page.getByRole("button", { name: "Controleren" });
+    while (await check.isDisabled()) await page.locator(".tile-bank .tile").first().click();
+    await check.click();
+  } else if (await page.locator(".cloze").isVisible()) {
     const fields = page.locator(".cloze-input");
     for (let i = 0; i < (await fields.count()); i++) await fields.nth(i).fill("iets");
     // With a word bank, fill each empty slot with the first free tile.
@@ -29,7 +33,7 @@ test("lists the sets", async ({ page }) => {
   await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
-for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
+for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
   await page.goto(`/#/set/${setId}`);
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
 

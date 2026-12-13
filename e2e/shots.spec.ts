@@ -119,3 +119,18 @@ test("cloze with a word bank, then typed", async ({ page }) => {
   await page.keyboard.press("Enter");
   await shot(page, "cloze-typed-checked");
 });
+
+test("match pairs and groups", async ({ page }) => {
+  await page.goto("/#/set/match-01");
+  for (const word of ["dicht", "goedkoop", "leeg"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await shot(page, "match-pairs");
+  for (const word of ["moeilijk", "vies", "laat"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await page.getByRole("button", { name: "Controleren" }).click();
+  await shot(page, "match-pairs-checked");
+  await page.keyboard.press("Enter");
+  for (let i = 0; i < 5; i++) await page.locator(".tile-bank .tile").first().click();
+  await page.getByRole("button", { name: "Controleren" }).click();
+  await page.keyboard.press("Enter");
+  for (const group of ["de", "de", "het"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${group}$`) }).click();
+  await shot(page, "match-groups");
+});

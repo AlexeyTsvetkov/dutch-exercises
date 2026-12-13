@@ -211,6 +211,7 @@ export const clozeKind: ExerciseKind<ClozeExercise> = {
   schema,
   View: ClozeView,
   questionCount: (ex) => gapsOf(parseCloze(ex.text)).length,
+  answerWords: (ex) => gapsOf(parseCloze(ex.text)).map((g) => ({ id: `${ex.id}/gap${g.gap + 1}`, words: ex.words && [ex.words[g.gap]] })),
   dutchText: (ex) => [
     ...(ex.title ? [ex.title] : []),
     ex.text.replace(GAP, (_, answers: string) => answers.replace(/\|/g, " ")),

@@ -46,6 +46,8 @@ export interface ExerciseKind<T extends { type: string } = { type: string }> {
   explainedWords?(exercise: T): string[];
   /** How many answers the exercise asks for. One if not set. */
   questionCount?(exercise: T): number;
+  /** The words each answer tests, for the set check. If not set: one answer with the exercise's `words`. */
+  answerWords?(exercise: T): { id: string; words?: string[] }[];
 }
 
 /** Fields that every exercise has. */
