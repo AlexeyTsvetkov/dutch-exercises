@@ -1,0 +1,51 @@
+{
+  "id": "reading-04",
+  "title": "The doctor's practice changes its hours",
+  "description": "A notice in the exam format: when it is closed, and what to do when it is urgent.",
+  "created": "2026-12-14",
+  "skill": "reading",
+  "tags": ["exam"],
+  "newWords": [],
+  "exercises": [
+    {
+      "id": "huisarts",
+      "type": "reading",
+      "label": "Mededeling",
+      "title": "Nieuwe tijden",
+      "timeLimitMinutes": 4,
+      "text": "Geachte patiënt,\n\nVanaf maandag 3 februari is de praktijk op vrijdagmiddag gesloten. U kunt dan niet bellen voor een afspraak.\n\nBent u op vrijdagmiddag ziek en is het dringend? Bel dan de huisartsenpost.\n\nEen afspraak maken kan ook via onze website. Dat kan altijd, ook in het weekend.\n\nEen recept bestellen? Dat kan alleen via de website.\n\nMet vriendelijke groet,\nHuisarts De Linde",
+      "glossary": {
+        "de patiënt": "patient",
+        "de praktijk": "the (doctor's) practice",
+        "de vrijdagmiddag": "Friday afternoon",
+        "de huisartsenpost": "out-of-hours GP service",
+        "het recept": "prescription"
+      },
+      "questions": [
+        {
+          "id": "gesloten",
+          "question": "Wanneer is de praktijk gesloten?",
+          "options": ["Op vrijdagmiddag.", "Op maandag.", "In het weekend."],
+          "answer": "Op vrijdagmiddag.",
+          "words": ["gesloten", "vrijdag"],
+          "explanation": "*Vrijdagmiddag* = Friday afternoon. The weekend is not in the text."
+        },
+        {
+          "id": "dringend",
+          "question": "Het is vrijdagmiddag. U bent ziek en het is dringend. Wat doet u?",
+          "options": ["U belt de huisartsenpost.", "U belt de praktijk.", "U maakt een afspraak via de website."],
+          "answer": "U belt de huisartsenpost.",
+          "words": ["dringend", "bellen"]
+        },
+        {
+          "id": "recept",
+          "question": "Hoe kunt u een recept bestellen?",
+          "options": ["Via de website.", "Telefonisch.", "Bij de balie."],
+          "answer": "Via de website.",
+          "words": ["bestellen", "via"],
+          "explanation": "The text says *alleen via de website*: only on the website."
+        }
+      ]
+    }
+  ]
+}

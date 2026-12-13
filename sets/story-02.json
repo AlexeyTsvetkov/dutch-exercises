@@ -1,0 +1,71 @@
+{
+  "id": "story-02",
+  "title": "Omar and Sanne 2: the first day at work",
+  "description": "Omar's train is late on his first day. Read, then call his colleague.",
+  "created": "2026-12-14",
+  "skill": "reading",
+  "tags": ["story"],
+  "newWords": ["Omar", "Linda", "om", "e-mail", "hallo"],
+  "exercises": [
+    {
+      "id": "verhaal",
+      "type": "reading",
+      "label": "Verhaal",
+      "title": "De eerste dag",
+      "text": "Het is maandag. Omar staat vroeg op. Om half acht neemt hij de trein naar de stad.\n\nMaar de trein is te laat! Omar belt zijn nieuwe collega Linda. 'Ik kom een kwartier later,' zegt hij. 'Dat is goed,' zegt Linda. 'De vergadering begint om tien uur.'\n\nOm negen uur is Omar op zijn werk. Het gebouw is groot. Linda wacht bij de balie. Ze geeft hem een pas en zegt: 'Uw wachtwoord staat in uw e-mail.'",
+      "questions": [
+        {
+          "id": "trein",
+          "question": "Waarom belt Omar Linda?",
+          "options": ["De trein is te laat.", "Hij is ziek.", "Hij is zijn pas vergeten."],
+          "answer": "De trein is te laat.",
+          "words": ["te laat", "bellen"]
+        },
+        {
+          "id": "vergadering",
+          "question": "Hoe laat begint de vergadering?",
+          "options": ["Om tien uur.", "Om negen uur.", "Om half acht."],
+          "answer": "Om tien uur.",
+          "words": ["de vergadering", "beginnen"]
+        },
+        {
+          "id": "balie",
+          "question": "Wat krijgt Omar bij de balie?",
+          "options": ["Een pas.", "Een kaartje.", "Een e-mail."],
+          "answer": "Een pas.",
+          "words": ["de balie", "de pas"]
+        }
+      ]
+    },
+    {
+      "id": "bellen",
+      "type": "dialogue",
+      "title": "Omar belt Linda",
+      "instruction": "You are Omar. Write what you say.",
+      "you": "Omar",
+      "lines": [
+        { "speaker": "Linda", "text": "Met Linda." },
+        {
+          "speaker": "Omar",
+          "hint": "Say who you are: Omar, the new colleague.",
+          "answers": ["Met Omar, de nieuwe collega.", "Met Omar. Ik ben de nieuwe collega.", "Hallo, met Omar, de nieuwe collega.", "Met Omar."],
+          "words": ["de collega"]
+        },
+        { "speaker": "Linda", "text": "Hallo Omar! Waar bent u?" },
+        {
+          "speaker": "Omar",
+          "hint": "The train is late. I come a quarter of an hour later.",
+          "answers": ["De trein is te laat. Ik kom een kwartier later.", "De trein is te laat, ik kom een kwartier later.", "De trein is laat. Ik kom een kwartier later."],
+          "words": ["te laat", "het kwartier"],
+          "explanation": "*Te laat* = too late. *Een kwartier later* = 15 minutes later."
+        }
+      ]
+    },
+    {
+      "id": "luisteren",
+      "type": "listening",
+      "text": "De vergadering begint om tien uur.",
+      "words": ["de vergadering", "beginnen"]
+    }
+  ]
+}

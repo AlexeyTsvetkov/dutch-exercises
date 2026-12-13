@@ -61,7 +61,7 @@ test("plays today's mix, and the next mix is new", async ({ page }) => {
   expect(await page.locator(".mix-row").allTextContents()).not.toEqual(first);
 });
 
-for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01", "writing-01"]) test(`plays ${setId} to the summary`, async ({ page }) => {
+for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01", "writing-01", "story-02", "reading-04"]) test(`plays ${setId} to the summary`, async ({ page }) => {
   await page.goto(`/#/set/${setId}`);
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
 

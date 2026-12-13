@@ -105,6 +105,12 @@ For "which word does not fit", use `choice` with the words as options and
 - **Grammar only from the plan's current phase**, and no idioms where the
   English uses another verb.
 - About 5–15 answers a set: one sitting of 5–10 minutes.
+- **Stories** (`story-NN`, tag `story`, `label: "Verhaal"`): short episodes
+  about Omar (new in town, works in an office) and his neighbour Sanne, in
+  the present tense. Each episode reuses words from the earlier ones and
+  adds a few; a cloze, a dialogue or a dictation after the text uses its
+  words again. Keep the characters and facts consistent with the earlier
+  episodes.
 - **Each exercise stands alone.** The *Vandaag* page mixes exercises from
   all sets (`src/data/today.ts`): words that are due again, weak words and
   the least practised skill, about 10 minutes. So an exercise must make

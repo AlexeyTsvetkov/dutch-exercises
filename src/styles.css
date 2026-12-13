@@ -673,6 +673,19 @@ input {
   font-size: 28px;
 }
 
+/* A story reads like a page of a book: no frame, a little larger. */
+.passage-verhaal {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.passage-verhaal .passage-title {
+  font-size: 24px;
+}
+
 .glossary {
   display: flex;
   flex-wrap: wrap;
