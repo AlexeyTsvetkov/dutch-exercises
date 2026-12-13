@@ -13,6 +13,7 @@ describe("vocabulary", () => {
     expect(forms("maken")).toEqual(expect.arrayContaining(["maak", "maakt"]));
     expect(forms("lezen")).toEqual(expect.arrayContaining(["lees", "leest"]));
     expect(forms("groot")).toEqual(expect.arrayContaining(["grote", "groter"]));
+    expect(forms("volwassene")).toEqual(expect.arrayContaining(["volwassenen"]));
   });
 
   it("lists the words that are not known", () => {

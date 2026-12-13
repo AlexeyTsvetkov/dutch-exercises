@@ -1,0 +1,97 @@
+{
+  "id": "reading-03",
+  "title": "Reading: cooking in the community centre",
+  "description": "An advert: when, who, how much, and how to sign up.",
+  "created": "2026-12-13",
+  "tags": [
+    "reading",
+    "exam"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "reading",
+      "label": "Advertentie",
+      "title": "Samen koken in het buurthuis",
+      "timeLimitMinutes": 4,
+      "text": "Wilt u samen met andere mensen koken en eten? Kom dan naar het buurthuis!\n\nElke woensdag van 17.30 tot 20.00 uur koken wij samen. Daarna eten wij samen in de keuken.\n\nIedereen mag meedoen, ook kinderen vanaf 8 jaar. Volwassenen betalen 5 euro per persoon, kinderen betalen 2 euro. U kunt contant betalen of pinnen.\n\nInschrijven is verplicht. Dat kan bij de balie van het buurthuis of op onze website.\n\nLet op! In juli en augustus koken wij niet.",
+      "questions": [
+        {
+          "id": "1",
+          "question": "Wie mag meedoen?",
+          "options": [
+            "Alleen volwassenen.",
+            "Iedereen, ook kinderen vanaf 8 jaar.",
+            "Alleen mensen uit de buurt."
+          ],
+          "answer": "Iedereen, ook kinderen vanaf 8 jaar.",
+          "words": [
+            "meedoen",
+            "de volwassene"
+          ]
+        },
+        {
+          "id": "2",
+          "question": "Een moeder en haar zoon van 10 jaar doen mee. Hoeveel betalen zij samen?",
+          "options": [
+            "5 euro.",
+            "7 euro.",
+            "10 euro."
+          ],
+          "answer": "7 euro.",
+          "words": [
+            "hoeveel"
+          ],
+          "explanation": "5 euro for the adult and 2 euro for the child."
+        },
+        {
+          "id": "3",
+          "question": "Wat moet u eerst doen?",
+          "options": [
+            "Inschrijven bij de balie of op de website.",
+            "Contant betalen bij de balie.",
+            "Het buurthuis bellen."
+          ],
+          "answer": "Inschrijven bij de balie of op de website.",
+          "words": [
+            "inschrijven",
+            "verplicht"
+          ],
+          "explanation": "**Inschrijven is verplicht**: registration is compulsory."
+        },
+        {
+          "id": "4",
+          "question": "In welke maanden kunt u niet meedoen?",
+          "options": [
+            "In juni en juli.",
+            "In juli en augustus.",
+            "In augustus en september."
+          ],
+          "answer": "In juli en augustus.",
+          "words": [
+            "juli",
+            "augustus"
+          ]
+        },
+        {
+          "id": "5",
+          "question": "Wat doen de deelnemers na het koken?",
+          "options": [
+            "Zij eten samen.",
+            "Zij maken de keuken schoon.",
+            "Zij gaan naar huis."
+          ],
+          "answer": "Zij eten samen.",
+          "words": [
+            "daarna"
+          ],
+          "explanation": "**Daarna** = after that."
+        }
+      ],
+      "glossary": {
+        "kinderen": "children (plural of het kind)"
+      }
+    }
+  ],
+  "newWords": []
+}

@@ -1,0 +1,181 @@
+{
+  "id": "articles-02",
+  "title": "de or het: long words from letters",
+  "description": "Type the noun with its article. The -ing words and the het prefixes.",
+  "created": "2026-12-13",
+  "tags": [
+    "articles"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the registration",
+      "promptLang": "en",
+      "answers": [
+        "de inschrijving"
+      ],
+      "words": [
+        "de inschrijving"
+      ],
+      "explanation": "**-ing**: de."
+    },
+    {
+      "id": "2",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the subscription",
+      "promptLang": "en",
+      "answers": [
+        "het abonnement"
+      ],
+      "words": [
+        "het abonnement"
+      ],
+      "explanation": "**-ment**: het."
+    },
+    {
+      "id": "3",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the payment",
+      "promptLang": "en",
+      "answers": [
+        "de betaling"
+      ],
+      "words": [
+        "de betaling"
+      ],
+      "explanation": "**-ing**: de."
+    },
+    {
+      "id": "4",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the conversation",
+      "promptLang": "en",
+      "answers": [
+        "het gesprek"
+      ],
+      "words": [
+        "het gesprek"
+      ],
+      "explanation": "**ge-**: het."
+    },
+    {
+      "id": "5",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the heating",
+      "promptLang": "en",
+      "answers": [
+        "de verwarming"
+      ],
+      "words": [
+        "de verwarming"
+      ],
+      "explanation": "**-ing** wins over ver-: de."
+    },
+    {
+      "id": "6",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the amount",
+      "promptLang": "en",
+      "answers": [
+        "het bedrag"
+      ],
+      "words": [
+        "het bedrag"
+      ],
+      "explanation": "**be-**: het."
+    },
+    {
+      "id": "7",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the invitation",
+      "promptLang": "en",
+      "answers": [
+        "de uitnodiging"
+      ],
+      "words": [
+        "de uitnodiging"
+      ],
+      "explanation": "**-ing**: de."
+    },
+    {
+      "id": "8",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the traffic",
+      "promptLang": "en",
+      "answers": [
+        "het verkeer"
+      ],
+      "words": [
+        "het verkeer"
+      ],
+      "explanation": "**ver-** (not -ing): het."
+    },
+    {
+      "id": "9",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the order",
+      "promptLang": "en",
+      "answers": [
+        "de bestelling"
+      ],
+      "words": [
+        "de bestelling"
+      ],
+      "explanation": "**-ing** wins over be-: de.",
+      "hint": "the noun of bestellen"
+    },
+    {
+      "id": "10",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the departure",
+      "promptLang": "en",
+      "answers": [
+        "het vertrek"
+      ],
+      "words": [
+        "het vertrek"
+      ],
+      "explanation": "**ver-**: het."
+    },
+    {
+      "id": "11",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the floor",
+      "promptLang": "en",
+      "answers": [
+        "de verdieping"
+      ],
+      "words": [
+        "de verdieping"
+      ],
+      "explanation": "**-ing**: de.",
+      "hint": "a level of a building"
+    },
+    {
+      "id": "12",
+      "type": "typed",
+      "instruction": "Write the Dutch noun with its article",
+      "prompt": "the hospital",
+      "promptLang": "en",
+      "answers": [
+        "het ziekenhuis"
+      ],
+      "words": [
+        "het ziekenhuis"
+      ],
+      "explanation": "The last part decides: **het huis**."
+    }
+  ]
+}

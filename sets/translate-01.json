@@ -1,0 +1,146 @@
+{
+  "id": "translate-01",
+  "title": "Translate: the verb in second place",
+  "description": "Short sentences from daily life. Time words first, modal verbs, questions.",
+  "created": "2026-12-13",
+  "tags": [
+    "grammar",
+    "word order",
+    "translation"
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "Tomorrow I have an appointment at the dentist.",
+      "promptLang": "en",
+      "answers": [
+        "Morgen heb ik een afspraak bij de tandarts.",
+        "Ik heb morgen een afspraak bij de tandarts."
+      ],
+      "words": [
+        "de afspraak",
+        "de tandarts"
+      ],
+      "explanation": "After **morgen** at the start, the verb comes second: **Morgen heb ik**."
+    },
+    {
+      "id": "2",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "The shop is closed on Sunday.",
+      "promptLang": "en",
+      "answers": [
+        "De winkel is op zondag gesloten.",
+        "De winkel is op zondag dicht.",
+        "De winkel is zondag gesloten.",
+        "De winkel is zondag dicht.",
+        "Op zondag is de winkel gesloten.",
+        "Op zondag is de winkel dicht.",
+        "Zondag is de winkel gesloten.",
+        "Zondag is de winkel dicht."
+      ],
+      "words": [
+        "de winkel",
+        "gesloten"
+      ]
+    },
+    {
+      "id": "3",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "I have to fill in the form.",
+      "promptLang": "en",
+      "answers": [
+        "Ik moet het formulier invullen."
+      ],
+      "words": [
+        "moeten",
+        "invullen"
+      ],
+      "explanation": "With a modal verb, the infinitive goes to the end."
+    },
+    {
+      "id": "4",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "Can you help me? (polite)",
+      "promptLang": "en",
+      "answers": [
+        "Kunt u mij helpen?",
+        "Kunt u me helpen?"
+      ],
+      "words": [
+        "kunnen",
+        "helpen"
+      ]
+    },
+    {
+      "id": "5",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "On Saturday we are going to the market.",
+      "promptLang": "en",
+      "answers": [
+        "Op zaterdag gaan wij naar de markt.",
+        "Op zaterdag gaan we naar de markt.",
+        "Zaterdag gaan wij naar de markt.",
+        "Zaterdag gaan we naar de markt.",
+        "Wij gaan op zaterdag naar de markt.",
+        "Wij gaan zaterdag naar de markt.",
+        "We gaan op zaterdag naar de markt.",
+        "We gaan zaterdag naar de markt."
+      ],
+      "words": [
+        "zaterdag",
+        "de markt"
+      ],
+      "explanation": "Dutch has no *are going*: **wij gaan**."
+    },
+    {
+      "id": "6",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "My son is ill today.",
+      "promptLang": "en",
+      "answers": [
+        "Mijn zoon is vandaag ziek.",
+        "Vandaag is mijn zoon ziek."
+      ],
+      "words": [
+        "de zoon",
+        "ziek"
+      ]
+    },
+    {
+      "id": "7",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "Where is the entrance?",
+      "promptLang": "en",
+      "answers": [
+        "Waar is de ingang?"
+      ],
+      "words": [
+        "de ingang"
+      ]
+    },
+    {
+      "id": "8",
+      "type": "typed",
+      "instruction": "Translate into Dutch",
+      "prompt": "The train is late.",
+      "promptLang": "en",
+      "answers": [
+        "De trein is te laat.",
+        "De trein heeft vertraging.",
+        "De trein is laat."
+      ],
+      "words": [
+        "de trein",
+        "te laat"
+      ]
+    }
+  ]
+}

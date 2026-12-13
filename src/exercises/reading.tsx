@@ -74,7 +74,8 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
       )}
       <Passage label={exercise.label} title={exercise.title} text={exercise.text} />
       {exercise.glossary && (
-        <dl className="glossary">
+        <dl className="glossary" aria-label="New words">
+          <span className="glossary-label">New words</span>
           {Object.entries(exercise.glossary).map(([word, meaning]) => (
             <div key={word}>
               <dt lang="nl">{word}</dt>
