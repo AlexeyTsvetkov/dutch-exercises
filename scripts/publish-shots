@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Publishes shots/*.png to the pr-assets branch and prints Markdown image links.
+# Usage: scripts/publish-shots <name>   (for example: pr-3)
+# The images live on an orphan branch, so main does not grow with screenshots.
+set -euo pipefail
+
+name=${1:?usage: publish-shots <name>}
+root=$(git rev-parse --show-toplevel)
+repo=$(gh repo view --json nameWithOwner -q .nameWithOwner)
+tmp=$(mktemp -d)
+trap 'git -C "$root" worktree remove --force "$tmp" >/dev/null 2>&1 || true' EXIT
+
+if git -C "$root" fetch -q origin pr-assets 2>/dev/null; then
+  git -C "$root" worktree add -q "$tmp" FETCH_HEAD --detach
+else
+  git -C "$root" worktree add -q --detach "$tmp"
+  git -C "$tmp" checkout -q --orphan pr-assets-new
+  git -C "$tmp" rm -rq --cached . && git -C "$tmp" clean -fdxq
+fi
+
+mkdir -p "$tmp/$name"
+cp "$root"/shots/*.png "$tmp/$name/"
+git -C "$tmp" add "$name"
+git -C "$tmp" commit -qm "Screenshots for $name"
+git -C "$tmp" push -q origin HEAD:pr-assets
+
+for f in "$tmp/$name"/*.png; do
+  base=$(basename "$f" .png)
+  echo "![$base](https://raw.githubusercontent.com/$repo/pr-assets/$name/$base.png)"
+done
