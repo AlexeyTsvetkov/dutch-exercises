@@ -1,0 +1,37 @@
+{
+  "id": "cloze-01",
+  "title": "Words from the week in new texts",
+  "description": "The hard de/het words from the last sets, now in short texts. First choose, then type.",
+  "created": "2026-12-14",
+  "tags": [],
+  "newWords": [],
+  "exercises": [
+    {
+      "id": "buurthuis",
+      "type": "cloze",
+      "bank": true,
+      "title": "Het buurthuis",
+      "text": "Het {{buurthuis}} is een groot {{gebouw}} in het {{centrum}}. Het heeft een {{verdieping}} met een grote kamer. Daar hebben wij op maandag een {{vergadering}}.\n\nWilt u meer {{informatie}}? Ga naar de website.",
+      "distractors": ["keuken", "kaartje"],
+      "words": ["het buurthuis", "het gebouw", "het centrum", "de verdieping", "de vergadering", "de informatie"]
+    },
+    {
+      "id": "trein",
+      "type": "cloze",
+      "title": "Met de trein",
+      "text": "Ik ga elke dag met de {{trein}} naar mijn werk. Ik heb een {{abonnement}}, dus ik koop geen {{kaartje}}. De trein {{vertrekt}} van het station naast mijn {{huis}}.",
+      "hints": ["train", "subscription", "ticket", "vertrekken", "house"],
+      "words": ["de trein", "het abonnement", "het kaartje", "vertrekken", "het huis"],
+      "explanation": "*Vertrekken* with *de trein* (hij): the stem + t, **vertrekt**."
+    },
+    {
+      "id": "markt",
+      "type": "cloze",
+      "title": "Zaterdag",
+      "text": "Op zaterdag {{ga}} ik naar de markt. Ik {{koop}} brood en kaas. De kaas is niet {{duur}}, hij is {{goedkoop}}. Ik {{betaal}} met mijn telefoon.",
+      "hints": ["gaan", "kopen", "expensive", "cheap", "betalen"],
+      "words": ["gaan", "kopen", "duur", "goedkoop", "betalen"],
+      "explanation": "With *ik* the verb is the stem: **ga**, **koop**, **betaal** (one *a*, two in *betalen*)."
+    }
+  ]
+}

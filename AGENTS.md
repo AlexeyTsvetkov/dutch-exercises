@@ -76,6 +76,7 @@ learner to write a recognized one.
 | `typed` | writing | translate, fill a gap | `prompt`, `promptLang` (`nl` default, `en` for English prompts), `answers` (all accepted; the first is shown), `instruction`, `hint` |
 | `reading` | reading | a text with questions | `label` (`E-mail`, `Brief`, `Mededeling`, `Advertentie`), `title`, `text` (empty line = paragraph), `questions` [{`id`, `question`, `options` (3), `answer`, `explanation`, `words`}], `glossary` {word: meaning}, `timeLimitMinutes` |
 | `order` | grammar | word order | `sentence`, `translation`, `alternatives` (other correct orders), `chunks` (multi-word tiles) |
+| `cloze` | vocabulary | known words in a new short text | `text` with `{{huis}}` gaps (`{{huis\|woning}}` accepts both), `bank` (tiles to place: recognize; without it the learner types: produce), `distractors` (extra tiles), `hints` (one per gap, shown in the empty field), `words` (one per gap, in order), `title`, `instruction` |
 
 Examples of each type: the files in `sets/`.
 

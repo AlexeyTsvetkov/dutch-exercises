@@ -104,3 +104,18 @@ test("sentence translation", async ({ page }) => {
   await page.keyboard.press("Enter");
   await shot(page, "translate");
 });
+
+test("cloze with a word bank, then typed", async ({ page }) => {
+  await page.goto("/#/set/cloze-01");
+  for (const word of ["buurthuis", "gebouw", "centrum"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await shot(page, "cloze-bank");
+  for (const word of ["vergadering", "verdieping", "informatie"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
+  await page.getByRole("button", { name: "Controleren" }).click();
+  await shot(page, "cloze-bank-checked");
+  await page.keyboard.press("Enter");
+  await shot(page, "cloze-typed");
+  const answers = ["trein", "abonement", "kaartje", "vertrek", "huis"];
+  for (const [i, answer] of answers.entries()) await page.getByRole("textbox", { name: `Gat ${i + 1}` }).fill(answer);
+  await page.keyboard.press("Enter");
+  await shot(page, "cloze-typed-checked");
+});

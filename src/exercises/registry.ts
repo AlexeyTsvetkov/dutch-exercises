@@ -1,4 +1,5 @@
 import { choiceKind } from "./choice";
+import { clozeKind } from "./cloze";
 import { orderKind } from "./order";
 import { readingKind } from "./reading";
 import { typedKind } from "./typed";
@@ -6,7 +7,7 @@ import type { ExerciseKind } from "./types";
 
 /** All exercise types. To add one, write a kind (schema + view) and list it here. */
 // oxlint-disable-next-line typescript/no-explicit-any -- each kind checks its own type
-export const exerciseKinds: ExerciseKind<any>[] = [choiceKind, typedKind, readingKind, orderKind];
+export const exerciseKinds: ExerciseKind<any>[] = [choiceKind, typedKind, readingKind, orderKind, clozeKind];
 
 const byType = new Map(exerciseKinds.map((kind) => [kind.type, kind]));
 
