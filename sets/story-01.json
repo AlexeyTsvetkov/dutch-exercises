@@ -1,0 +1,57 @@
+{
+  "id": "story-01",
+  "title": "Omar and Sanne 1: a new house",
+  "description": "A short story in episodes. Omar moves to a new house and meets his neighbour.",
+  "created": "2026-12-14",
+  "skill": "reading",
+  "tags": ["story"],
+  "newWords": ["Omar", "Sanne", "hallo"],
+  "exercises": [
+    {
+      "id": "verhaal",
+      "type": "reading",
+      "label": "Verhaal",
+      "title": "Een nieuw huis",
+      "text": "Omar woont sinds vorige week in een nieuw huis. Het huis is niet groot, maar het heeft een mooie keuken.\n\nOp zaterdag komt iemand bij Omar. Het is de vrouw van het huis naast Omar. 'Hallo, ik ben Sanne,' zegt ze. 'Ik woon naast u. Wilt u koffie drinken?'\n\nOmar zegt: 'Graag!' Ze drinken samen koffie in de keuken. Sanne zegt: 'De winkel is dichtbij, en op woensdag is de markt open.'\n\n'Werkt u in de stad?' vraagt Sanne. 'Ja,' zegt Omar. 'Ik begin maandag. Ik ga met de trein.'",
+      "questions": [
+        {
+          "id": "sinds",
+          "question": "Sinds wanneer woont Omar in het huis?",
+          "options": ["Sinds vorige week.", "Sinds maandag.", "Sinds gisteren."],
+          "answer": "Sinds vorige week.",
+          "words": ["sinds", "vorige week"]
+        },
+        {
+          "id": "sanne",
+          "question": "Wie is Sanne?",
+          "options": ["Zij woont naast Omar.", "Zij werkt met Omar.", "Zij werkt in de winkel."],
+          "answer": "Zij woont naast Omar.",
+          "words": ["naast", "wonen"]
+        },
+        {
+          "id": "markt",
+          "question": "Wanneer is de markt open?",
+          "options": ["Op woensdag.", "Op zaterdag.", "Op maandag."],
+          "answer": "Op woensdag.",
+          "words": ["woensdag", "de markt"]
+        }
+      ]
+    },
+    {
+      "id": "samenvatting",
+      "type": "cloze",
+      "skill": "writing",
+      "title": "Wat weet u nog?",
+      "text": "Omar {{woont}} in een nieuw huis. Het huis heeft een mooie {{keuken}}. Sanne woont {{naast}} Omar. Op zaterdag {{drinken}} ze samen koffie. Maandag {{begint}} Omar met zijn werk in de stad.",
+      "hints": ["wonen", "kitchen", "next to", "drinken", "beginnen"],
+      "words": ["wonen", "de keuken", "naast", "drinken", "beginnen"],
+      "explanation": "With *hij* or a name: stem + t (**woont**, **begint**). With *ze* (they): the infinitive (**drinken**)."
+    },
+    {
+      "id": "luisteren",
+      "type": "listening",
+      "text": "Ik woon naast u. Wilt u koffie drinken?",
+      "words": ["naast", "drinken"]
+    }
+  ]
+}

@@ -176,3 +176,9 @@ test("free writing", async ({ page }) => {
   await page.getByRole("button", { name: "Inleveren" }).click();
   await shot(page, "writing-done");
 });
+
+test("story", async ({ page }) => {
+  await page.goto("/#/set/story-01");
+  await page.getByRole("button", { name: "Sinds vorige week." }).click();
+  await shot(page, "story");
+});

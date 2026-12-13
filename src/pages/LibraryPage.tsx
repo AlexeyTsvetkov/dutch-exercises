@@ -49,6 +49,7 @@ function SetRow({ set, last }: { set: ExerciseSet; last?: Tally }) {
   const questions = set.exercises.reduce((sum, ex) => sum + (getKind(ex.type)?.questionCount?.(ex) ?? 1), 0);
   const meta = [questions === 1 ? "1 vraag" : `${questions} vragen`, ...kinds];
   if (set.tags.includes("exam")) meta.push("A2-examen");
+  if (set.tags.includes("story")) meta.push("Verhaal");
   return (
     <li>
       <a className="set-row" href={href({ page: "set", setId: set.id })}>
