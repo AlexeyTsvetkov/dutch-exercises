@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Attempt } from "./attempts";
 import { parseSet, type ExerciseSet } from "./sets";
-import { mixSet, todayMix } from "./today";
+import { mixSet, recentPractice, todayMix } from "./today";
 
 const typed = (id: string, word: string) => ({ id, type: "typed", prompt: word, answers: [word], words: [word] });
 const set = (id: string, exercises: object[], skill?: string): ExerciseSet =>
@@ -49,6 +49,26 @@ describe("todayMix", () => {
 
   it("stays within the time budget", () => {
     expect(todayMix(sets, [], today, 45)).toHaveLength(2);
+  });
+
+  it("counts ungraded writing submissions in recent practice", () => {
+    const writing: Attempt = {
+      id: "w",
+      setId: "writing-01",
+      setTitle: "Writing",
+      startedAt: "2026-12-13T10:00:00",
+      finishedAt: "2026-12-13T10:05:00",
+      exercises: [
+        {
+          exerciseId: "1",
+          type: "writing",
+          skill: "writing",
+          ms: 60_000,
+          items: [{ prompt: "Write", correct: true, given: "Ik kom morgen.", expected: "", graded: false }],
+        },
+      ],
+    };
+    expect(recentPractice([writing], today).get("writing")).toBe(1);
   });
 });
 

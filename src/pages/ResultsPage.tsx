@@ -131,7 +131,11 @@ export function ResultsPage() {
       {message && <p className="message">{message}</p>}
 
       <div className="stat-grid">
-        <StatTile label="Correct" value={percent(accuracy(total))} detail={`${total.correct} of ${total.answers}`} />
+        <StatTile
+          label="Correct"
+          value={total.answers ? percent(accuracy(total)) : "—"}
+          detail={total.answers ? `${total.correct} of ${total.answers}` : "no graded answers yet"}
+        />
         <StatTile label="Exercises" value={String(total.attempts)} detail={`on ${total.days} days`} />
         <StatTile label="Time" value={`${total.minutes} min`} />
       </div>

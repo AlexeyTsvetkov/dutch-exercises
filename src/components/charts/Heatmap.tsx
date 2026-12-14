@@ -52,7 +52,7 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
             width={CELL}
             height={CELL}
             rx={2}
-            className={`heat heat-${level(d.answers)} ${i === active ? "heat-active" : ""}`}
+            className={`heat heat-${level(d.answers + (d.written ?? 0))} ${i === active ? "heat-active" : ""}`}
             onMouseEnter={() => setActive(i)}
           />
         ))}
@@ -61,7 +61,13 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
         <div className="chart-tooltip" style={{ left: at(active).x + CELL / 2, top: at(active).y }}>
           <strong>{format(day.date, { weekday: "short", day: "numeric", month: "short" })}</strong>
           <br />
-          {day.answers ? `${day.answers} answers, ${Math.round(accuracy(day) * 100)}% correct` : "no practice"}
+          {day.answers && day.written
+            ? `${day.answers} answers (${Math.round(accuracy(day) * 100)}% correct), ${day.written} ${day.written === 1 ? "text" : "texts"}`
+            : day.answers
+              ? `${day.answers} answers, ${Math.round(accuracy(day) * 100)}% correct`
+              : day.written
+                ? `${day.written} ${day.written === 1 ? "text" : "texts"} written`
+                : "no practice"}
         </div>
       )}
       <div className="chart-legend" aria-hidden>
