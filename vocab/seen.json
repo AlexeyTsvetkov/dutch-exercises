@@ -1,0 +1,2885 @@
+[
+  {
+    "word": "'s avonds",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "'s middags",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "'s ochtends",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "aankruisen",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "aanvragen",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "acht",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "achter",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "achttien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "afzeggen",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "al",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "alleen",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "als",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "alsjeblieft",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "alstublieft",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "altijd",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "andere",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "april",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "augustus",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "begin",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "beginnen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "begint",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "begrijp",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "begrijpen",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "begrijpt",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "bel",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "belangrijk",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "bellen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "belt",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "ben",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "bent",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "bereikbaar",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "beschikbaar",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "bestellen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "betaal",
+    "date": "2026-11-17",
+    "form": true
+  },
+  {
+    "word": "betaalt",
+    "date": "2026-11-17",
+    "form": true
+  },
+  {
+    "word": "betalen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "beter",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "bewaren",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "bezet",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "bezoeken",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "bezorgen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "bij",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "binnen",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "binnenkort",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "blijf",
+    "date": "2026-11-25",
+    "form": true
+  },
+  {
+    "word": "blijft",
+    "date": "2026-11-25",
+    "form": true
+  },
+  {
+    "word": "blijven",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "breng",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "brengen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "brengt",
+    "date": "2026-12-02",
+    "form": true
+  },
+  {
+    "word": "buiten",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "contant",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "controleren",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "daar",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "daarna",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "dagelijks",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "dan",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "dank je wel",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "dat",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "de aanbieding",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de aankomst",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de aanvraag",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de achternaam",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de activiteit",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de afspraak",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de apotheek",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de arm",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de auto",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de avond",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de baan",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de baas",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de badkamer",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de balie",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de bank",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de basisschool",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de belasting",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de bestelling",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de betaling",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de bewoner",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de bezoeker",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de bibliotheek",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de bijsluiter",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de bladzijde",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "de bladzijden",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "de boete",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de brief",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de brievenbus",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de broek",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de broer",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de brug",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de buik",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "de buren",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de bus",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de buurman",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de buurt",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de chauffeur",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de collega",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de cursus",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de dag",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de datum",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de deelnemer",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de deur",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de dienstregeling",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de docent",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "de dochter",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de dokter",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de euro",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de familie",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de feestdag",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de fiets",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de file",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de foto",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de geboortedatum",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de gemeente",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de halte",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de hand",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de handtekening",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de heer",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de herfst",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de hond",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "de hoofdpijn",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "de huisarts",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de huisartsenpost",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de huur",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de huurder",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de informatie",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de ingang",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de inschrijving",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "de jas",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de kaas",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de kamer",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de kassa",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de kassabon",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de kast",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de keel",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de keuken",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de kinderopvang",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de klacht",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de klant",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de klantenservice",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de klas",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de koffie",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de koorts",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "de kopie",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de korting",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de kosten",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de leeftijd",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de leerling",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de lekkage",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de lente",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de les",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de lift",
+    "date": "2026-11-24"
+  },
+  {
+    "word": "de maand",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de maat",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de man",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de markt",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de mededeling",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "de medewerker",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de melk",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de mensen",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de middag",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de minuut",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "de moeder",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de monteur",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de muur",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de naam",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de ochtend",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de opdracht",
+    "date": "2026-12-10"
+  },
+  {
+    "word": "de openingstijden",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de oppas",
+    "date": "2026-11-24"
+  },
+  {
+    "word": "de ouderavond",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de ouders",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de overlast",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de parkeerplaats",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de pas",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de patiënt",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de pauze",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de persoon",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de pijn",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de pinpas",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de planning",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "de politie",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de postcode",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de prijs",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de regel",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de reis",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de reiziger",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de rekening",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de reparatie",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de rug",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de schoenen",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de school",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de slaapkamer",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de sleutel",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de sneeuw",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de sollicitatie",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de stad",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de straat",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de supermarkt",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de taal",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de tafel",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "de tand",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de tandarts",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de tekst",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "de telefoon",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "de thee",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de tijd",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de toeslag",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de tram",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de trap",
+    "date": "2026-11-24"
+  },
+  {
+    "word": "de trein",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "de trui",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de tuin",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de uitgang",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de uitkering",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de uitnodiging",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de uitslag",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de vader",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de vakantie",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de verandering",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de verdieping",
+    "date": "2026-11-24"
+  },
+  {
+    "word": "de vergadering",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de vergunning",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de verhuurder",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de verjaardag",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de verpleegkundige",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de vertraging",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de verwarming",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de verzekering",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de vloer",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de voet",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "de volwassene",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de voornaam",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "de vraag",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "de vriend",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de vrije dag",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de vrijwilliger",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de vrouw",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de vuilniszak",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "de wachtkamer",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "de website",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "de webwinkel",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "de week",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "de weg",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "de werkdag",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "de werkgever",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de werknemer",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de wind",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de winkel",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "de winter",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de woning",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de woonkamer",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "de zin",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "de zomer",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "de zon",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "de zoon",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "de zorgverzekering",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "de zus",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "december",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "dertien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "dertig",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "deze",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "dicht",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "dichtbij",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "die",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "dinsdag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "dit",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "doe",
+    "date": "2026-11-13",
+    "form": true
+  },
+  {
+    "word": "doen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "doet",
+    "date": "2026-11-13",
+    "form": true
+  },
+  {
+    "word": "donderdag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "drie",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "drieëntachtig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "dringend",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "drink",
+    "date": "2026-11-18",
+    "form": true
+  },
+  {
+    "word": "drinken",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "drinkt",
+    "date": "2026-11-18",
+    "form": true
+  },
+  {
+    "word": "droog",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "druk",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "duizend",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "duren",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "dus",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "duur",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "eenentwintig",
+    "date": "2026-08-30"
+  },
+  {
+    "word": "eerder",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "eerst",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "eet",
+    "date": "2026-11-18",
+    "form": true
+  },
+  {
+    "word": "eigen",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "elf",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "elke dag",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "en",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "ervaren",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "eten",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "februari",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "fietsen",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "fout",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "ga",
+    "date": "2026-11-12",
+    "form": true
+  },
+  {
+    "word": "gaan",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "gaat",
+    "date": "2026-11-12",
+    "form": true
+  },
+  {
+    "word": "geachte",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "gebruiken",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "geef",
+    "date": "2026-11-15",
+    "form": true
+  },
+  {
+    "word": "geeft",
+    "date": "2026-11-15",
+    "form": true
+  },
+  {
+    "word": "geen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "geldig",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "genoeg",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "gesloten",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "getrouwd",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "geven",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "gezond",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "gisteren",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "goed",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "goedkoop",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "graag",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "gratis",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "groot",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "haal",
+    "date": "2026-12-03",
+    "form": true
+  },
+  {
+    "word": "haalt",
+    "date": "2026-12-03",
+    "form": true
+  },
+  {
+    "word": "haar auto",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "halen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "half negen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "heb",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "hebben",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "hebt",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "heeft",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "help",
+    "date": "2026-12-01",
+    "form": true
+  },
+  {
+    "word": "helpen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "helpt",
+    "date": "2026-12-01",
+    "form": true
+  },
+  {
+    "word": "het abonnement",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het adres",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "het afval",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "het antwoord",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "het appartement",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "het bedrag",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het been",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "het begin",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het bericht",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "het bezoek",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het brood",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "het burgerservicenummer",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het buurthuis",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het centrum",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het contract",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "het dak",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het document",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het dorp",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het e-mailadres",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het einde",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het eten",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "het formulier",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "het gebouw",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het geld",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "het gemeentehuis",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het gesprek",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het hoofd",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "het huis",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "het huiswerk",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het identiteitsbewijs",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het inkomen",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het jaar",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "het kaartje",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "het kantoor",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "het kind",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "het kwartier",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "het land",
+    "date": "2026-11-25"
+  },
+  {
+    "word": "het lawaai",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het levensgevaar",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het licht",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "het lid",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het medicijn",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het nummer",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "het onderzoek",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het oog",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "het oor",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "het pakket",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het park",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het paspoort",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het perron",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "het plein",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het programma",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het raam",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "het rapport",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "het recept",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "Het regent.",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "het rekeningnummer",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het rijbewijs",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "het salaris",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "het schoolreisje",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "het spreekuur",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "het station",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "het telefoonnummer",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "het toilet",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "het uur",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "het verkeer",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het vertrek",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "het wachtwoord",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "het water",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "het weekend",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "het weer",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "het werk",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "het woord",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "het ziekenhuis",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "het zwembad",
+    "date": "2026-11-19"
+  },
+  {
+    "word": "hier",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "hoe",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "Hoe gaat het?",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "hoe laat",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "hoesten",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "hoeveel",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "honderd",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "hoog",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "hun",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "huren",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "iedereen",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "iemand",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "iets",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "Ik meld me ziek.",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "Ik voel me ziek",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "in",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "inleveren",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "inloggen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "innemen",
+    "date": "2026-12-11"
+  },
+  {
+    "word": "inschrijven",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "instappen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "invullen",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "is",
+    "date": "2026-11-09",
+    "form": true
+  },
+  {
+    "word": "ja",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "januari",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "jouw",
+    "date": "2026-08-30"
+  },
+  {
+    "word": "juist",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "juli",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "jullie",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "juni",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "kan",
+    "date": "2026-11-10",
+    "form": true
+  },
+  {
+    "word": "kapot",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "ken",
+    "date": "2026-11-22",
+    "form": true
+  },
+  {
+    "word": "kennen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "kent",
+    "date": "2026-11-22",
+    "form": true
+  },
+  {
+    "word": "kiezen",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "klein",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "koken",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "kom",
+    "date": "2026-11-12",
+    "form": true
+  },
+  {
+    "word": "komen",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "komt",
+    "date": "2026-11-13",
+    "form": true
+  },
+  {
+    "word": "kook",
+    "date": "2026-12-13",
+    "form": true
+  },
+  {
+    "word": "kookt",
+    "date": "2026-12-13",
+    "form": true
+  },
+  {
+    "word": "koop",
+    "date": "2026-11-17",
+    "form": true
+  },
+  {
+    "word": "koopt",
+    "date": "2026-11-17",
+    "form": true
+  },
+  {
+    "word": "kopen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "kort",
+    "date": "2026-11-29"
+  },
+  {
+    "word": "kosten",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "koud",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "krijg",
+    "date": "2026-11-15",
+    "form": true
+  },
+  {
+    "word": "krijgen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "krijgt",
+    "date": "2026-11-17",
+    "form": true
+  },
+  {
+    "word": "kun",
+    "date": "2026-11-10",
+    "form": true
+  },
+  {
+    "word": "kunnen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "kunt",
+    "date": "2026-11-10",
+    "form": true
+  },
+  {
+    "word": "kwart over drie",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "kwart voor vier",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "laag",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "laat",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "lang",
+    "date": "2026-11-29"
+  },
+  {
+    "word": "langzaam",
+    "date": "2026-11-29"
+  },
+  {
+    "word": "laten zien",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "leeg",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "leer",
+    "date": "2026-12-04",
+    "form": true
+  },
+  {
+    "word": "leert",
+    "date": "2026-12-04",
+    "form": true
+  },
+  {
+    "word": "lees",
+    "date": "2026-11-22",
+    "form": true
+  },
+  {
+    "word": "leest",
+    "date": "2026-11-23",
+    "form": true
+  },
+  {
+    "word": "lekker",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "lenen",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "leren",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "Let op!",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "lezen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "lig",
+    "date": "2026-12-11",
+    "form": true
+  },
+  {
+    "word": "liggen",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "ligt",
+    "date": "2026-12-11",
+    "form": true
+  },
+  {
+    "word": "links",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "loop",
+    "date": "2026-12-07",
+    "form": true
+  },
+  {
+    "word": "loopt",
+    "date": "2026-12-07",
+    "form": true
+  },
+  {
+    "word": "lopen",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "maak",
+    "date": "2026-11-13",
+    "form": true
+  },
+  {
+    "word": "maakt",
+    "date": "2026-11-14",
+    "form": true
+  },
+  {
+    "word": "maandag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "maandelijks",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "maar",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "maart",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "mag",
+    "date": "2026-11-11",
+    "form": true
+  },
+  {
+    "word": "maken",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "makkelijk",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "meedoen",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "meenemen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "meer",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "mei",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "met",
+    "date": "2026-08-30"
+  },
+  {
+    "word": "Met vriendelijke groet",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "meteen",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "mevrouw",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "mijn",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "minstens",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "moe",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "moeilijk",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "moet",
+    "date": "2026-11-11",
+    "form": true
+  },
+  {
+    "word": "moeten",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "mogelijk",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "mogen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "mooi",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "morgen",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "na",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "naar",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "naar huis",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "naast",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "namelijk",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "nat",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "nee",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "neem",
+    "date": "2026-12-04",
+    "form": true
+  },
+  {
+    "word": "neemt",
+    "date": "2026-12-04",
+    "form": true
+  },
+  {
+    "word": "negen",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "negenenveertig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "negentien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "negentig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "niemand",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "niet",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "niet meer",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "niets",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "nieuw",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "nodig",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "nodig hebben",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "nog",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "nooit",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "november",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "nu",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "of",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "oktober",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "omdat",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "ondertekenen",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "ongeveer",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "ons huis",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "ontvangen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "onze auto",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "ook",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "op",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "open",
+    "date": "2026-11-14"
+  },
+  {
+    "word": "ophalen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "opnieuw",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "opzeggen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "oud",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "over",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "overdag",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "overstappen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "parkeren",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "per post",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "persoonlijk",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "pinnen",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "precies",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "rechtdoor",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "rechts",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "reizen",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "repareren",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "reserveren",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "roken",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "ruilen",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "rustig",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "samen",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "schoon",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "schoonmaken",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "schrijf",
+    "date": "2026-11-23",
+    "form": true
+  },
+  {
+    "word": "schrijft",
+    "date": "2026-11-23",
+    "form": true
+  },
+  {
+    "word": "schrijven",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "september",
+    "date": "2026-11-30"
+  },
+  {
+    "word": "sinds",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "slaap",
+    "date": "2026-12-13",
+    "form": true
+  },
+  {
+    "word": "slaapt",
+    "date": "2026-12-13",
+    "form": true
+  },
+  {
+    "word": "slapen",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "slecht",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "sluiten",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "snel",
+    "date": "2026-11-29"
+  },
+  {
+    "word": "solliciteren",
+    "date": "2026-12-02"
+  },
+  {
+    "word": "soms",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "sta",
+    "date": "2026-12-11",
+    "form": true
+  },
+  {
+    "word": "staan",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "staat",
+    "date": "2026-12-11",
+    "form": true
+  },
+  {
+    "word": "sturen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "stuur",
+    "date": "2026-11-23",
+    "form": true
+  },
+  {
+    "word": "stuurt",
+    "date": "2026-11-23",
+    "form": true
+  },
+  {
+    "word": "tachtig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "te laat",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "tegelijk",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "tegenover",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "telefonisch",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "terugbrengen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "terugsturen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "thuis",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "tien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "tijdens",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "toegestaan",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "tot",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "tot en met",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "tussen",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "twaalf",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "twee",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "twee keer per week",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "tweeëntwintig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "twintig",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "u",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "u hoeft niet",
+    "date": "2026-11-23"
+  },
+  {
+    "word": "uit",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "uiterlijk",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "uitstappen",
+    "date": "2026-12-13"
+  },
+  {
+    "word": "uw",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "vaak",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "van",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "vanaf",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "vandaag",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "veertien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "veertig",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "ver",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "veranderen",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "verboden",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "verdienen",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "vergeten",
+    "date": "2026-12-07"
+  },
+  {
+    "word": "verhuizen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "verlengen",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "verplicht",
+    "date": "2026-11-16"
+  },
+  {
+    "word": "vertrekken",
+    "date": "2026-11-18"
+  },
+  {
+    "word": "via",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "vier",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "vierendertig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "vies",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "vijf",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "vijftien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "vijftig",
+    "date": "2026-11-07"
+  },
+  {
+    "word": "vind",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "vinden",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "vindt",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "vol",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "volgende week",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "voor",
+    "date": "2026-11-10"
+  },
+  {
+    "word": "vorige week",
+    "date": "2026-11-26"
+  },
+  {
+    "word": "vraag",
+    "date": "2026-11-19",
+    "form": true
+  },
+  {
+    "word": "vraagt",
+    "date": "2026-11-19",
+    "form": true
+  },
+  {
+    "word": "vragen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "vrij",
+    "date": "2026-11-17"
+  },
+  {
+    "word": "vrijdag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "vroeg",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "vul",
+    "date": "2026-12-03",
+    "form": true
+  },
+  {
+    "word": "vult",
+    "date": "2026-12-03",
+    "form": true
+  },
+  {
+    "word": "waar",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "waarom",
+    "date": "2026-12-04"
+  },
+  {
+    "word": "wacht",
+    "date": "2026-12-01",
+    "form": true
+  },
+  {
+    "word": "wachten",
+    "date": "2026-11-13"
+  },
+  {
+    "word": "wanneer",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "want",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "warm",
+    "date": "2026-12-01"
+  },
+  {
+    "word": "wat",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "weet",
+    "date": "2026-11-19",
+    "form": true
+  },
+  {
+    "word": "wekelijks",
+    "date": "2026-12-09"
+  },
+  {
+    "word": "welk",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "welke",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "werk",
+    "date": "2026-11-14",
+    "form": true
+  },
+  {
+    "word": "werken",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "werkt",
+    "date": "2026-11-15",
+    "form": true
+  },
+  {
+    "word": "weten",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "wie",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "Wie ben jij?",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "wil",
+    "date": "2026-11-10",
+    "form": true
+  },
+  {
+    "word": "willen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "wilt",
+    "date": "2026-11-10",
+    "form": true
+  },
+  {
+    "word": "woensdag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "wonen",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "woon",
+    "date": "2026-11-14",
+    "form": true
+  },
+  {
+    "word": "woont",
+    "date": "2026-11-14",
+    "form": true
+  },
+  {
+    "word": "zaterdag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "zeg",
+    "date": "2026-11-18",
+    "form": true
+  },
+  {
+    "word": "zeggen",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "zegt",
+    "date": "2026-11-19",
+    "form": true
+  },
+  {
+    "word": "zelf",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "zes",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "zestien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "zestig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "zeven",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "zeventien",
+    "date": "2026-08-29"
+  },
+  {
+    "word": "zeventig",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "zie",
+    "date": "2026-11-22",
+    "form": true
+  },
+  {
+    "word": "ziek",
+    "date": "2026-11-15"
+  },
+  {
+    "word": "zien",
+    "date": "2026-11-12"
+  },
+  {
+    "word": "ziet",
+    "date": "2026-11-22",
+    "form": true
+  },
+  {
+    "word": "zijn",
+    "date": "2026-11-09"
+  },
+  {
+    "word": "zijn auto",
+    "date": "2026-11-11"
+  },
+  {
+    "word": "zit",
+    "date": "2026-12-11",
+    "form": true
+  },
+  {
+    "word": "zitten",
+    "date": "2026-12-03"
+  },
+  {
+    "word": "zoek",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "zoeken",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "zoekt",
+    "date": "2026-11-30",
+    "form": true
+  },
+  {
+    "word": "zondag",
+    "date": "2026-10-27"
+  },
+  {
+    "word": "zonder",
+    "date": "2026-11-22"
+  },
+  {
+    "word": "zwaar",
+    "date": "2026-11-28"
+  },
+  {
+    "word": "één",
+    "date": "2026-08-29"
+  }
+]

@@ -88,10 +88,11 @@ For "which word does not fit", use `choice` with the words as options and
 
 ### Content rules
 
-- **Only words the learner has seen.** `vocab/seen.txt` is the export from
-  Anki, with the date of the first review (refresh it with `seen_words.py`
-  from the dotfiles `dutch-anki` skill before you write, and commit it: the
-  app shows the count); `vocab/core.txt` has the words from the first lessons.
+- **Only words the learner has seen.** `vocab/seen.json` is the export from
+  Anki, with the date of the first review and optional `form` / `meaning`
+  fields (refresh it with `seen_words.py` from the dotfiles `dutch-anki` skill
+  before you write, and commit it: the app shows the count); `vocab/core.json`
+  has the words from the first lessons. Both are validated against Zod schemas.
   Run `pnpm check-sets <id>`: for each word it lists, use a known word, or
   keep it on purpose and put it in `newWords` or in the reading `glossary`.
   The check knows the common inflections only, so a listed form of a known

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { forms, knownWords, unknownWords, words, parseSeenList } from "./vocabulary";
+import coreData from "../../vocab/core.json";
+import seenData from "../../vocab/seen.json";
+import { forms, knownWords, parseCoreWords, parseSeenWords, unknownWords, words } from "./vocabulary";
 
 describe("vocabulary", () => {
   it("splits words and skips names inside a sentence", () => {
@@ -25,12 +27,33 @@ describe("vocabulary", () => {
   });
 });
 
-describe("parseSeenList", () => {
-  it("reads the word, the first date and the form mark; a plain list works too", () => {
-    expect(parseSeenList("het huis\t2026-11-09\nwerkt\t2026-11-10\tform\n# comment\nik\n")).toEqual([
-      { word: "het huis", date: "2026-11-09", form: false },
+describe("vocab JSON schemas", () => {
+  it("parses valid seen and core lists, defaulting form to false and preserving meaning", () => {
+    expect(
+      parseSeenWords([
+        { word: "het huis", date: "2026-11-09", meaning: "the house" },
+        { word: "werkt", date: "2026-11-10", form: true },
+      ]),
+    ).toEqual([
+      { word: "het huis", date: "2026-11-09", meaning: "the house", form: false },
       { word: "werkt", date: "2026-11-10", form: true },
-      { word: "ik", date: "", form: false },
     ]);
+    expect(parseCoreWords([{ word: "ik", meaning: "I" }])).toEqual([{ word: "ik", meaning: "I" }]);
+  });
+
+  it("rejects invalid dates, empty words, and duplicates", () => {
+    expect(() => parseSeenWords([{ word: "het huis", date: "not-a-date" }])).toThrow("vocab/seen.json");
+    expect(() =>
+      parseSeenWords([
+        { word: "het huis", date: "2026-11-09" },
+        { word: "het huis", date: "2026-11-10" },
+      ]),
+    ).toThrow("words must be unique");
+    expect(() => parseCoreWords([{ word: "" }])).toThrow("vocab/core.json");
+  });
+
+  it("validates vocab/seen.json and vocab/core.json in the repository", () => {
+    expect(parseSeenWords(seenData).length).toBeGreaterThan(0);
+    expect(parseCoreWords(coreData).length).toBeGreaterThan(0);
   });
 });
