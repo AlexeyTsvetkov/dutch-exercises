@@ -46,6 +46,8 @@ export function overview(attempts: Attempt[]): Overview {
 
 export interface Day extends Tally {
   date: string;
+  /** Ungraded items (free writing) submitted on this day. */
+  written?: number;
 }
 
 /** Answers per day for the last `count` days, oldest first, with empty days. */
@@ -138,13 +140,20 @@ export function activity(attempts: Attempt[], today: Date, weeks: number): Day[]
   const mondayOffset = (new Date(`${end}T12:00:00`).getDay() + 6) % 7;
   const start = addDays(end, -mondayOffset - (weeks - 1) * 7);
   const byDate = new Map<string, { correct: boolean }[]>();
-  for (const { attempt, item } of items(attempts)) {
+  const writtenByDate = new Map<string, number>();
+  for (const attempt of attempts) {
     const date = localDate(attempt.finishedAt);
-    byDate.set(date, [...(byDate.get(date) ?? []), item]);
+    for (const exercise of attempt.exercises) {
+      for (const item of exercise.items) {
+        if (item.graded === false) writtenByDate.set(date, (writtenByDate.get(date) ?? 0) + 1);
+        else byDate.set(date, [...(byDate.get(date) ?? []), item]);
+      }
+    }
   }
   return Array.from({ length: weeks * 7 }, (_, i) => {
     const date = addDays(start, i);
-    return { date, ...tally(byDate.get(date) ?? []) };
+    const written = writtenByDate.get(date);
+    return { date, ...tally(byDate.get(date) ?? []), ...(written ? { written } : {}) };
   });
 }
 

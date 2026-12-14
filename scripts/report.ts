@@ -15,7 +15,7 @@ if (!file) {
 }
 const days = Number(args[args.indexOf("--days") + 1]) || 14;
 const attempts = parseExport(JSON.parse(readFileSync(file, "utf8")));
-const pct = (t: { answers: number; correct: number }) => `${Math.round(accuracy(t) * 100)}%`;
+const pct = (t: { answers: number; correct: number }) => (t.answers ? `${Math.round(accuracy(t) * 100)}%` : "-");
 
 const total = overview(attempts);
 console.log(`# Results: ${total.attempts} sets, ${total.answers} answers, ${pct(total)} correct, ${total.days} days, ${total.minutes} min`);

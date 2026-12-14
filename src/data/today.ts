@@ -43,7 +43,7 @@ function testedWords(exercise: Exercise): string[] {
   return (kind?.answerWords?.(exercise) ?? [exercise]).flatMap((a) => a.words ?? []);
 }
 
-/** Answers per skill in the last 14 days. */
+/** Answers (including ungraded writing texts) per skill in the last 14 days. */
 export function recentPractice(attempts: Attempt[], today: Date): Map<Skill, number> {
   const since = addDays(localDate(today), -13);
   const counts = new Map<Skill, number>(skills.map((s) => [s, 0]));
@@ -51,7 +51,7 @@ export function recentPractice(attempts: Attempt[], today: Date): Map<Skill, num
     if (localDate(attempt.finishedAt) < since) continue;
     for (const exercise of attempt.exercises) {
       const skill = exercise.skill ?? getKind(exercise.type)?.skill ?? "vocabulary";
-      counts.set(skill, counts.get(skill)! + scored(exercise.items).length);
+      counts.set(skill, counts.get(skill)! + exercise.items.length);
     }
   }
   return counts;

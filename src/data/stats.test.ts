@@ -115,4 +115,25 @@ describe("activity", () => {
     expect(days[13].date).toBe("2026-12-20");
     expect(days.find((d) => d.date === "2026-12-10")?.answers).toBe(3);
   });
+
+  it("tracks ungraded writing submissions separately so active days still show up", () => {
+    const writing: Attempt = {
+      id: "w1",
+      setId: "writing-01",
+      setTitle: "Writing",
+      startedAt: "2026-12-14T10:00:00",
+      finishedAt: "2026-12-14T10:05:00",
+      exercises: [
+        {
+          exerciseId: "1",
+          type: "writing",
+          skill: "writing",
+          ms: 300_000,
+          items: [{ prompt: "Write a message", correct: true, given: "Hallo.", expected: "", graded: false }],
+        },
+      ],
+    };
+    const days = activity([writing], new Date("2026-12-14T12:00:00"), 1);
+    expect(days.find((d) => d.date === "2026-12-14")).toEqual({ date: "2026-12-14", answers: 0, correct: 0, written: 1 });
+  });
 });

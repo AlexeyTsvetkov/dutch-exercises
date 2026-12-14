@@ -74,9 +74,15 @@ function SetRow({ set, last }: { set: ExerciseSet; last?: Tally }) {
         <span className="set-head">
           <span className="set-title">{set.title}</span>
           {last ? (
-            <span className={`set-score ${accuracy(last) >= 0.8 ? "set-score-good" : ""}`} title="Last score">
-              {last.correct}/{last.answers}
-            </span>
+            last.answers > 0 ? (
+              <span className={`set-score ${accuracy(last) >= 0.8 ? "set-score-good" : ""}`} title="Last score">
+                {last.correct}/{last.answers}
+              </span>
+            ) : (
+              <span className="set-score" title="Completed">
+                ✎
+              </span>
+            )
           ) : (
             <span className="set-new">New</span>
           )}
