@@ -74,7 +74,7 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
         lang="nl"
         spellCheck={false}
         autoFocus
-        aria-label="Je tekst"
+        aria-label="Your text"
         placeholder="Write here…"
         onChange={(event) => setText(event.target.value)}
       />
