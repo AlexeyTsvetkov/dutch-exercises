@@ -51,8 +51,9 @@ describe("stats", () => {
     ]);
   });
 
-  it("lists words that are still wrong, and drops words that were fixed", () => {
+  it("lists words that are still wrong, and drops words that were fixed regardless of input order", () => {
     expect(weakWords([first, second]).map((w) => w.word)).toEqual(["het gebouw"]);
+    expect(weakWords([second, first]).map((w) => w.word)).toEqual(["het gebouw"]);
   });
 
   it("keeps the last score of each set", () => {
@@ -104,6 +105,10 @@ describe("streak", () => {
 
   it("counts today", () => {
     expect(streak(on("2026-12-13", "2026-12-14"), today)).toMatchObject({ days: 2, practisedToday: true, restLeft: 2 });
+  });
+
+  it("ignores future-dated attempts so restLeft stays bounded", () => {
+    expect(streak(on("2026-12-13", "2026-12-16"), today)).toMatchObject({ days: 1, practisedToday: false, restLeft: 2 });
   });
 });
 

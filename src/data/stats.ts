@@ -90,8 +90,9 @@ export interface WordStat extends Tally {
 
 /** Words that still cause mistakes: the last answer was wrong, or it was wrong at least twice. */
 export function weakWords(attempts: Attempt[]): WordStat[] {
+  const ordered = [...attempts].sort((a, b) => a.finishedAt.localeCompare(b.finishedAt));
   const words = new Map<string, boolean[]>();
-  for (const { item } of items(attempts)) {
+  for (const { item } of items(ordered)) {
     for (const word of item.words ?? []) words.set(word, [...(words.get(word) ?? []), item.correct]);
   }
   return [...words]
@@ -175,7 +176,8 @@ export interface Streak {
  * not a reason to stop.
  */
 export function streak(attempts: Attempt[], today: Date): Streak {
-  const dates = [...new Set(attempts.map((a) => localDate(a.finishedAt)))].sort();
+  const todayDate = localDate(today);
+  const dates = [...new Set(attempts.map((a) => localDate(a.finishedAt)))].filter((date) => date <= todayDate).sort();
   const runs: number[] = [];
   let previous: string | undefined;
   for (const date of dates) {
@@ -184,7 +186,6 @@ export function streak(attempts: Attempt[], today: Date): Streak {
     runs[runs.length - 1]++;
     previous = date;
   }
-  const todayDate = localDate(today);
   // Missed days after the last practice, today not counted: today is not over.
   const missed = previous ? Math.round((Date.parse(todayDate) - Date.parse(previous)) / 86_400_000) - 1 : Infinity;
   const practisedToday = previous === todayDate;

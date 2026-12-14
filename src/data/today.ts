@@ -9,8 +9,8 @@ import { wordProgress, type Level } from "./words";
 /** The daily goal and the length of a mix. */
 export const GOAL_MINUTES = 10;
 
-/** Days before a word comes back, by level: new words soon, recognized words later. Used words do not come back. */
-const SPACING: Record<Exclude<Level, "used">, number> = { seen: 1, recognized: 3 };
+/** Days before a word comes back, by level: new words soon, recognized later, used occasionally for retention. */
+const SPACING: Record<Level, number> = { seen: 1, recognized: 3, used: 21 };
 
 export type Reason = "due" | "weak" | "skill" | "new";
 
@@ -84,7 +84,7 @@ export function todayMix(sets: ExerciseSet[], attempts: Attempt[], today: Date, 
   const due = (word: string) => {
     const level = progress.get(word)?.level ?? "seen";
     const last = lastAnswered.get(word);
-    return level !== "used" && last !== undefined && addDays(last, SPACING[level]) <= todayDate;
+    return last !== undefined && addDays(last, SPACING[level]) <= todayDate;
   };
 
   const candidates = sets.flatMap((set) =>
@@ -123,12 +123,15 @@ export function todayMix(sets: ExerciseSet[], attempts: Attempt[], today: Date, 
   };
   const best = (list: typeof candidates) =>
     [...list].sort((a, b) => score(b) - score(a) || a.seconds - b.seconds || a.set.id.localeCompare(b.set.id))[0];
-  const adds = (c: (typeof candidates)[number]) => c.words.some((w) => !covered.has(w));
-
   take(best(fresh.filter((c) => c.skill === skill)), "skill");
   for (const kind of ["weak", "due"] as const) {
     for (;;) {
-      const next = best(fresh.filter((c) => (kind === "weak" ? c.weak : c.due).length > 0 && adds(c) && !mix.some((m) => m.exercise === c.exercise) && c.seconds <= left + slack));
+      const next = best(
+        fresh.filter((c) => {
+          const targetWords = kind === "weak" ? c.weak : c.due;
+          return targetWords.some((w) => !covered.has(w)) && !mix.some((m) => m.exercise === c.exercise) && c.seconds <= left + slack;
+        }),
+      );
       if (!next || left <= 0) break;
       take(next, kind);
     }

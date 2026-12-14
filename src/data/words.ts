@@ -90,8 +90,9 @@ export function wordGrowth(progress: Map<string, WordProgress>, anki: { word: st
   const used = new Map<string, number>();
   for (const date of firstSeen.values()) add(seen, date);
   for (const p of progress.values()) {
-    // A word tested in the app but not in Anki counts as seen when it was recognized.
-    if (!firstSeen.has(p.word) && p.recognizedOn) add(seen, p.recognizedOn);
+    // A word tested in the app but not in Anki counts as seen when it reached recognized or used.
+    const reachedOn = p.recognizedOn ?? p.usedOn;
+    if (!firstSeen.has(p.word) && reachedOn) add(seen, reachedOn);
     if (p.recognizedOn) add(recognized, p.recognizedOn);
     else if (p.usedOn) add(recognized, p.usedOn);
     if (p.usedOn) add(used, p.usedOn);
