@@ -289,26 +289,68 @@ input {
 
 /* Today */
 
-.goal {
+.activity-top {
+  margin-top: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan {
   display: grid;
+  justify-items: start;
   gap: 8px;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
-.goal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+.plan .section-title {
+  margin: 0;
 }
 
-.goal-head strong {
+.plan-size {
+  margin: 0;
   font-family: var(--font-nl);
   font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.goal .progress {
-  height: 6px;
+.plan-skills {
+  margin: 0 0 12px;
+}
+
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.goal span {
+  flex: none;
+}
+
+.plan-details {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.plan-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.plan-details summary:hover {
+  color: var(--text);
+}
+
+.plan-details .set-list {
+  margin-top: 8px;
 }
 
 .mix-row {
@@ -337,13 +379,6 @@ input {
   color: var(--text);
 }
 
-.mix-start {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 20px 0;
-}
-
 @media (max-width: 480px) {
   .mix-row {
     grid-template-columns: 1fr;
@@ -352,6 +387,87 @@ input {
   .mix-reason {
     grid-column: 1;
   }
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 210px;
+  gap: 4px 16px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.skill-row:hover .skill-name {
+  color: var(--accent);
+}
+
+.skill-name {
+  font-weight: 700;
+}
+
+.skill-bar {
+  height: 8px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.skill-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.skill-count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-least {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .skill-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .skill-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Library filter */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter a {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.filter a:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.filter a[aria-current="page"] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
 /* Player */

@@ -49,7 +49,10 @@ branch and prints the Markdown links.
   not points; the results page shows how the levels grow.
 - **A daily mix, not a fixed plan.** The start page builds about 10 minutes
   from all sets: weak words, words that are due again in a new context, and
-  the skill practised least. A streak allows two rest days in a row.
+  the skill practised least. The page starts with the streak and the
+  activity graph, then the mix as one line and a start button (the rows
+  open on request), then the skills (least practised first), each a link
+  to its exercises. A streak allows two rest days in a row.
 - **Free writing is read by the teacher**, not scored by the app. It goes
   out with the export, so the app needs no AI, server or API key.
 - **Audio is made locally and committed.** The clips come from the same

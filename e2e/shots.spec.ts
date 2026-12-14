@@ -79,17 +79,26 @@ test.describe("results", () => {
   test("today", async ({ page }) => {
     await page.goto("/");
     await shot(page, "today");
+    await page.getByText("Wat zit erin?").click();
+    await shot(page, "today-details");
   });
 
   test("home with scores", async ({ page }) => {
     await page.goto("/#/sets");
     await shot(page, "home-scores");
+    await page.goto("/#/sets?skill=listening");
+    await shot(page, "library-listening");
   });
 });
 
 test.describe("results on a phone, dark", () => {
   test.use({ viewport: { width: 390, height: 760 }, colorScheme: "dark" });
   test.beforeEach(async ({ page }) => seedAttempts(page, sampleAttempts()));
+
+  test("today on a phone", async ({ page }) => {
+    await page.goto("/");
+    await shot(page, "today-phone-dark");
+  });
 
   test("results page on a phone", async ({ page }) => {
     await page.goto("/#/results");
