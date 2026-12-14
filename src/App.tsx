@@ -7,7 +7,7 @@ import { ResultsPage } from "./pages/ResultsPage";
 import { SetPage } from "./pages/SetPage";
 import { TodayPage, TodayPlayPage } from "./pages/TodayPage";
 
-const APP_NAME = "Oefenen";
+const APP_NAME = "ZenDutch";
 
 const nav: { label: string; route: Route; active: Route["page"][] }[] = [
   { label: "Today", route: { page: "home" }, active: ["home", "today"] },
