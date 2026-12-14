@@ -7,7 +7,10 @@ export function useWidth<T extends HTMLElement>(initial = 600) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width);
+      if (next > 0) setWidth(next);
+    });
     observer.observe(element);
     return () => observer.disconnect();
   }, []);

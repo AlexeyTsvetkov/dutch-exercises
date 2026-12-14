@@ -29,6 +29,15 @@ function write(attempts: Attempt[]) {
   listeners.forEach((listener) => listener());
 }
 
+// Keep multiple open tabs in sync so one tab does not overwrite another's new attempts.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key !== KEY && event.key !== null) return;
+    cache = undefined;
+    listeners.forEach((listener) => listener());
+  });
+}
+
 export const attemptStore = {
   all: read,
   add(attempt: Attempt) {
