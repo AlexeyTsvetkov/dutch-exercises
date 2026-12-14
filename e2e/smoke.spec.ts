@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { basename, join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 /** Answers the current exercise with whatever is on the screen. */
@@ -73,7 +75,12 @@ test("plays today's mix, and the next mix is new", async ({ page }) => {
   expect(await page.locator(".mix-row").allTextContents()).not.toEqual(first);
 });
 
-for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "match-01", "dialogue-01", "listening-01", "writing-01", "story-02", "reading-04"]) test(`plays ${setId} to the summary`, async ({ page }) => {
+const setIds = readdirSync(join(import.meta.dirname, "../sets"))
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => basename(file, ".json"))
+  .sort();
+
+for (const setId of setIds) test(`plays ${setId} to the summary`, async ({ page }) => {
   await page.goto(`/#/set/${setId}`);
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
 
@@ -84,7 +91,7 @@ for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "
   }
 
   // The score counts questions, and a reading text has several.
-  if (setId.startsWith("writing")) await expect(page.getByText("Your 2 texts are saved.")).toBeVisible();
+  if (setId.startsWith("writing")) await expect(page.getByText(/Your (\d+ texts are|text is) saved\./)).toBeVisible();
   else await expect(page.locator(".score")).toHaveText(/^\d+ \/ \d+$/);
   await page.getByRole("button", { name: "Again" }).click();
   await expect(page.locator(".player-progress .muted")).toHaveText(`1 / ${total}`);

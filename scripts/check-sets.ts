@@ -5,12 +5,12 @@
 // Without ids it checks every set. It fails only on format errors; the
 // unknown words are for the author to judge (an inflection it does not know,
 // or a really new word to put in `newWords` or a glossary).
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parseSet } from "../src/data/sets";
 import { knownWords, parseWordList, unknownWords } from "../src/data/vocabulary";
 import { getKind } from "../src/exercises/registry";
-import { clipProblem, neededClips, readManifest } from "./clips";
+import { audioDir, clipProblem, neededClips, readManifest } from "./clips";
 
 const root = join(import.meta.dirname, "..");
 const ids = process.argv.slice(2);
@@ -22,7 +22,15 @@ const lists = ["vocab/seen.txt", "vocab/core.txt"].flatMap((file) => parseWordLi
 let failed = false;
 
 for (const file of files) {
-  const { set, errors } = parseSet(`sets/${file}`, JSON.parse(readFileSync(join(root, "sets", file), "utf8")));
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(join(root, "sets", file), "utf8"));
+  } catch (error) {
+    failed = true;
+    console.log(`✗ ${file}\n  invalid JSON: ${error instanceof Error ? error.message : String(error)}`);
+    continue;
+  }
+  const { set, errors } = parseSet(`sets/${file}`, raw);
   if (!set) {
     failed = true;
     console.log(`✗ ${file}`);
@@ -59,11 +67,18 @@ for (const file of files) {
 
 // A listening exercise without its clip cannot be done: that is an error.
 const manifest = readManifest();
-for (const clip of neededClips(files)) {
+const clips = neededClips(files);
+for (const clip of clips) {
   const problem = clipProblem(clip, manifest);
   if (!problem) continue;
   failed = true;
   console.log(`✗ audio/${clip.file} is ${problem}. Run pnpm audio.`);
+}
+if (ids.length === 0 && existsSync(audioDir)) {
+  const used = new Set(clips.map((c) => c.file));
+  for (const file of readdirSync(audioDir).filter((f) => f.endsWith(".mp3") && !used.has(f))) {
+    console.log(`? audio/${file} is unused. Run pnpm audio.`);
+  }
 }
 
 if (ids.length && files.length < ids.length) {

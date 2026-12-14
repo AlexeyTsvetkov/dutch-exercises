@@ -20,7 +20,13 @@ export function readManifest(): Record<string, string> {
 /** The clips of the sets in `sets/`, or of the given set files. */
 export function neededClips(files = readdirSync(join(root, "sets")).filter((f) => f.endsWith(".json"))): Clip[] {
   return files.flatMap((file) => {
-    const { set } = parseSet(`sets/${file}`, JSON.parse(readFileSync(join(root, "sets", file), "utf8")));
+    let raw: unknown;
+    try {
+      raw = JSON.parse(readFileSync(join(root, "sets", file), "utf8"));
+    } catch {
+      return [];
+    }
+    const { set } = parseSet(`sets/${file}`, raw);
     return (set?.exercises ?? [])
       .filter((ex) => ex.type === "listening")
       .map((ex) => ({ file: audioFile(basename(file, ".json"), ex.id), text: ex.text as string }));
