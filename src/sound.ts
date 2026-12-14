@@ -62,8 +62,35 @@ function output(): { ctx: AudioContext; out: AudioNode } {
     context = ctx;
     destination = out;
   }
-  if (context.state === "suspended") void context.resume();
   return { ctx: context, out: destination! };
+}
+
+/**
+ * Safari starts audio only inside a click or a key press, but the answer sound
+ * plays later, from an effect. So the first gesture on the page starts the context.
+ */
+function unlock() {
+  if (muted || typeof AudioContext === "undefined") return;
+  try {
+    const { ctx } = output();
+    if (ctx.state === "suspended") void ctx.resume();
+    // Older iOS also wants a sound inside the gesture: one silent sample.
+    const silence = ctx.createBufferSource();
+    silence.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+    silence.connect(ctx.destination);
+    silence.start();
+    if (ctx.state === "running") {
+      window.removeEventListener("pointerdown", unlock, true);
+      window.removeEventListener("keydown", unlock, true);
+    }
+  } catch {
+    // No audio on this device.
+  }
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("pointerdown", unlock, true);
+  window.addEventListener("keydown", unlock, true);
 }
 
 /** A short sine ping with a fade, for the sparkles. */
@@ -147,9 +174,14 @@ export function playAnswer(correct: boolean) {
   if (muted || typeof AudioContext === "undefined") return;
   try {
     const { ctx, out } = output();
-    const start = ctx.currentTime + 0.02;
-    if (correct) tada(ctx, out, start);
-    else sadTrombone(ctx, out, start);
+    const play = () => {
+      const start = ctx.currentTime + 0.02;
+      if (correct) tada(ctx, out, start);
+      else sadTrombone(ctx, out, start);
+    };
+    // A suspended context keeps its clock still, so wait until it runs.
+    if (ctx.state === "suspended") ctx.resume().then(play, () => {});
+    else play();
   } catch {
     // No audio on this device: the feedback on screen is enough.
   }
