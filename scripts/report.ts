@@ -13,8 +13,9 @@ if (!file) {
   console.error("usage: pnpm report <oefenen-results.json> [--days N]");
   process.exit(1);
 }
-const days = Number(args[args.indexOf("--days") + 1]) || 14;
-const attempts = parseExport(JSON.parse(readFileSync(file, "utf8")));
+const daysFlag = args.indexOf("--days");
+const days = daysFlag !== -1 ? Number(args[daysFlag + 1]) || 14 : 14;
+const attempts = parseExport(JSON.parse(readFileSync(file, "utf8"))).sort((a, b) => a.finishedAt.localeCompare(b.finishedAt));
 const pct = (t: { answers: number; correct: number }) => (t.answers ? `${Math.round(accuracy(t) * 100)}%` : "-");
 
 const total = overview(attempts);

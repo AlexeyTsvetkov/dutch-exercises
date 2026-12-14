@@ -43,7 +43,7 @@ exercise overrides both. The results count answers per skill, so pick the
 skill the answer really trains: a de/het choice is `grammar`, not the
 `vocabulary` default of `choice`. The title says what the set is about,
 without the skill ("An e-mail from work", not "Reading: ..."). The tag
-`exam` marks the A2 exam format; the list shows it as *A2-examen*.
+`exam` marks the A2 exam format; the list shows it as *A2 exam*.
 
 Every exercise has an `id` (unique in the set) and a `type`, and may have
 `words` (the tested words, written as in Anki: `het gebouw`) and an
