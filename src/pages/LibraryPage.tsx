@@ -1,21 +1,39 @@
 import { EmptyState } from "../components/EmptyState";
 import { library } from "../data/library";
 import { setSkill, type ExerciseSet } from "../data/sets";
-import { skillLabels, skills } from "../data/skills";
+import { skillLabels, skills, type Skill } from "../data/skills";
 import { accuracy, lastBySet, type Tally } from "../data/stats";
 import { useAttempts } from "../data/store";
 import { getKind } from "../exercises/registry";
 import { href } from "../router";
 
-export function LibraryPage() {
+/** All sets, grouped by skill. With `skill`, only the sets for that skill. */
+export function LibraryPage({ skill }: { skill?: Skill }) {
   const { sets, errors } = library;
   const last = lastBySet(useAttempts());
-  const groups = skills
+  const all = skills
     .map((skill) => ({ skill, sets: sets.filter((set) => setSkill(set) === skill) }))
     .filter((group) => group.sets.length > 0);
+  const groups = skill ? all.filter((group) => group.skill === skill) : all;
   return (
     <>
       <h1 className="page-title">Oefeningen</h1>
+      {all.length > 1 && (
+        <nav className="filter" aria-label="Vaardigheid">
+          <a href={href({ page: "library" })} aria-current={skill ? undefined : "page"}>
+            Alle
+          </a>
+          {all.map((group) => (
+            <a
+              key={group.skill}
+              href={href({ page: "library", skill: group.skill })}
+              aria-current={group.skill === skill ? "page" : undefined}
+            >
+              {skillLabels[group.skill]}
+            </a>
+          ))}
+        </nav>
+      )}
       {errors.length > 0 && (
         <div className="notice-bad">
           <p>Some sets have errors and are hidden:</p>

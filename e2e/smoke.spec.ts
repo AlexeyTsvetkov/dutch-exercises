@@ -45,9 +45,19 @@ test("lists the sets", async ({ page }) => {
   await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
+test("a skill on the start page opens its exercises", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".skill-row", { hasText: "Luisteren" }).click();
+  await expect(page).toHaveURL(/#\/sets\?skill=listening$/);
+  await expect(page.getByRole("link", { name: "Luisteren", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("heading", { name: "Luisteren" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lezen" })).toHaveCount(0);
+});
+
 test("plays today's mix, and the next mix is new", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Vandaag", exact: true })).toBeVisible();
+  await page.getByText("Wat zit erin?").click();
   const first = await page.locator(".mix-row").allTextContents();
   await page.getByRole("link", { name: "Beginnen" }).click();
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
@@ -57,6 +67,7 @@ test("plays today's mix, and the next mix is new", async ({ page }) => {
     await page.getByRole("button", { name: /Verder|Naar de score/ }).click();
   }
   await page.getByRole("link", { name: "Vandaag" }).last().click();
+  await page.getByText("Wat zit erin?").click();
   await expect(page.locator(".mix-row").first()).toBeVisible();
   expect(await page.locator(".mix-row").allTextContents()).not.toEqual(first);
 });

@@ -29,7 +29,7 @@ export function App() {
       <main className="content">
         {route.page === "home" && <TodayPage />}
         {route.page === "today" && <TodayPlayPage />}
-        {route.page === "library" && <LibraryPage />}
+        {route.page === "library" && <LibraryPage skill={route.skill} />}
         {route.page === "set" && <SetPage setId={route.setId} />}
         {route.page === "results" && <ResultsPage />}
       </main>
