@@ -96,3 +96,29 @@ for (const setId of setIds) test(`plays ${setId} to the summary`, async ({ page 
   await page.getByRole("button", { name: "Again" }).click();
   await expect(page.locator(".player-progress .muted")).toHaveText(`1 / ${total}`);
 });
+
+test("plays a sound for an answer, and mute stops it", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { notes: number };
+    w.notes = 0;
+    const create = AudioContext.prototype.createOscillator;
+    AudioContext.prototype.createOscillator = function () {
+      w.notes++;
+      return create.call(this);
+    };
+  });
+  const notes = () => page.evaluate(() => (window as unknown as { notes: number }).notes);
+  await page.goto("/#/set/articles-01");
+  await page.getByRole("button", { name: "de", exact: true }).click();
+  await expect.poll(notes).toBeGreaterThan(0);
+  const before = await notes();
+
+  await page.getByRole("button", { name: "Turn sounds off" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "de", exact: true }).click();
+  await expect(page.locator(".feedback")).toBeVisible();
+  expect(await notes()).toBe(before);
+
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Turn sounds on" })).toHaveAttribute("aria-pressed", "true");
+});

@@ -44,6 +44,8 @@ test.describe("phone, dark", () => {
     await page.goto("/#/set/articles-01");
     await page.keyboard.press("2");
     await shot(page, "phone-dark");
+    await page.getByRole("button", { name: "Turn sounds off" }).click();
+    await page.locator(".topbar").screenshot({ path: "shots/topbar-muted.png" });
   });
 });
 

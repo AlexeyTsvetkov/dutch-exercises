@@ -138,6 +138,32 @@ textarea {
   color: var(--text);
 }
 
+.mute {
+  display: inline-flex;
+  align-self: center;
+  /* A bigger target for a finger than the icon. */
+  padding: 10px;
+  margin: -10px -10px -10px -6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mute:hover {
+  color: var(--text);
+}
+
+.mute svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .nav a[aria-current="page"] {
   color: var(--text);
   border-bottom: 2px solid var(--accent);

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { MuteButton } from "./components/MuteButton";
 import { findSet } from "./data/library";
 import { skillLabels } from "./data/skills";
 import { href, useRoute, type Route } from "./router";
@@ -48,6 +49,7 @@ export function App() {
               {item.label}
             </a>
           ))}
+          <MuteButton />
         </nav>
       </header>
       <main className="content">
