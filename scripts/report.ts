@@ -1,5 +1,5 @@
 // Prints the statistics of an exported results file as text, for the teacher (an agent).
-// Usage: pnpm report <oefenen-results.json> [--days 14]
+// Usage: pnpm report <zendutch-results.json> [--days 14]
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseExport } from "../src/data/attempts";
@@ -10,7 +10,7 @@ import { accuracy, bySkill, byType, daily, overview, streak, weakWords } from ".
 const args = process.argv.slice(2);
 const file = args.find((arg) => !arg.startsWith("--"));
 if (!file) {
-  console.error("usage: pnpm report <oefenen-results.json> [--days N]");
+  console.error("usage: pnpm report <zendutch-results.json> [--days N]");
   process.exit(1);
 }
 const days = Number(args[args.indexOf("--days") + 1]) || 14;

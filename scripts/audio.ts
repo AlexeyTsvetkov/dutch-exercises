@@ -23,7 +23,7 @@ for (const file of readdirSync(audioDir).filter((f) => f.endsWith(".mp3") && !us
 
 for (const clip of todo) console.log(`make ${clip.file}: ${clip.text}`);
 if (!dryRun && todo.length) {
-  const tmp = mkdtempSync(join(tmpdir(), "oefenen-audio-"));
+  const tmp = mkdtempSync(join(tmpdir(), "zendutch-audio-"));
   const input = join(tmp, "texts.json");
   writeFileSync(input, JSON.stringify(todo.map((c) => ({ file: join(audioDir, c.file), text: c.text }))));
   const result = spawnSync(process.env.DUTCH_SPEAK ?? "dutch-speak", [input], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });

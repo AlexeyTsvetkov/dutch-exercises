@@ -6,7 +6,7 @@ export function downloadResults(attempts: Attempt[]) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = `oefenen-results-${localDate(new Date())}.json`;
+  link.download = `zendutch-results-${localDate(new Date())}.json`;
   link.click();
   URL.revokeObjectURL(url);
 }

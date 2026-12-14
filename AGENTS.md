@@ -137,7 +137,7 @@ screenshots unless the set uses something new.
 
 ## Reading the results
 
-The learner exports `oefenen-results-<date>.json` from the Results page
+The learner exports `zendutch-results-<date>.json` from the Results page
 (usually to `~/Downloads`). `pnpm report <file>` prints the trend, the
 correct % per exercise type, the weak words and the recent mistakes. Use
 it to choose the next sets.
