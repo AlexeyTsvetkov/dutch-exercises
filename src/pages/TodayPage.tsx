@@ -12,7 +12,7 @@ import { GOAL_MINUTES, minutesToday, mixSet, reasonLabels, recentPractice, today
 import { getKind } from "../exercises/registry";
 import { href } from "../router";
 
-/** The start page: today's mix with the goal, the streak, and the skills to go deeper. */
+/** The start page: the streak and the activity graph, today's mix with the goal, and the skills to go deeper. */
 export function TodayPage() {
   const attempts = useAttempts();
   const [now] = useState(() => new Date());
@@ -24,6 +24,9 @@ export function TodayPage() {
 
   return (
     <>
+      <section className="activity-top">
+        <ActivityPanel attempts={attempts} today={now} />
+      </section>
       <h1 className="page-title">Vandaag</h1>
       <section className="plan">
         {mix.length === 0 ? (
@@ -73,9 +76,6 @@ export function TodayPage() {
             </p>
           </details>
         )}
-      </section>
-      <section className="results-section">
-        <ActivityPanel attempts={attempts} today={now} />
       </section>
       <SkillList attempts={attempts} today={now} />
     </>
