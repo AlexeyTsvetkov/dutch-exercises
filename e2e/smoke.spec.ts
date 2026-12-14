@@ -5,7 +5,7 @@ async function answerAnything(page: Page) {
   const input = page.getByRole("textbox", { name: "Answer" });
   if (await page.locator(".writing").isVisible()) {
     await page.locator(".writing").fill("Ik ben ziek. Ik kom morgen niet.");
-    await page.getByRole("button", { name: "Inleveren" }).click();
+    await page.getByRole("button", { name: "Submit" }).click();
   } else if (await page.locator(".dialogue").isVisible()) {
     const open = page.locator(".bubble-open");
     while ((await open.count()) > 0) {
@@ -16,7 +16,7 @@ async function answerAnything(page: Page) {
       } else await open.locator(".choice").first().click();
     }
   } else if (await page.locator(".match").isVisible()) {
-    const check = page.getByRole("button", { name: "Controleren" });
+    const check = page.getByRole("button", { name: "Check" });
     while (await check.isDisabled()) await page.locator(".tile-bank .tile").first().click();
     await check.click();
   } else if (await page.locator(".cloze").isVisible()) {
@@ -24,14 +24,14 @@ async function answerAnything(page: Page) {
     for (let i = 0; i < (await fields.count()); i++) await fields.nth(i).fill("iets");
     // With a word bank, fill each empty slot with the first free tile.
     while ((await page.locator(".cloze-slot:disabled").count()) > 0) await page.locator(".tile-bank .tile").first().click();
-    await page.getByRole("button", { name: "Controleren" }).click();
+    await page.getByRole("button", { name: "Check" }).click();
   } else if (await input.isVisible()) {
     await input.fill("iets");
     await input.press("Enter");
   } else if (await page.locator(".tile-bank").isVisible()) {
     const free = page.locator(".tile-bank .tile");
     while ((await free.count()) > 0) await free.first().click();
-    await page.getByRole("button", { name: "Controleren" }).click();
+    await page.getByRole("button", { name: "Check" }).click();
   } else {
     // A reading text has several questions; answer each one.
     const open = page.locator(".choice:enabled");
@@ -41,33 +41,33 @@ async function answerAnything(page: Page) {
 
 test("lists the sets", async ({ page }) => {
   await page.goto("/#/sets");
-  await expect(page.getByRole("heading", { name: "Oefeningen" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Exercises" })).toBeVisible();
   await expect(page.locator(".set-row").first()).toBeVisible();
 });
 
 test("a skill on the start page opens its exercises", async ({ page }) => {
   await page.goto("/");
-  await page.locator(".skill-row", { hasText: "Luisteren" }).click();
+  await page.locator(".skill-row", { hasText: "Listening" }).click();
   await expect(page).toHaveURL(/#\/sets\?skill=listening$/);
-  await expect(page.getByRole("link", { name: "Luisteren", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(page.getByRole("heading", { name: "Luisteren" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Lezen" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Listening", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("heading", { name: "Listening" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Reading" })).toHaveCount(0);
 });
 
 test("plays today's mix, and the next mix is new", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Vandaag", exact: true })).toBeVisible();
-  await page.getByText("Wat zit erin?").click();
+  await expect(page.getByRole("heading", { name: "Today", exact: true })).toBeVisible();
+  await page.getByText("What is in it?").click();
   const first = await page.locator(".mix-row").allTextContents();
-  await page.getByRole("link", { name: "Beginnen" }).click();
+  await page.getByRole("link", { name: "Start" }).click();
   const total = Number((await page.locator(".player-progress .muted").textContent())!.split("/")[1]);
   expect(total).toBe(first.length);
   for (let i = 0; i < total; i++) {
     await answerAnything(page);
-    await page.getByRole("button", { name: /Verder|Naar de score/ }).click();
+    await page.getByRole("button", { name: /Next|See the score/ }).click();
   }
-  await page.getByRole("link", { name: "Vandaag" }).last().click();
-  await page.getByText("Wat zit erin?").click();
+  await page.getByRole("link", { name: "Today" }).last().click();
+  await page.getByText("What is in it?").click();
   await expect(page.locator(".mix-row").first()).toBeVisible();
   expect(await page.locator(".mix-row").allTextContents()).not.toEqual(first);
 });
@@ -78,13 +78,13 @@ for (const setId of ["articles-01", "reading-01", "word-order-01", "cloze-01", "
 
   for (let i = 0; i < total; i++) {
     await answerAnything(page);
-    await expect(page.getByRole("button", { name: /Verder|Naar de score/ })).toBeFocused();
+    await expect(page.getByRole("button", { name: /Next|See the score/ })).toBeFocused();
     await page.keyboard.press("Enter");
   }
 
   // The score counts questions, and a reading text has several.
   if (setId.startsWith("writing")) await expect(page.getByText("Your 2 texts are saved.")).toBeVisible();
   else await expect(page.locator(".score")).toHaveText(/^\d+ \/ \d+$/);
-  await page.getByRole("button", { name: "Opnieuw" }).click();
+  await page.getByRole("button", { name: "Again" }).click();
   await expect(page.locator(".player-progress .muted")).toHaveText(`1 / ${total}`);
 });

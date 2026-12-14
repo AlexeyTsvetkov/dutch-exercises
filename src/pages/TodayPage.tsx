@@ -27,31 +27,31 @@ export function TodayPage() {
       <section className="activity-top">
         <ActivityPanel attempts={attempts} today={now} />
       </section>
-      <h1 className="page-title">Vandaag</h1>
+      <h1 className="page-title">Today</h1>
       <section className="plan">
         {mix.length === 0 ? (
-          <EmptyState title="Alles gedaan">Every exercise was done in the last three days. New sets come soon.</EmptyState>
+          <EmptyState title="All done">Every exercise was done in the last three days. New sets come soon.</EmptyState>
         ) : (
           <>
-            <h2 className="section-title">{reached ? "Nog een ronde?" : "Jouw oefening voor vandaag"}</h2>
+            <h2 className="section-title">{reached ? "One more round?" : "Your practice for today"}</h2>
             <p className="plan-size">
-              {mix.length} oefeningen · ± {Math.max(1, total)} min
+              {mix.length} exercises · ± {Math.max(1, total)} min
             </p>
             <p className="plan-skills muted">{mixSkills.map((skill) => skillLabels[skill]).join(", ")}</p>
             <a className="button button-primary" href={href({ page: "today" })}>
-              Beginnen
+              Start
             </a>
           </>
         )}
         <div className="goal">
           <span className="muted">
-            {minutes} van {GOAL_MINUTES} minuten {reached && "✓"}
+            {minutes} of {GOAL_MINUTES} minutes today {reached && "✓"}
           </span>
           <ProgressBar value={Math.min(minutes, GOAL_MINUTES)} max={GOAL_MINUTES} />
         </div>
         {mix.length > 0 && (
           <details className="plan-details">
-            <summary>Wat zit erin?</summary>
+            <summary>What is in it?</summary>
             <ol className="set-list mix">
               {mix.map(({ set, exercise, reason, words }) => (
                 <li key={`${set.id}/${exercise.id}`} className="mix-row">
@@ -92,7 +92,7 @@ function SkillList({ attempts, today }: { attempts: Attempt[]; today: Date }) {
   const max = Math.max(1, ...rows.map((row) => row.answers));
   return (
     <section className="results-section">
-      <h2 className="section-title">Vaardigheden</h2>
+      <h2 className="section-title">Skills</h2>
       <ul className="set-list">
         {rows.map((row, i) => (
           <li key={row.skill}>
@@ -102,8 +102,8 @@ function SkillList({ attempts, today }: { attempts: Attempt[]; today: Date }) {
                 <span style={{ width: `${(row.answers / max) * 100}%` }} />
               </span>
               <span className="skill-count muted">
-                {row.answers} {row.answers === 1 ? "antwoord" : "antwoorden"}
-                {i === 0 && <span className="skill-least"> · minst geoefend</span>}
+                {row.answers} {row.answers === 1 ? "answer" : "answers"}
+                {i === 0 && <span className="skill-least"> · least practised</span>}
               </span>
             </a>
           </li>
@@ -119,15 +119,15 @@ export function TodayPlayPage() {
   const [set] = useState(() => mixSet(todayMix(library.sets, attemptStore.all(), new Date())));
   if (set.exercises.length === 0) {
     return (
-      <EmptyState title="Alles gedaan">
-        <a href={href({ page: "home" })}>Vandaag</a>
+      <EmptyState title="All done">
+        <a href={href({ page: "home" })}>Today</a>
       </EmptyState>
     );
   }
   return (
     <>
-      <h1 className="page-title">Vandaag</h1>
-      <Player set={set} onFinish={attemptStore.add} back={{ label: "Vandaag", href: href({ page: "home" }) }} />
+      <h1 className="page-title">Today</h1>
+      <Player set={set} onFinish={attemptStore.add} back={{ label: "Today", href: href({ page: "home" }) }} />
     </>
   );
 }

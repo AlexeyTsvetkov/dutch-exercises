@@ -15,10 +15,10 @@ const SPACING: Record<Exclude<Level, "used">, number> = { seen: 1, recognized: 3
 export type Reason = "due" | "weak" | "skill" | "new";
 
 export const reasonLabels: Record<Reason, string> = {
-  due: "herhalen",
-  weak: "moeilijk",
-  skill: "minst geoefend",
-  new: "nieuw",
+  due: "review",
+  weak: "difficult",
+  skill: "least practised",
+  new: "new",
 };
 
 export interface MixItem {
@@ -145,7 +145,7 @@ export function todayMix(sets: ExerciseSet[], attempts: Attempt[], today: Date, 
 export function mixSet(mix: MixItem[]): ExerciseSet {
   return {
     id: "today",
-    title: "Vandaag",
+    title: "Today",
     created: localDate(new Date()),
     tags: [],
     newWords: [],

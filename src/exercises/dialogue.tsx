@@ -68,7 +68,7 @@ function DialogueView({ exercise, onComplete }: ExerciseViewProps<DialogueExerci
           const l = exercise.lines[t] as Turn;
           return {
             part: String(t),
-            prompt: t > 0 ? lineText(exercise.lines[t - 1]) : (exercise.title ?? "Dialoog"),
+            prompt: t > 0 ? lineText(exercise.lines[t - 1]) : (exercise.title ?? "Dialogue"),
             correct: correct(t, next[t]),
             given: next[t],
             expected: lineText(l),
@@ -122,7 +122,7 @@ function DialogueView({ exercise, onComplete }: ExerciseViewProps<DialogueExerci
 
 export const dialogueKind: ExerciseKind<DialogueExercise> = {
   type: "dialogue",
-  label: "Gesprek",
+  label: "Dialogue",
   skill: "writing",
   // The view sets the mode per turn: choosing recognizes, typing produces.
   mode: "produce",

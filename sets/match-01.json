@@ -62,7 +62,7 @@
     {
       "id": "when-where",
       "type": "match",
-      "instruction": "Wanneer of waar?",
+      "instruction": "Wanneer of waar? (when or where)",
       "groups": [
         { "name": "wanneer?", "items": ["gisteren", "binnenkort", "meteen", "overdag"] },
         { "name": "waar?", "items": ["buiten", "thuis", "links", "tegenover"] }

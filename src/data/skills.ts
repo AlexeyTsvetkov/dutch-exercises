@@ -6,9 +6,9 @@ export type Skill = (typeof skills)[number];
 export const skillSchema = z.enum(skills);
 
 export const skillLabels: Record<Skill, string> = {
-  reading: "Lezen",
-  listening: "Luisteren",
-  writing: "Schrijven",
-  grammar: "Grammatica",
-  vocabulary: "Woordenschat",
+  reading: "Reading",
+  listening: "Listening",
+  writing: "Writing",
+  grammar: "Grammar",
+  vocabulary: "Vocabulary",
 };

@@ -106,7 +106,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
             type="button"
             className={`cloze-slot ${state}`}
             disabled={checked || placed[gap] === undefined}
-            aria-label={`Gat ${gap + 1}`}
+            aria-label={`Gap ${gap + 1}`}
             onClick={() => setPlaced(placed.map((p, i) => (i === gap ? undefined : p)))}
           >
             {value(gap) || " "}
@@ -127,7 +127,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          aria-label={`Gat ${gap + 1}`}
+          aria-label={`Gap ${gap + 1}`}
           placeholder={exercise.hints?.[gap]}
           onChange={(event) => setTyped(typed.map((t, i) => (i === gap ? event.target.value : t)))}
         />
@@ -138,7 +138,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
 
   return (
     <>
-      <p className="instruction">{exercise.instruction ?? (exercise.bank ? "Zet de woorden in de tekst." : "Vul de woorden in.")}</p>
+      <p className="instruction">{exercise.instruction ?? (exercise.bank ? "Put the words in the text." : "Fill in the words.")}</p>
       <form
         className="cloze"
         onSubmit={(event) => {
@@ -157,7 +157,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
           ))}
         </div>
         {exercise.bank && !checked && (
-          <div className="tile-bank" aria-label="Woorden">
+          <div className="tile-bank" aria-label="Words">
             {tiles.map((tile, i) =>
               placed.includes(i) ? null : (
                 <button key={i} type="button" className="tile" lang="nl" onClick={() => place(i)}>
@@ -170,7 +170,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
         {!checked && (
           <div>
             <Button type="submit" disabled={!complete}>
-              Controleren
+              Check
             </Button>
           </div>
         )}
@@ -178,7 +178,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
       {checked && (
         <Feedback
           correct={allCorrect}
-          title={allCorrect ? undefined : `${gaps.filter((g) => correct(g.gap)).length} van ${gaps.length} goed`}
+          title={allCorrect ? undefined : `${gaps.filter((g) => correct(g.gap)).length} of ${gaps.length} correct`}
           explanation={exercise.explanation}
         />
       )}
@@ -204,7 +204,7 @@ function splitParagraphs(segments: Segment[]): Segment[][] {
 
 export const clozeKind: ExerciseKind<ClozeExercise> = {
   type: "cloze",
-  label: "Invullen",
+  label: "Fill in",
   skill: "vocabulary",
   // The view sets the mode per answer: the bank recognizes, typing produces.
   mode: "produce",

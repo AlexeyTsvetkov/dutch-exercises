@@ -59,7 +59,7 @@ test("word order", async ({ page }) => {
   for (const word of ["morgen", "ga"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
   await shot(page, "order");
   for (const word of ["ik", "naar", "de", "markt"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
-  await page.getByRole("button", { name: "Controleren" }).click();
+  await page.getByRole("button", { name: "Check" }).click();
   await shot(page, "order-correct");
 });
 
@@ -79,7 +79,7 @@ test.describe("results", () => {
   test("today", async ({ page }) => {
     await page.goto("/");
     await shot(page, "today");
-    await page.getByText("Wat zit erin?").click();
+    await page.getByText("What is in it?").click();
     await shot(page, "today-details");
   });
 
@@ -124,12 +124,12 @@ test("cloze with a word bank, then typed", async ({ page }) => {
   for (const word of ["buurthuis", "gebouw", "centrum"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
   await shot(page, "cloze-bank");
   for (const word of ["vergadering", "verdieping", "informatie"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
-  await page.getByRole("button", { name: "Controleren" }).click();
+  await page.getByRole("button", { name: "Check" }).click();
   await shot(page, "cloze-bank-checked");
   await page.keyboard.press("Enter");
   await shot(page, "cloze-typed");
   const answers = ["trein", "abonement", "kaartje", "vertrek", "huis"];
-  for (const [i, answer] of answers.entries()) await page.getByRole("textbox", { name: `Gat ${i + 1}` }).fill(answer);
+  for (const [i, answer] of answers.entries()) await page.getByRole("textbox", { name: `Gap ${i + 1}` }).fill(answer);
   await page.keyboard.press("Enter");
   await shot(page, "cloze-typed-checked");
 });
@@ -139,11 +139,11 @@ test("match pairs and groups", async ({ page }) => {
   for (const word of ["dicht", "goedkoop", "leeg"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
   await shot(page, "match-pairs");
   for (const word of ["moeilijk", "vies", "laat"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${word}$`) }).click();
-  await page.getByRole("button", { name: "Controleren" }).click();
+  await page.getByRole("button", { name: "Check" }).click();
   await shot(page, "match-pairs-checked");
   await page.keyboard.press("Enter");
   for (let i = 0; i < 5; i++) await page.locator(".tile-bank .tile").first().click();
-  await page.getByRole("button", { name: "Controleren" }).click();
+  await page.getByRole("button", { name: "Check" }).click();
   await page.keyboard.press("Enter");
   for (const group of ["de", "de", "het"]) await page.locator(".tile-bank .tile", { hasText: new RegExp(`^${group}$`) }).click();
   await shot(page, "match-groups");
@@ -163,7 +163,7 @@ test("dialogue", async ({ page }) => {
 
 test("listening", async ({ page }) => {
   await page.goto("/#/set/listening-01");
-  await page.getByRole("button", { name: "Luister" }).click();
+  await page.getByRole("button", { name: "Listen" }).click();
   await shot(page, "listening-dictation");
   await page.getByRole("textbox").fill("Ik heb morgen een afspraak bij de huisarts");
   await page.keyboard.press("Enter");
@@ -182,7 +182,7 @@ test("free writing", async ({ page }) => {
   await page.goto("/#/set/writing-01");
   await page.locator(".writing").fill("Beste Linda,\nIk ben ziek. Ik kan morgen niet naar de vergadering komen.");
   await shot(page, "writing");
-  await page.getByRole("button", { name: "Inleveren" }).click();
+  await page.getByRole("button", { name: "Submit" }).click();
   await shot(page, "writing-done");
 });
 

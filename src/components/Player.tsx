@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** Shows the exercises of a set one by one, then a summary. */
-export function Player({ set, onFinish, back = { label: "Alle oefeningen", href: href({ page: "library" }) } }: Props) {
+export function Player({ set, onFinish, back = { label: "All exercises", href: href({ page: "library" }) } }: Props) {
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<AttemptExercise[]>([]);
@@ -93,7 +93,7 @@ export function Player({ set, onFinish, back = { label: "Alle oefeningen", href:
       {done && (
         <div className="player-actions">
           <Button ref={continueRef} onClick={() => setIndex(index + 1)}>
-            {index + 1 === set.exercises.length ? "Naar de score" : "Verder"}
+            {index + 1 === set.exercises.length ? "See the score" : "Next"}
           </Button>
         </div>
       )}

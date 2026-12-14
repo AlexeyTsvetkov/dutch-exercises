@@ -18,7 +18,7 @@ function niceMax(value: number): number {
 }
 
 function format(date: string, options: Intl.DateTimeFormatOptions): string {
-  return new Date(`${date}T12:00:00`).toLocaleDateString("nl-NL", options);
+  return new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", options);
 }
 
 /** Lines over days, on one axis from zero, with a label at the end of each line and a crosshair on hover. */

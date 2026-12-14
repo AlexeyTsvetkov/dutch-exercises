@@ -17,11 +17,11 @@ export function LibraryPage({ skill }: { skill?: Skill }) {
   const groups = skill ? all.filter((group) => group.skill === skill) : all;
   return (
     <>
-      <h1 className="page-title">Oefeningen</h1>
+      <h1 className="page-title">Exercises</h1>
       {all.length > 1 && (
-        <nav className="filter" aria-label="Vaardigheid">
+        <nav className="filter" aria-label="Skill">
           <a href={href({ page: "library" })} aria-current={skill ? undefined : "page"}>
-            Alle
+            All
           </a>
           {all.map((group) => (
             <a
@@ -65,20 +65,20 @@ export function LibraryPage({ skill }: { skill?: Skill }) {
 function SetRow({ set, last }: { set: ExerciseSet; last?: Tally }) {
   const kinds = [...new Set(set.exercises.map((ex) => getKind(ex.type)?.label))];
   const questions = set.exercises.reduce((sum, ex) => sum + (getKind(ex.type)?.questionCount?.(ex) ?? 1), 0);
-  const meta = [questions === 1 ? "1 vraag" : `${questions} vragen`, ...kinds];
-  if (set.tags.includes("exam")) meta.push("A2-examen");
-  if (set.tags.includes("story")) meta.push("Verhaal");
+  const meta = [questions === 1 ? "1 question" : `${questions} questions`, ...kinds];
+  if (set.tags.includes("exam")) meta.push("A2 exam");
+  if (set.tags.includes("story")) meta.push("Story");
   return (
     <li>
       <a className="set-row" href={href({ page: "set", setId: set.id })}>
         <span className="set-head">
           <span className="set-title">{set.title}</span>
           {last ? (
-            <span className={`set-score ${accuracy(last) >= 0.8 ? "set-score-good" : ""}`} title="Laatste score">
+            <span className={`set-score ${accuracy(last) >= 0.8 ? "set-score-good" : ""}`} title="Last score">
               {last.correct}/{last.answers}
             </span>
           ) : (
-            <span className="set-new">Nieuw</span>
+            <span className="set-new">New</span>
           )}
         </span>
         {set.description && <span className="muted">{set.description}</span>}

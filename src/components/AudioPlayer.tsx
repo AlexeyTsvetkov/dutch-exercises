@@ -18,11 +18,11 @@ export function AudioPlayer({ src }: { src: string }) {
   return (
     <div className="audio">
       <audio ref={audio} src={src} preload="auto" onPlay={() => setPlaying(true)} onEnded={() => setPlaying(false)} onPause={() => setPlaying(false)} />
-      <button type="button" className="audio-play" onClick={() => play(1)} aria-label="Luister">
-        <span aria-hidden>{playing ? "■" : "▶"}</span> {plays === 0 ? "Luister" : "Nog een keer"}
+      <button type="button" className="audio-play" onClick={() => play(1)} aria-label="Listen">
+        <span aria-hidden>{playing ? "■" : "▶"}</span> {plays === 0 ? "Listen" : "Again"}
       </button>
       <button type="button" className="audio-slow" onClick={() => play(0.75)}>
-        Langzaam
+        Slow
       </button>
       {plays > 0 && <span className="muted audio-count">{plays}×</span>}
     </div>

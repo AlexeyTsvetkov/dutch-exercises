@@ -41,7 +41,7 @@ export interface ExerciseViewProps<T> {
 /** An exercise type: how its JSON looks, how it is shown, and which Dutch it contains. */
 export interface ExerciseKind<T extends { type: string } = { type: string }> {
   type: T["type"];
-  /** A short Dutch name, shown above the exercise, for example "Kiezen". */
+  /** A short name, shown above the exercise, for example "Choice". */
   label: string;
   /** The skill it trains, unless the exercise or its set says otherwise. */
   skill: Skill;
