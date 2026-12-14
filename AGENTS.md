@@ -183,7 +183,11 @@ drift to the generic look of generated UIs.
   6px for controls and 2px for documents. No pill badges.
 - **No decoration without meaning.** No icons, dots or illustrations
   unless they carry information (✓ and ✗ do; the streak flame is filled
-  while the streak is alive and an outline when it is broken).
+  while the streak is alive and an outline when it is broken; the speaker
+  in the top bar shows if the answer sounds are on).
+- **Answer sounds.** `Feedback` plays a short Web Audio sound when it
+  appears (`src/sound.ts`), so a new exercise type gets sounds by showing
+  `Feedback`. The mute choice stays in localStorage.
 - **Real documents.** A reading text looks like what it is: `Passage`
   picks the look from `label` (an e-mail with a subject line, a notice, an
   advert). A new label can get its own `.passage-<label>` style.
