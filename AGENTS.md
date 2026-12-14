@@ -4,7 +4,7 @@ The app shows Dutch exercise sets to one learner. The goal is to learn
 Dutch in general: words from Anki, used in many contexts, for reading,
 listening, writing and speaking. The A2 Lezen exam (2027-01-25) is one
 milestone, not the frame. Agents write the sets; the learner does them in the
-browser (https://alexeytsvetkov.github.io/dutch-exercises/) and exports the
+browser (https://alexeytsvetkov.github.io/zendutch/) and exports the
 results for the teacher.
 
 ## Commands
