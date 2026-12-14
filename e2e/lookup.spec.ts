@@ -9,7 +9,7 @@ test("exam reading hides word hints behind a toggle, then shows hover tooltips a
 
   // Hovering a glossed word shows its inline tooltip.
   await page.locator(".gloss-word", { hasText: "praktijk" }).first().hover();
-  await expect(page.getByRole("tooltip")).toContainText("doctor's practice");
+  await expect(page.getByRole("tooltip")).toContainText("the (doctor's) practice");
 
   // Finish the reading exercise and check that the lookup was recorded in localStorage.
   for (let i = 0; i < 3; i++) await page.locator(".choice:enabled").first().click();
