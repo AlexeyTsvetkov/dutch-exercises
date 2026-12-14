@@ -75,7 +75,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
       {given === undefined ? (
         <div>
           <Button disabled={placed.length < tiles.length} onClick={check}>
-            Controleren
+            Check
           </Button>
         </div>
       ) : (
@@ -87,7 +87,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
 
 export const orderKind: ExerciseKind<OrderExercise> = {
   type: "order",
-  label: "Volgorde",
+  label: "Word order",
   skill: "grammar",
   // The tiles give the words; ordering them shows you understand them, not that you can recall them.
   mode: "recognize",

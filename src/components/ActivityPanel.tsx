@@ -16,22 +16,22 @@ export function ActivityPanel({ attempts, today }: { attempts: Attempt[]; today:
   const run = streak(attempts, today);
   const alive = run.days > 0;
   const status = run.practisedToday
-    ? "vandaag geoefend ✓"
+    ? "practised today ✓"
     : !alive
-      ? "begin vandaag een nieuwe reeks"
+      ? "start a new streak today"
       : run.restLeft === 0
-        ? "oefen vandaag!"
-        : `nog ${run.restLeft} rustdag${run.restLeft === 1 ? "" : "en"}`;
+        ? "practise today!"
+        : `${run.restLeft} rest day${run.restLeft === 1 ? "" : "s"} left`;
   return (
     <div className="activity-panel">
       <div className="streak" title={`Up to ${REST_DAYS} rest days in a row do not break a streak.`}>
         <Flame alive={alive} />
         <div>
           <p className="streak-days">
-            {run.days} <span>{run.days === 1 ? "dag" : "dagen"}</span>
+            {run.days} <span>{run.days === 1 ? "day" : "days"}</span>
           </p>
           <p className="streak-status">{status}</p>
-          <p className="streak-longest muted">langste reeks: {run.longest}</p>
+          <p className="streak-longest muted">longest streak: {run.longest}</p>
         </div>
       </div>
       <Heatmap days={activity(attempts, today, 52)} />

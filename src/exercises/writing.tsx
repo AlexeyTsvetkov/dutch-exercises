@@ -56,7 +56,7 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
       <p className="prompt prompt-small" lang={exercise.promptLang}>
         <RichText text={exercise.prompt} />
       </p>
-      <ul className="use-words" aria-label="Gebruik deze woorden">
+      <ul className="use-words" aria-label="Use these words">
         {exercise.use.map((word) => {
           const used = usesWord(text, word);
           return (
@@ -75,22 +75,22 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
         spellCheck={false}
         autoFocus
         aria-label="Je tekst"
-        placeholder="Schrijf hier…"
+        placeholder="Write here…"
         onChange={(event) => setText(event.target.value)}
       />
       <p className="muted writing-count">
-        {count} / {exercise.sentences} zinnen
+        {count} / {exercise.sentences} sentences
       </p>
       {!done ? (
         <div>
           <Button disabled={count === 0} onClick={handIn}>
-            Inleveren
+            Submit
           </Button>
         </div>
       ) : (
         exercise.example && (
           <div className="transcript" lang="nl">
-            <p className="transcript-label">Een voorbeeld</p>
+            <p className="transcript-label">An example</p>
             {exercise.example.split("\n").map((line, i) => (
               <span key={i}>
                 {i > 0 && <br />}
@@ -106,7 +106,7 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
 
 export const writingKind: ExerciseKind<WritingExercise> = {
   type: "writing",
-  label: "Schrijven",
+  label: "Writing",
   skill: "writing",
   mode: "produce",
   schema,

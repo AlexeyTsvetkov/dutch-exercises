@@ -5,17 +5,17 @@ interface Props {
   /** The correct answer, shown when the learner was wrong. */
   expected?: string;
   explanation?: string;
-  /** Replaces "Goed!" or "Niet goed", for example "3 van 4 goed". */
+  /** Replaces "Correct!" or "Not correct", for example "3 of 4 correct". */
   title?: string;
 }
 
 export function Feedback({ correct, expected, explanation, title }: Props) {
   return (
     <div className={`feedback ${correct ? "feedback-good" : "feedback-bad"}`} role="status">
-      <p className="feedback-title">{title ?? (correct ? "Goed!" : "Niet goed")}</p>
+      <p className="feedback-title">{title ?? (correct ? "Correct!" : "Not correct")}</p>
       {!correct && expected && (
         <p className="feedback-expected">
-          Antwoord: <strong lang="nl">{expected}</strong>
+          Answer: <strong lang="nl">{expected}</strong>
         </p>
       )}
       {explanation && (

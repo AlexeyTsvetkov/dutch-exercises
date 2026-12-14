@@ -46,7 +46,7 @@ function TypedView({ exercise, onComplete }: ExerciseViewProps<TypedExercise>) {
 
 export const typedKind: ExerciseKind<TypedExercise> = {
   type: "typed",
-  label: "Typen",
+  label: "Typing",
   skill: "writing",
   mode: "produce",
   schema,

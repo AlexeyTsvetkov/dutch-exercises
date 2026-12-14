@@ -24,18 +24,18 @@ export function Summary({ results, onRestart, back }: Props) {
           <p className="score">
             {correct} / {items.length}
           </p>
-          <p className="muted">{percent}% goed</p>
+          <p className="muted">{percent}% correct</p>
         </section>
       )}
       {written > 0 && (
         <p className="message">
-          {written === 1 ? "Your text is saved." : `Your ${written} texts are saved.`} Export your results on the Resultaten page, and your
+          {written === 1 ? "Your text is saved." : `Your ${written} texts are saved.`} Export your results on the Results page, and your
           teacher reads them and makes the next exercises from your mistakes.
         </p>
       )}
       {mistakes.length > 0 && (
         <section>
-          <h2 className="section-title">Fouten</h2>
+          <h2 className="section-title">Mistakes</h2>
           <ul className="mistakes">
             {mistakes.map((item, i) => (
               <li key={i}>
@@ -55,7 +55,7 @@ export function Summary({ results, onRestart, back }: Props) {
         <a className="button button-secondary" href={back.href}>
           {back.label}
         </a>
-        <Button onClick={onRestart}>Opnieuw</Button>
+        <Button onClick={onRestart}>Again</Button>
       </div>
     </div>
   );

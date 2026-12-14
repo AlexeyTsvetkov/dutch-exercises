@@ -91,7 +91,7 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
 
   return (
     <>
-      <p className="instruction">{exercise.instruction ?? (grouped ? "In welke groep hoort het woord?" : "Wat hoort bij elkaar?")}</p>
+      <p className="instruction">{exercise.instruction ?? (grouped ? "Which group does each word go in?" : "Which ones go together?")}</p>
       <ol className="match">
         {slots.map((s, i) => {
           const state = checked ? (chosen[i] === s.answer ? "match-good" : "match-bad") : i === active ? "match-active" : "";
@@ -111,7 +111,7 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
         })}
       </ol>
       {!checked && (
-        <div className="tile-bank" aria-label="Kies">
+        <div className="tile-bank" aria-label="Choose">
           {free.map((tile) => (
             <button key={tile} type="button" className="tile" lang="nl" onClick={() => choose(tile)}>
               {tile}
@@ -122,13 +122,13 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
       {!checked ? (
         <div>
           <Button disabled={!done} onClick={check}>
-            Controleren
+            Check
           </Button>
         </div>
       ) : (
         <Feedback
           correct={correctCount === slots.length}
-          title={correctCount === slots.length ? undefined : `${correctCount} van ${slots.length} goed`}
+          title={correctCount === slots.length ? undefined : `${correctCount} of ${slots.length} correct`}
           explanation={exercise.explanation}
         />
       )}
@@ -138,7 +138,7 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
 
 export const matchKind: ExerciseKind<MatchExercise> = {
   type: "match",
-  label: "Koppelen",
+  label: "Match",
   skill: "vocabulary",
   mode: "recognize",
   schema,

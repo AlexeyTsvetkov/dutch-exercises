@@ -17,7 +17,7 @@ export function TileBank({ tiles, placed, onChange, locked, correct }: Props) {
         className={`tile-line ${correct === undefined ? "" : correct ? "tile-line-good" : "tile-line-bad"}`}
         aria-label="Your sentence"
       >
-        {placed.length === 0 && <span className="muted tile-placeholder">Klik op de woorden</span>}
+        {placed.length === 0 && <span className="muted tile-placeholder">Click the words</span>}
         {placed.map((i) => (
           <button
             key={i}

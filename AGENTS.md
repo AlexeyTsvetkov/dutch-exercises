@@ -111,7 +111,7 @@ For "which word does not fit", use `choice` with the words as options and
   adds a few; a cloze, a dialogue or a dictation after the text uses its
   words again. Keep the characters and facts consistent with the earlier
   episodes.
-- **Each exercise stands alone.** The *Vandaag* page mixes exercises from
+- **Each exercise stands alone.** The *Today* page mixes exercises from
   all sets (`src/data/today.ts`): words that are due again, weak words and
   the least practised skill, about 10 minutes. So an exercise must make
   sense without the exercises around it, and its `words` decide when it is
@@ -179,7 +179,10 @@ drift to the generic look of generated UIs.
 - **Real documents.** A reading text looks like what it is: `Passage`
   picks the look from `label` (an e-mail with a subject line, a notice, an
   advert). A new label can get its own `.passage-<label>` style.
-- **Dutch for the interface.** Labels, buttons and feedback are in simple
-  Dutch (*Oefeningen*, *Controleren*, *Verder*, *Goed!*). Explanations,
-  instructions and data actions (import, export, delete) stay in English,
-  where a mistake costs more than it teaches.
+- **English for the interface.** Labels, buttons, feedback and
+  instructions are in English. The Dutch on the page is the practice
+  itself, so it is clear what to read and what only runs the app (a Dutch
+  interface was tried: its few words repeat and do not teach much). Real
+  documents keep their Dutch parts, such as *Onderwerp* in an e-mail. An
+  instruction in a set may be Dutch when it is part of the practice; add
+  the English in brackets.

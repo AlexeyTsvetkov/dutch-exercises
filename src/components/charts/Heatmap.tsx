@@ -8,14 +8,14 @@ const CELL = 14;
 const GAP = 3;
 const LEFT = 22;
 const TOP = 16;
-const ROW_LABELS = ["ma", "", "wo", "", "vr", "", "zo"];
+const ROW_LABELS = ["Mon", "", "Wed", "", "Fri", "", "Sun"];
 
 function level(answers: number): number {
   return STEPS.filter((step) => answers >= step).length;
 }
 
 function format(date: string, options: Intl.DateTimeFormatOptions): string {
-  return new Date(`${date}T12:00:00`).toLocaleDateString("nl-NL", options);
+  return new Date(`${date}T12:00:00`).toLocaleDateString("en-GB", options);
 }
 
 /** Practice per day like a GitHub contribution graph: one column per week, Monday on top. It shows as many weeks as fit. */
@@ -32,7 +32,7 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
 
   return (
     <div className="chart" ref={ref}>
-      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Antwoorden per dag" onMouseLeave={() => setActive(undefined)}>
+      <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label="Answers per day" onMouseLeave={() => setActive(undefined)}>
         {days.map((d, i) =>
           i % 7 === 0 && d.date.slice(8) <= "07" ? (
             <text key={`m${d.date}`} className="chart-axis" x={at(i).x} y={10}>
@@ -61,15 +61,15 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
         <div className="chart-tooltip" style={{ left: at(active).x + CELL / 2, top: at(active).y }}>
           <strong>{format(day.date, { weekday: "short", day: "numeric", month: "short" })}</strong>
           <br />
-          {day.answers ? `${day.answers} antwoorden, ${Math.round(accuracy(day) * 100)}% goed` : "geen oefening"}
+          {day.answers ? `${day.answers} answers, ${Math.round(accuracy(day) * 100)}% correct` : "no practice"}
         </div>
       )}
       <div className="chart-legend" aria-hidden>
-        minder
+        less
         {[0, 1, 2, 3, 4].map((l) => (
           <span key={l} className={`heat-swatch heat-${l}`} />
         ))}
-        meer
+        more
       </div>
     </div>
   );

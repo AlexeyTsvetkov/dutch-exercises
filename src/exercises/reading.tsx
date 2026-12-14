@@ -69,13 +69,13 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
     <>
       {exercise.timeLimitMinutes && (
         <p className="instruction">
-          Tijd <Stopwatch limitMinutes={exercise.timeLimitMinutes} stopped={finished} />
+          Time <Stopwatch limitMinutes={exercise.timeLimitMinutes} stopped={finished} />
         </p>
       )}
       <Passage label={exercise.label} title={exercise.title} text={exercise.text} />
       {exercise.glossary && (
-        <dl className="glossary" aria-label="Nieuwe woorden">
-          <span className="glossary-label">Nieuwe woorden</span>
+        <dl className="glossary" aria-label="New words">
+          <span className="glossary-label">New words</span>
           {Object.entries(exercise.glossary).map(([word, meaning]) => (
             <div key={word}>
               <dt lang="nl">{word}</dt>
@@ -112,7 +112,7 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
 
 export const readingKind: ExerciseKind<ReadingExercise> = {
   type: "reading",
-  label: "Lezen",
+  label: "Reading",
   skill: "reading",
   mode: "recognize",
   schema,

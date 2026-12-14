@@ -9,7 +9,7 @@ interface Props {
   placeholder?: string;
 }
 
-export function TextAnswer({ locked, correct, onSubmit, placeholder = "Je antwoord" }: Props) {
+export function TextAnswer({ locked, correct, onSubmit, placeholder = "Your answer" }: Props) {
   const [value, setValue] = useState("");
   const state = locked ? (correct ? "input-good" : "input-bad") : "";
   return (
@@ -36,7 +36,7 @@ export function TextAnswer({ locked, correct, onSubmit, placeholder = "Je antwoo
       />
       {!locked && (
         <Button type="submit" disabled={!value.trim()}>
-          Controleren
+          Check
         </Button>
       )}
     </form>

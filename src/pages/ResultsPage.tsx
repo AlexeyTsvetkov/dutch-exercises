@@ -56,7 +56,7 @@ export function ResultsPage() {
 
   const header = (
     <div className="page-header">
-      <h1 className="page-title">Resultaten</h1>
+      <h1 className="page-title">Results</h1>
       {actions}
     </div>
   );
@@ -78,27 +78,27 @@ export function ResultsPage() {
 
   const wordsSection = (
     <section className="results-section">
-      <h2 className="section-title">Woorden</h2>
+      <h2 className="section-title">Words</h2>
       <div className="stat-grid stat-grid-plain">
-        <StatTile label="Gezien" value={String(levels.seen)} detail="in Anki" />
-        <StatTile label="Herkend" value={String(levels.recognized)} detail={`goed in ${RECOGNIZED_CONTEXTS}+ oefeningen`} />
-        <StatTile label="Gebruikt" value={String(levels.used)} detail={`${USED_CONTEXTS}+ keer zelf geschreven`} />
+        <StatTile label="Seen" value={String(levels.seen)} detail="in Anki" />
+        <StatTile label="Recognized" value={String(levels.recognized)} detail={`correct in ${RECOGNIZED_CONTEXTS}+ exercises`} />
+        <StatTile label="Used" value={String(levels.used)} detail={`written ${USED_CONTEXTS}+ times`} />
       </div>
       {growth.length > 1 && (
         <div className="growth">
           <div>
             <h3 className="chart-title">In Anki</h3>
-            <LineChart label="Gezien in Anki, per dag" points={growth} series={[{ key: "seen", label: "Gezien", className: "level-seen" }]} />
+            <LineChart label="Seen in Anki, per day" points={growth} series={[{ key: "seen", label: "Seen", className: "level-seen" }]} />
           </div>
           {appGrowth.length > 1 && (
             <div>
-              <h3 className="chart-title">In de app</h3>
+              <h3 className="chart-title">In the app</h3>
               <LineChart
-                label="Herkend en gebruikt in de app, per dag"
+                label="Recognized and used in the app, per day"
                 points={appGrowth}
                 series={[
-                  { key: "recognized", label: "Herkend", className: "level-recognized" },
-                  { key: "used", label: "Gebruikt", className: "level-used" },
+                  { key: "recognized", label: "Recognized", className: "level-recognized" },
+                  { key: "used", label: "Used", className: "level-used" },
                 ]}
               />
             </div>
@@ -114,7 +114,7 @@ export function ResultsPage() {
       <>
         {header}
         {message && <p className="message">{message}</p>}
-        <EmptyState title="Nog geen resultaten">Finish a set, and your answers appear here.</EmptyState>
+        <EmptyState title="No results yet">Finish a set, and your answers appear here.</EmptyState>
         {wordsSection}
       </>
     );
@@ -131,13 +131,13 @@ export function ResultsPage() {
       {message && <p className="message">{message}</p>}
 
       <div className="stat-grid">
-        <StatTile label="Goed" value={percent(accuracy(total))} detail={`${total.correct} van ${total.answers}`} />
-        <StatTile label="Oefeningen" value={String(total.attempts)} detail={`op ${total.days} dagen`} />
-        <StatTile label="Tijd" value={`${total.minutes} min`} />
+        <StatTile label="Correct" value={percent(accuracy(total))} detail={`${total.correct} of ${total.answers}`} />
+        <StatTile label="Exercises" value={String(total.attempts)} detail={`on ${total.days} days`} />
+        <StatTile label="Time" value={`${total.minutes} min`} />
       </div>
 
       <section className="results-section">
-        <h2 className="section-title">Activiteit</h2>
+        <h2 className="section-title">Activity</h2>
         <ActivityPanel attempts={attempts} today={today} />
         <p className="chart-note muted">A streak counts the days you practise. Up to {REST_DAYS} rest days in a row do not break it.</p>
       </section>
@@ -145,18 +145,18 @@ export function ResultsPage() {
       {wordsSection}
 
       <section className="results-section">
-        <h2 className="section-title">Vaardigheden</h2>
+        <h2 className="section-title">Skills</h2>
         <div className="skills">
           <RadarChart
-            label="Goed per vaardigheid"
+            label="Correct per skill"
             axes={skills.map((s) => ({ label: skillLabels[s.skill], value: s.answers ? accuracy(s) : null }))}
           />
           <table className="table">
             <thead>
               <tr>
-                <th>Vaardigheid</th>
-                <th className="num">Antwoorden</th>
-                <th className="num">Goed</th>
+                <th>Skill</th>
+                <th className="num">Answers</th>
+                <th className="num">Correct</th>
               </tr>
             </thead>
             <tbody>
@@ -172,16 +172,16 @@ export function ResultsPage() {
         </div>
       </section>
       <section className="results-section">
-        <h2 className="section-title">Moeilijke woorden</h2>
+        <h2 className="section-title">Difficult words</h2>
         {words.length === 0 ? (
-          <p className="muted">Geen moeilijke woorden.</p>
+          <p className="muted">No difficult words.</p>
         ) : (
           <table className="table">
             <thead>
               <tr>
-                <th>Woord</th>
-                <th>Fout</th>
-                <th>Laatste antwoord</th>
+                <th>Word</th>
+                <th>Wrong</th>
+                <th>Last answer</th>
               </tr>
             </thead>
             <tbody>
@@ -189,9 +189,9 @@ export function ResultsPage() {
                 <tr key={word.word}>
                   <td lang="nl">{word.word}</td>
                   <td className="num">
-                    {word.wrong} van {word.answers}
+                    {word.wrong} of {word.answers}
                   </td>
-                  <td>{word.lastWrong ? <span className="pill-bad">✗ fout</span> : <span className="pill-good">✓ goed</span>}</td>
+                  <td>{word.lastWrong ? <span className="pill-bad">✗ wrong</span> : <span className="pill-good">✓ correct</span>}</td>
                 </tr>
               ))}
             </tbody>
@@ -200,7 +200,7 @@ export function ResultsPage() {
       </section>
 
       <section className="results-section">
-        <h2 className="section-title">Laatste oefeningen</h2>
+        <h2 className="section-title">Recent exercises</h2>
         <ul className="recent">
           {recent.map((attempt) => {
             const items = scored(attempt.exercises.flatMap((e) => e.items));
@@ -235,13 +235,13 @@ export function ResultsPage() {
   );
 }
 
-const levelNames = { seen: "gezien", recognized: "herkend", used: "gebruikt" } as const;
+const levelNames = { seen: "seen", recognized: "recognized", used: "used" } as const;
 
 /** The words that went a level deeper in the last 7 days. */
 function DeeperWords({ words }: { words: WordProgress[] }) {
   return (
     <div className="deeper">
-      <h3 className="deeper-title">Deze week dieper</h3>
+      <h3 className="deeper-title">Deeper this week</h3>
       <ul className="deeper-list">
         {words.map((w) => (
           <li key={w.word}>

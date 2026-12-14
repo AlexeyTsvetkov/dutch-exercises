@@ -5,9 +5,9 @@ import { SetPage } from "./pages/SetPage";
 import { TodayPage, TodayPlayPage } from "./pages/TodayPage";
 
 const nav: { label: string; route: Route; active: Route["page"][] }[] = [
-  { label: "Vandaag", route: { page: "home" }, active: ["home", "today"] },
-  { label: "Oefeningen", route: { page: "library" }, active: ["library", "set"] },
-  { label: "Resultaten", route: { page: "results" }, active: ["results"] },
+  { label: "Today", route: { page: "home" }, active: ["home", "today"] },
+  { label: "Exercises", route: { page: "library" }, active: ["library", "set"] },
+  { label: "Results", route: { page: "results" }, active: ["results"] },
 ];
 
 export function App() {

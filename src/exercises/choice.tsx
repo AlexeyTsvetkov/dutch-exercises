@@ -47,7 +47,7 @@ function ChoiceView({ exercise, onComplete }: ExerciseViewProps<ChoiceExercise>)
 
 export const choiceKind: ExerciseKind<ChoiceExercise> = {
   type: "choice",
-  label: "Kiezen",
+  label: "Choice",
   skill: "vocabulary",
   mode: "recognize",
   schema,

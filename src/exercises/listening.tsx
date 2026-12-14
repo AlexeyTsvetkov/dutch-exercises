@@ -68,7 +68,7 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
     setTyped(value);
     onComplete([
       {
-        prompt: "Dictee",
+        prompt: "Dictation",
         correct: isAccepted(value, [exercise.text, ...(exercise.alternatives ?? [])]),
         given: value,
         expected: exercise.text,
@@ -80,7 +80,7 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
 
   return (
     <>
-      <p className="instruction">{exercise.instruction ?? (exercise.questions ? "Luister en beantwoord de vragen." : "Luister en schrijf wat u hoort.")}</p>
+      <p className="instruction">{exercise.instruction ?? (exercise.questions ? "Listen and answer the questions." : "Listen and write what you hear.")}</p>
       {src ? <AudioPlayer src={src} /> : <p className="notice-bad">The audio for this exercise is missing. Run pnpm audio.</p>}
       {exercise.questions ? (
         <ol className="questions">
@@ -104,7 +104,7 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
       )}
       {done && (
         <p className="transcript" lang="nl">
-          <span className="transcript-label">U hoorde:</span> <RichText text={exercise.text} />
+          <span className="transcript-label">You heard:</span> <RichText text={exercise.text} />
         </p>
       )}
     </>
@@ -113,7 +113,7 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
 
 export const listeningKind: ExerciseKind<ListeningExercise> = {
   type: "listening",
-  label: "Luisteren",
+  label: "Listening",
   skill: "listening",
   // The view sets the mode: questions recognize, dictation produces.
   mode: "recognize",
