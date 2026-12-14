@@ -23,7 +23,10 @@ export interface AttemptExercise {
   items: ItemResult[];
 }
 
-/** The file format of an export. Bump `version` when the shape changes. */
+/**
+ * The file format of an export. Bump `version` when the shape changes.
+ * `app` is the app's first name: it stays, so that older exports still import.
+ */
 export interface ResultsExport {
   app: "oefenen";
   version: 1;
@@ -41,7 +44,7 @@ export function mergeAttempts(current: Attempt[], incoming: Attempt[]): Attempt[
 export function parseExport(data: unknown): Attempt[] {
   const file = data as Partial<ResultsExport> | null;
   if (file?.app !== "oefenen" || file.version !== 1 || !Array.isArray(file.attempts)) {
-    throw new Error("This is not an Oefenen results file");
+    throw new Error("This is not a ZenDutch results file");
   }
   return file.attempts;
 }

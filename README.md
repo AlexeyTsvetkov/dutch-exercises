@@ -1,4 +1,4 @@
-# Dutch exercises
+# ZenDutch
 
 Practice for learning Dutch, made from the words I have already seen in my
 Anki decks. Anki gives the base; the app puts those words in many contexts, to

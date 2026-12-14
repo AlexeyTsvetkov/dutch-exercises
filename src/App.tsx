@@ -16,7 +16,7 @@ export function App() {
     <div className="shell">
       <header className="topbar">
         <a className="brand" href={href({ page: "home" })}>
-          Oefenen
+          ZenDutch
         </a>
         <nav className="nav">
           {nav.map((item) => (

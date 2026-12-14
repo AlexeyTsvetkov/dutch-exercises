@@ -67,7 +67,7 @@ describe("export", () => {
   });
 
   it("rejects other files", () => {
-    expect(() => parseExport({ hello: 1 })).toThrow("not an Oefenen results file");
+    expect(() => parseExport({ hello: 1 })).toThrow("not a ZenDutch results file");
     expect(parseExport({ app: "oefenen", version: 1, exportedAt: "", attempts: [first] })).toEqual([first]);
   });
 });
