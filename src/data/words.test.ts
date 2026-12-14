@@ -88,4 +88,16 @@ describe("wordGrowth", () => {
       { date: "2026-12-12", seen: 2, recognized: 1, used: 1 },
     ]);
   });
+
+  it("counts non-Anki words as seen when they reach used before recognized", () => {
+    const attempts = [
+      attempt("a", "2026-12-11T10:00:00", [
+        ["1", "typed", true, ["de fiets"]],
+        ["2", "typed", true, ["de fiets"]],
+      ]),
+    ];
+    expect(wordGrowth(wordProgress(attempts), [], "2026-12-11")).toEqual([
+      { date: "2026-12-11", seen: 1, recognized: 1, used: 1 },
+    ]);
+  });
 });

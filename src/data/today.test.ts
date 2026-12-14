@@ -70,6 +70,28 @@ describe("todayMix", () => {
     };
     expect(recentPractice([writing], today).get("writing")).toBe(1);
   });
+
+  it("does not pick a second weak exercise when the weak word is already covered", () => {
+    const customSets = [
+      set("a", [{ id: "1", type: "typed", prompt: "a", answers: ["a"], words: ["het huis"] }]),
+      set("b", [{ id: "1", type: "typed", prompt: "b", answers: ["b"], words: ["het huis", "de kamer"] }]),
+    ];
+    const attempts = [answered("a", "1", "het huis", false, "2026-12-01")];
+    const mix = todayMix(customSets, attempts, today);
+    // One exercise is picked for the weak word (or skill); the other should only be added as "new", not "weak".
+    expect(mix.filter((m) => m.reason === "weak").length).toBeLessThanOrEqual(1);
+  });
+
+  it("brings used words back for maintenance after 21 days", () => {
+    const attempts = [
+      answered("a", "1", "het huis", true, "2026-11-20"),
+      answered("b", "1", "het huis", true, "2026-11-21"),
+      // Practised writing recently so grammar (c/1) takes the skill slot instead of a/1.
+      answered("a", "2", "de kamer", true, "2026-12-04"),
+    ];
+    expect(ids(todayMix(sets, attempts, new Date("2026-12-05T09:00:00"))).some((id) => id.endsWith(":due"))).toBe(false);
+    expect(ids(todayMix(sets, attempts, today)).some((id) => id.endsWith(":due"))).toBe(true);
+  });
 });
 
 describe("mixSet", () => {
