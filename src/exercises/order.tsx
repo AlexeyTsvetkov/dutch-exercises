@@ -55,6 +55,7 @@ function OrderView({ exercise, onComplete }: ExerciseViewProps<OrderExercise>) {
     onComplete([
       {
         prompt: exercise.translation ?? "Put the words in order",
+        promptLang: "en",
         correct: isAccepted(sentence, accepted),
         given: sentence,
         expected: exercise.sentence,

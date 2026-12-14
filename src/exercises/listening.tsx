@@ -69,6 +69,7 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
     onComplete([
       {
         prompt: "Dictation",
+        promptLang: "en",
         correct: isAccepted(value, [exercise.text, ...(exercise.alternatives ?? [])]),
         given: value,
         expected: exercise.text,

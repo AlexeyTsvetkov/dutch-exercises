@@ -88,7 +88,7 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
         {exercise.questions.map((q, i) => {
           const selected = answers[q.id];
           return (
-            <li key={q.id} className={`question ${i === active ? "question-active" : ""}`}>
+            <li key={q.id} className="question">
               <p className="question-text" lang="nl">
                 <RichText text={q.question} />
               </p>

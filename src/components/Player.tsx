@@ -13,12 +13,14 @@ interface Props {
   set: ExerciseSet;
   /** Called when the last exercise is answered. */
   onFinish?(attempt: Attempt): void;
+  /** Replaces the default "replay this set" behaviour of the summary's Again button. */
+  onRestart?(): void;
   /** The way out after the summary. The list of sets if not given. */
   back?: { label: string; href: string };
 }
 
 /** Shows the exercises of a set one by one, then a summary. */
-export function Player({ set, onFinish, back = { label: "All exercises", href: href({ page: "library" }) } }: Props) {
+export function Player({ set, onFinish, onRestart, back = { label: "All exercises", href: href({ page: "library" }) } }: Props) {
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<AttemptExercise[]>([]);
@@ -47,11 +49,14 @@ export function Player({ set, onFinish, back = { label: "All exercises", href: h
       <Summary
         back={back}
         results={results}
-        onRestart={() => {
-          setResults([]);
-          setIndex(0);
-          setRound((r) => r + 1);
-        }}
+        onRestart={
+          onRestart ??
+          (() => {
+            setResults([]);
+            setIndex(0);
+            setRound((r) => r + 1);
+          })
+        }
       />
     );
   }

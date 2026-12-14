@@ -41,6 +41,7 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
     onComplete([
       {
         prompt: exercise.prompt,
+        promptLang: exercise.promptLang,
         correct: true,
         given: text.trim(),
         expected: exercise.example ?? "",

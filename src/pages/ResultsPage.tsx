@@ -11,6 +11,7 @@ import { findSet } from "../data/library";
 import { accuracy, addDays, bySkill, localDate, overview, REST_DAYS, weakWords } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
 import { skillLabels } from "../data/skills";
+import { useToday } from "../data/useToday";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordGrowth, wordProgress, type WordProgress } from "../data/words";
 import { scored } from "../exercises/types";
 import { href } from "../router";
@@ -21,7 +22,7 @@ export function ResultsPage() {
   const attempts = useAttempts();
   const fileInput = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<string>();
-  const [today] = useState(() => new Date());
+  const today = useToday();
 
   const importFile = async (file: File) => {
     try {

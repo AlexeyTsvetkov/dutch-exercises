@@ -28,7 +28,7 @@ function TypedView({ exercise, onComplete }: ExerciseViewProps<TypedExercise>) {
   const submit = (value: string) => {
     setGiven(value);
     const ok = isAccepted(value, exercise.answers);
-    onComplete([{ prompt: exercise.prompt, correct: ok, given: value, expected: exercise.answers[0], words: exercise.words }]);
+    onComplete([{ prompt: exercise.prompt, promptLang: exercise.promptLang, correct: ok, given: value, expected: exercise.answers[0], words: exercise.words }]);
   };
 
   return (
