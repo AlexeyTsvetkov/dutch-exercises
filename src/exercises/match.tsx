@@ -86,6 +86,12 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
     );
   };
 
+  const selectRow = (i: number) => {
+    // In pairs mode, a placed tile leaves the bank; clicking a filled row returns it so pairs can be swapped.
+    if (!grouped && chosen[i] !== undefined) setChosen(chosen.map((c, idx) => (idx === i ? undefined : c)));
+    setActive(i);
+  };
+
   // In pairs mode a used tile leaves the bank; groups can be chosen again and again.
   const free = grouped ? tiles : tiles.filter((t) => !chosen.includes(t));
 
@@ -97,7 +103,7 @@ function MatchView({ exercise, onComplete }: ExerciseViewProps<MatchExercise>) {
           const state = checked ? (chosen[i] === s.answer ? "match-good" : "match-bad") : i === active ? "match-active" : "";
           return (
             <li key={i}>
-              <button type="button" className={`match-row ${state}`} disabled={checked} onClick={() => setActive(i)}>
+              <button type="button" className={`match-row ${state}`} disabled={checked} onClick={() => selectRow(i)}>
                 <span className="match-left" lang="nl">
                   {s.label}
                 </span>
