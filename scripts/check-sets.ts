@@ -42,10 +42,17 @@ for (const file of files) {
   const answers = set.exercises.flatMap((exercise) => getKind(exercise.type)!.answerWords?.(exercise) ?? [exercise]);
   const untested = answers.filter((a) => !a.words?.length).map((a) => a.id);
   const strange = [...new Set(answers.flatMap((a) => a.words ?? []).filter((word) => !entries.has(word)))];
+  // A set-level `skill` overrides exercises without their own `skill`; flag when that silently reclassifies skill-specific types.
+  const overridden = set.skill
+    ? set.exercises
+        .filter((ex) => !ex.skill && ["reading", "listening", "writing", "dialogue"].includes(ex.type) && getKind(ex.type)!.skill !== set.skill)
+        .map((ex) => `${ex.id} (${ex.type} -> ${set.skill})`)
+    : [];
   const notes = [
     unknown.size && `${unknown.size} unknown: ${list}`,
     untested.length && `no words: ${untested.join(", ")}`,
     strange.length && `words not as in Anki: ${strange.join(", ")}`,
+    overridden.length && `set skill overrides exercise without its own skill: ${overridden.join(", ")}`,
   ].filter(Boolean);
   console.log(`${notes.length ? "?" : "✓"} ${file}${notes.length ? `\n  ${notes.join("\n  ")}` : ""}`);
 }

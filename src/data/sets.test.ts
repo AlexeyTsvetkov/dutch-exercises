@@ -71,4 +71,12 @@ describe("the sets in the repository", () => {
   it("are all valid", () => {
     expect(library.errors).toEqual([]);
   });
+
+  it("keep listening exercises classified as listening even in mixed sets", () => {
+    const listening = library.sets.flatMap((set) =>
+      set.exercises.filter((ex) => ex.type === "listening").map((ex) => ({ id: `${set.id}/${ex.id}`, skill: exerciseSkill(set, ex) })),
+    );
+    expect(listening.length).toBeGreaterThan(0);
+    for (const item of listening) expect(item.skill, item.id).toBe("listening");
+  });
 });
