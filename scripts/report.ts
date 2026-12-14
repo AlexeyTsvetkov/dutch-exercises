@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { parseExport } from "../src/data/attempts";
 import { parseSeenList } from "../src/data/vocabulary";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordProgress } from "../src/data/words";
-import { accuracy, bySkill, byType, daily, overview, streak, weakWords } from "../src/data/stats";
+import { accuracy, byType, daily, overview, skillScores, streak, weakWords } from "../src/data/stats";
 
 const args = process.argv.slice(2);
 const file = args.find((arg) => !arg.startsWith("--"));
@@ -28,8 +28,11 @@ for (const day of daily(attempts, new Date(), days)) {
   console.log(`${day.date}  ${day.answers ? `${String(day.answers).padStart(3)} answers  ${pct(day)}` : "  -"}`);
 }
 
-console.log("\n## By skill");
-for (const skill of bySkill(attempts)) console.log(`${skill.skill.padEnd(10)} ${String(skill.answers).padStart(4)} answers  ${skill.answers ? pct(skill) : "-"}`);
+console.log("\n## By skill (raw accuracy; score: recent and written answers weigh more, few answers stay near the overall level)");
+for (const skill of skillScores(attempts, new Date())) {
+  const score = skill.score === null ? "-" : `score ${Math.round(skill.score * 100)}%${skill.few ? " (few answers)" : ""}`;
+  console.log(`${skill.skill.padEnd(10)} ${String(skill.answers).padStart(4)} answers  ${skill.answers ? pct(skill) : "-"}  ${score}`);
+}
 
 console.log("\n## By exercise type");
 for (const type of byType(attempts)) console.log(`${type.type.padEnd(10)} ${String(type.answers).padStart(4)} answers  ${pct(type)}`);

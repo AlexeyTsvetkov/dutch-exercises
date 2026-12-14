@@ -1624,6 +1624,16 @@ textarea {
   stroke-width: 2;
 }
 
+.skill-few {
+  display: block;
+  font-size: 13px;
+}
+
+.radar-dot-uncertain {
+  fill: var(--bg);
+  stroke: var(--accent);
+}
+
 .radar-label {
   font-size: 16px;
   fill: var(--text);

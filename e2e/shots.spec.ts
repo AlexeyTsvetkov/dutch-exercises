@@ -74,6 +74,30 @@ test.describe("results", () => {
     const box = (await line.boundingBox())!;
     await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
     await line.screenshot({ path: "shots/word-growth.png" });
+    await page.locator(".skills").screenshot({ path: "shots/skills.png" });
+  });
+
+  test.describe("one good reading exercise", () => {
+    test.beforeEach(async ({ page }) => {
+      // The sample without reading, plus one recent reading exercise with every answer right.
+      const attempts = sampleAttempts().map((a) => ({ ...a, exercises: a.exercises.filter((e) => e.type !== "reading") }));
+      const now = new Date().toISOString();
+      const item = (prompt: string) => ({ prompt, correct: true, given: "x", expected: "x", mode: "recognize" as const });
+      attempts.push({
+        id: "one-reading",
+        setId: "reading-01",
+        setTitle: "reading-01",
+        startedAt: now,
+        finishedAt: now,
+        exercises: [{ exerciseId: "0", type: "reading", ms: 300_000, items: [item("a"), item("b"), item("c")] }],
+      });
+      await seedAttempts(page, attempts);
+    });
+
+    test("skills with few answers", async ({ page }) => {
+      await page.goto("/#/results");
+      await page.locator(".skills").screenshot({ path: "shots/skills-few.png" });
+    });
   });
 
   test("today", async ({ page }) => {

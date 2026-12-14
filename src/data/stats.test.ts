@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mergeAttempts, parseExport, type Attempt } from "./attempts";
-import { activity, bySkill, byType, daily, streak, lastBySet, overview, weakWords } from "./stats";
+import { activity, bySkill, skillScores, byType, daily, streak, lastBySet, overview, weakWords } from "./stats";
 
 function attempt(id: string, finishedAt: string, answers: [string, boolean, string[]?][], setId = "s"): Attempt {
   return {
@@ -83,6 +83,48 @@ describe("bySkill", () => {
     expect(result.find((s) => s.skill === "vocabulary")).toMatchObject({ answers: 2, correct: 1 });
     expect(result.find((s) => s.skill === "writing")).toMatchObject({ answers: 1, correct: 0 });
     expect(result.find((s) => s.skill === "grammar")).toMatchObject({ answers: 1, correct: 1 });
+  });
+});
+
+describe("skillScores", () => {
+  const today = new Date("2026-12-14T12:00:00");
+  const reading = (id: string, date: string, correct: boolean[]) => {
+    const a = attempt(id, date, correct.map((c) => ["reading", c] as [string, boolean]));
+    for (const e of a.exercises) e.items[0].mode = "recognize";
+    return a;
+  };
+  const score = (attempts: Attempt[], skill: string) => skillScores(attempts, today).find((s) => s.skill === skill)!;
+
+  it("keeps one good exercise near the overall accuracy", () => {
+    const vocabulary = attempt("v", "2026-12-14T10:00:00", Array.from({ length: 40 }, (_, i) => ["choice", i % 2 === 0] as [string, boolean]));
+    const result = score([vocabulary, reading("r", "2026-12-14T10:00:00", [true, true, true])], "reading");
+    expect(result.correct).toBe(3);
+    // Overall 23/43 ≈ 0.53: (3 + 10 × 0.53) / 13 ≈ 0.64, far from 100%.
+    expect(result.score).toBeCloseTo((3 + 10 * (23 / 43)) / 13, 2);
+    expect(result.few).toBe(true);
+  });
+
+  it("follows the skill's own accuracy when it has many answers", () => {
+    const many = reading("r", "2026-12-14T10:00:00", Array.from({ length: 200 }, (_, i) => i % 10 !== 0));
+    expect(score([many], "reading").score).toBeCloseTo(0.9, 2);
+    expect(score([many], "reading").few).toBe(false);
+  });
+
+  it("lets old answers count less", () => {
+    const old = reading("o", "2026-10-01T10:00:00", Array(30).fill(false));
+    const recent = reading("n", "2026-12-14T10:00:00", Array(30).fill(true));
+    expect(score([old, recent], "reading").score).toBeGreaterThan(0.8);
+  });
+
+  it("counts a written answer double", () => {
+    const chosen = attempt("c", "2026-12-14T12:00:00", [["choice", true]]);
+    const written = attempt("w", "2026-12-14T12:00:00", [["typed", true]]);
+    expect(score([chosen], "vocabulary").weight).toBeCloseTo(1, 2);
+    expect(score([written], "writing").weight).toBeCloseTo(2, 2);
+  });
+
+  it("has no score for a skill without answers", () => {
+    expect(score([first], "listening")).toMatchObject({ score: null, answers: 0, few: true });
   });
 });
 

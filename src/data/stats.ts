@@ -81,6 +81,56 @@ export function bySkill(attempts: Attempt[]): ({ skill: Skill } & Tally)[] {
   return skills.map((skill) => ({ skill, ...tally(groups.get(skill) ?? []) }));
 }
 
+/** Days until an answer counts half. */
+export const SCORE_HALF_LIFE_DAYS = 21;
+/** How many answers the overall accuracy counts as in a skill's score. */
+export const SCORE_PRIOR_ANSWERS = 10;
+/** Below this weight of recent answers, a skill score is uncertain. */
+export const SCORE_FEW_ANSWERS = 20;
+
+export interface SkillScore extends Tally {
+  skill: Skill;
+  /** The estimate, 0 to 1, or null when the skill has no answers. */
+  score: number | null;
+  /** The weight of the answers behind the score: recent and written answers weigh more. */
+  weight: number;
+  /** Too few recent answers to trust the score. */
+  few: boolean;
+}
+
+/**
+ * A realistic score per skill, in place of raw accuracy. Each answer weighs
+ * less as it gets older (half after `SCORE_HALF_LIFE_DAYS`), and an answer the
+ * learner wrote weighs double one they chose. A skill starts at the overall
+ * accuracy, counted as `SCORE_PRIOR_ANSWERS` answers, and its own answers move
+ * it from there: one good exercise does not give 100%.
+ */
+export function skillScores(attempts: Attempt[], today: Date): SkillScore[] {
+  const groups = new Map<Skill, { correct: boolean; weight: number }[]>();
+  for (const { attempt, exercise, item } of items(attempts)) {
+    const skill = exercise.skill ?? getKind(exercise.type)?.skill ?? "vocabulary";
+    const age = Math.max(0, (today.getTime() - new Date(attempt.finishedAt).getTime()) / 86_400_000);
+    const mode = item.mode ?? getKind(exercise.type)?.mode;
+    const weight = 0.5 ** (age / SCORE_HALF_LIFE_DAYS) * (mode === "produce" ? 2 : 1);
+    groups.set(skill, [...(groups.get(skill) ?? []), { correct: item.correct, weight }]);
+  }
+  const sum = (list: { correct: boolean; weight: number }[], onlyCorrect = false) =>
+    list.reduce((total, x) => total + (onlyCorrect && !x.correct ? 0 : x.weight), 0);
+  const all = [...groups.values()].flat();
+  const prior = sum(all) > 0 ? sum(all, true) / sum(all) : 0.5;
+  return skills.map((skill) => {
+    const list = groups.get(skill) ?? [];
+    const weight = sum(list);
+    return {
+      skill,
+      ...tally(list),
+      score: list.length ? (sum(list, true) + SCORE_PRIOR_ANSWERS * prior) / (weight + SCORE_PRIOR_ANSWERS) : null,
+      weight,
+      few: weight < SCORE_FEW_ANSWERS,
+    };
+  });
+}
+
 export interface WordStat extends Tally {
   word: string;
   wrong: number;
