@@ -9,13 +9,14 @@ import { exerciseSkill, setSkill } from "../data/sets";
 import { skillLabels, skills } from "../data/skills";
 import { attemptStore, useAttempts } from "../data/store";
 import { GOAL_MINUTES, minutesToday, mixSet, reasonLabels, recentPractice, todayMix } from "../data/today";
+import { useToday } from "../data/useToday";
 import { getKind } from "../exercises/registry";
 import { href } from "../router";
 
 /** The start page: the streak and the activity graph, today's mix with the goal, and the skills to go deeper. */
 export function TodayPage() {
   const attempts = useAttempts();
-  const [now] = useState(() => new Date());
+  const now = useToday();
   const mix = useMemo(() => todayMix(library.sets, attempts, now), [attempts, now]);
   const minutes = minutesToday(attempts, now);
   const total = Math.round(mix.reduce((sum, m) => sum + m.seconds, 0) / 60);
@@ -90,6 +91,7 @@ function SkillList({ attempts, today }: { attempts: Attempt[]; today: Date }) {
     .map((skill) => ({ skill, answers: practice.get(skill) ?? 0 }))
     .sort((a, b) => a.answers - b.answers);
   const max = Math.max(1, ...rows.map((row) => row.answers));
+  const hasLeast = rows.length > 1 && rows[0].answers < rows[rows.length - 1].answers;
   return (
     <section className="results-section">
       <h2 className="section-title">Skills</h2>
@@ -103,7 +105,7 @@ function SkillList({ attempts, today }: { attempts: Attempt[]; today: Date }) {
               </span>
               <span className="skill-count muted">
                 {row.answers} {row.answers === 1 ? "answer" : "answers"}
-                {i === 0 && <span className="skill-least"> · least practised</span>}
+                {i === 0 && hasLeast && <span className="skill-least"> · least practised</span>}
               </span>
             </a>
           </li>
@@ -114,9 +116,14 @@ function SkillList({ attempts, today }: { attempts: Attempt[]; today: Date }) {
   );
 }
 
-/** Plays today's mix. The mix is fixed when the page opens, so it does not change while the learner plays. */
+/** Plays today's mix. The mix is fixed while playing; clicking Again generates a fresh mix. */
 export function TodayPlayPage() {
-  const [set] = useState(() => mixSet(todayMix(library.sets, attemptStore.all(), new Date())));
+  const [round, setRound] = useState(0);
+  const [set, setSet] = useState(() => mixSet(todayMix(library.sets, attemptStore.all(), new Date())));
+  const restart = () => {
+    setSet(mixSet(todayMix(library.sets, attemptStore.all(), new Date())));
+    setRound((r) => r + 1);
+  };
   if (set.exercises.length === 0) {
     return (
       <EmptyState title="All done">
@@ -127,7 +134,7 @@ export function TodayPlayPage() {
   return (
     <>
       <h1 className="page-title">Today</h1>
-      <Player set={set} onFinish={attemptStore.add} back={{ label: "Today", href: href({ page: "home" }) }} />
+      <Player key={round} set={set} onFinish={attemptStore.add} onRestart={restart} back={{ label: "Today", href: href({ page: "home" }) }} />
     </>
   );
 }

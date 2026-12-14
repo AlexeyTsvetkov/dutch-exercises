@@ -8,7 +8,7 @@ export function SetPage({ setId }: { setId: string }) {
   const set = findSet(setId);
   if (!set) {
     return (
-      <EmptyState title="Deze oefening bestaat niet">
+      <EmptyState title="This exercise does not exist">
         <a href={href({ page: "library" })}>All exercises</a>
       </EmptyState>
     );

@@ -14,6 +14,8 @@ export interface ItemResult {
   part?: string;
   /** The question as the learner saw it. */
   prompt: string;
+  /** Language of `prompt` ("nl" by default, "en" for English prompts). */
+  promptLang?: "nl" | "en";
   correct: boolean;
   given: string;
   expected: string;

@@ -39,7 +39,7 @@ export function Summary({ results, onRestart, back }: Props) {
           <ul className="mistakes">
             {mistakes.map((item, i) => (
               <li key={i}>
-                <span className="mistake-prompt" lang="nl">
+                <span className="mistake-prompt" lang={item.promptLang ?? "nl"}>
                   <RichText text={item.prompt} />
                 </span>
                 <span className="mistake-answers" lang="nl">
