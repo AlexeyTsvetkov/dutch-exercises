@@ -18,6 +18,23 @@ pnpm shots                 # screenshots for PRs, in shots/
 pnpm report <file.json>    # the statistics of an exported results file, as text
 ```
 
+## Workflow
+
+All work — features, bug fixes, docs, and new exercise sets — must follow the
+GitHub issue and PR workflow (never commit directly to `main`):
+
+1. **Issue first.** Every PR must correspond to a GitHub issue. If one does not
+   exist yet, create it (`gh issue create`) before starting work.
+2. **Branch & PR.** Create a branch off up-to-date `main`, make focused changes,
+   and open a PR referencing the issue (`Closes #<n>`). One PR per issue (or
+   one PR per batch of sets).
+3. **Checks & merge.** Run `pnpm typecheck`, `pnpm lint`, `pnpm test`, and
+   `pnpm check-sets` locally, push, wait for CI to pass, and squash-merge
+   (`gh pr merge --squash --delete-branch`). GitHub Pages deploys `main`.
+4. **PR descriptions.** Summarize what changed and how it was tested. For a
+   batch of sets, list the sets and what they practise; no screenshots unless
+   the change introduces or modifies UI.
+
 ## Writing a set
 
 A set is one file, `sets/<id>.json`; the id is the file name. Lowercase,
@@ -135,13 +152,6 @@ must hear the same text), so it works only on the teacher's Mac; commit the
 clips. `pnpm check-sets` fails when a clip is missing or stale. Keep the
 texts short (one to three sentences) and spell numbers and times the way
 they are said (*half negen*), so that Whisper can check them.
-
-### Workflow
-
-Work in a branch and a PR, one PR per batch of sets. Run `pnpm check-sets`
-and `pnpm test`, push, wait for CI, and squash-merge. Pages deploys `main`.
-For a set, the PR description lists the sets and what they practise; no
-screenshots unless the set uses something new.
 
 ## Reading the results
 
