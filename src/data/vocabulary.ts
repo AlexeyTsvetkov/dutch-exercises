@@ -3,6 +3,7 @@
  * It knows the common inflections (werkt, grote, huizen), not all of them,
  * so its output is a list for the author to judge, not a hard rule.
  */
+import { z } from "zod";
 
 const WORD = /[\p{L}']+(?:-[\p{L}']+)*/gu;
 
@@ -66,24 +67,43 @@ export function unknownWords(texts: string[], known: Set<string>): Map<string, n
   return unknown;
 }
 
-/** Reads a word list: one entry per line, `#` starts a comment. Columns after a tab are ignored. */
-export function parseWordList(text: string): string[] {
-  return parseSeenList(text).map((entry) => entry.word);
-}
+const uniqueWords = <T extends { word: string }>(entries: T[]) => new Set(entries.map((e) => e.word)).size === entries.length;
 
-export interface SeenWord {
-  word: string;
-  /** The first Anki review, YYYY-MM-DD; empty for the core list. */
-  date: string;
+export const coreWordSchema = z.object({
+  word: z.string().min(1),
+  /** English gloss, used for in-passage word lookup. */
+  meaning: z.string().min(1).optional(),
+});
+
+export const coreListSchema = z.array(coreWordSchema).refine(uniqueWords, { message: "words must be unique" });
+
+export type CoreWord = z.infer<typeof coreWordSchema>;
+
+export const seenWordSchema = coreWordSchema.extend({
+  /** The first Anki review, YYYY-MM-DD. */
+  date: z.iso.date(),
   /** A verb form (werkt, ben), not a word of its own. */
-  form: boolean;
+  form: z.boolean().default(false),
+});
+
+export const seenListSchema = z.array(seenWordSchema).refine(uniqueWords, { message: "words must be unique" });
+
+export type SeenWord = z.infer<typeof seenWordSchema>;
+
+function formatIssues(label: string, error: z.ZodError): string {
+  return error.issues.map((issue) => `${label}${issue.path.length ? ` ${issue.path.join(".")}` : ""}: ${issue.message}`).join("\n");
 }
 
-/** Reads the export of `seen_words.py`: `<dutch>\t<date>[\tform]` per line. */
-export function parseSeenList(text: string): SeenWord[] {
-  return text
-    .split("\n")
-    .map((line) => line.replace(/#.*/, "").split("\t").map((column) => column.trim()))
-    .filter(([word]) => word)
-    .map(([word, date = "", form]) => ({ word, date, form: form === "form" }));
+/** Validates the Anki export JSON (`vocab/seen.json`). */
+export function parseSeenWords(data: unknown): SeenWord[] {
+  const parsed = seenListSchema.safeParse(data);
+  if (!parsed.success) throw new Error(formatIssues("vocab/seen.json", parsed.error));
+  return parsed.data;
+}
+
+/** Validates the core vocabulary JSON (`vocab/core.json`). */
+export function parseCoreWords(data: unknown): CoreWord[] {
+  const parsed = coreListSchema.safeParse(data);
+  if (!parsed.success) throw new Error(formatIssues("vocab/core.json", parsed.error));
+  return parsed.data;
 }

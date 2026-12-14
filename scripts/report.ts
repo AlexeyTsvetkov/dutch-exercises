@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseExport } from "../src/data/attempts";
-import { parseSeenList } from "../src/data/vocabulary";
+import { parseSeenWords } from "../src/data/vocabulary";
 import { levelCounts, RECOGNIZED_CONTEXTS, USED_CONTEXTS, wordProgress } from "../src/data/words";
 import { accuracy, byType, daily, overview, skillScores, streak, weakWords } from "../src/data/stats";
 
@@ -42,7 +42,7 @@ for (const word of weakWords(attempts)) {
   console.log(`${word.word.padEnd(28)} ${word.wrong}/${word.answers}  ${word.lastWrong ? "last wrong" : "last right"}`);
 }
 
-const anki = parseSeenList(readFileSync(join(import.meta.dirname, "../vocab/seen.txt"), "utf8")).filter((w) => !w.form);
+const anki = parseSeenWords(JSON.parse(readFileSync(join(import.meta.dirname, "../vocab/seen.json"), "utf8"))).filter((w) => !w.form);
 const progress = wordProgress(attempts);
 const levels = levelCounts(progress, anki.map((w) => w.word));
 console.log(`\n## Word levels: ${levels.seen} seen, ${levels.recognized} recognized, ${levels.used} used`);

@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { parseSet } from "../src/data/sets";
-import { knownWords, parseWordList, unknownWords } from "../src/data/vocabulary";
+import { knownWords, parseCoreWords, parseSeenWords, unknownWords } from "../src/data/vocabulary";
 import { getKind } from "../src/exercises/registry";
 import { audioDir, clipProblem, neededClips, readManifest } from "./clips";
 
@@ -18,7 +18,10 @@ const files = readdirSync(join(root, "sets"))
   .filter((file) => file.endsWith(".json"))
   .filter((file) => ids.length === 0 || ids.includes(basename(file, ".json")));
 
-const lists = ["vocab/seen.txt", "vocab/core.txt"].flatMap((file) => parseWordList(readFileSync(join(root, file), "utf8")));
+const lists = [
+  ...parseSeenWords(JSON.parse(readFileSync(join(root, "vocab/seen.json"), "utf8"))).map((w) => w.word),
+  ...parseCoreWords(JSON.parse(readFileSync(join(root, "vocab/core.json"), "utf8"))).map((w) => w.word),
+];
 let failed = false;
 
 for (const file of files) {
