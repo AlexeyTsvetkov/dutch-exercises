@@ -2,6 +2,8 @@ export interface RadarAxis {
   label: string;
   /** 0 to 1, or null when there is no data yet. */
   value: number | null;
+  /** The value rests on few data: a hollow point. */
+  uncertain?: boolean;
 }
 
 const SIZE = 300;
@@ -32,7 +34,7 @@ export function RadarChart({ axes, label }: { axes: RadarAxis[]; label: string }
           50%
         </text>
         <polygon className="radar-shape" points={shape.map((p) => `${p.x},${p.y}`).join(" ")} />
-        {shape.map((p, i) => axes[i].value !== null && <circle key={i} className="radar-dot" cx={p.x} cy={p.y} r={4} />)}
+        {shape.map((p, i) => axes[i].value !== null && <circle key={i} className={`radar-dot ${axes[i].uncertain ? "radar-dot-uncertain" : ""}`} cx={p.x} cy={p.y} r={4} />)}
         {axes.map((a, i) => {
           const p = at(i, R + 18);
           const anchor = Math.abs(p.x - C) < 4 ? "middle" : p.x > C ? "start" : "end";

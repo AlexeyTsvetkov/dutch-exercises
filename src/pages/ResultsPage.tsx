@@ -8,7 +8,7 @@ import { StatTile } from "../components/StatTile";
 import { ankiWords } from "../data/anki";
 import { downloadResults, readResults } from "../data/files";
 import { findSet } from "../data/library";
-import { accuracy, addDays, bySkill, localDate, overview, REST_DAYS, weakWords } from "../data/stats";
+import { accuracy, addDays, localDate, overview, REST_DAYS, SCORE_HALF_LIFE_DAYS, skillScores, weakWords } from "../data/stats";
 import { attemptStore, useAttempts } from "../data/store";
 import { skillLabels } from "../data/skills";
 import { useToday } from "../data/useToday";
@@ -122,7 +122,7 @@ export function ResultsPage() {
   }
 
   const total = overview(attempts);
-  const skills = bySkill(attempts);
+  const skills = skillScores(attempts, today);
   const words = weakWords(attempts).slice(0, 15);
   const recent = [...attempts].reverse().slice(0, 8);
 
@@ -153,8 +153,8 @@ export function ResultsPage() {
         <h2 className="section-title">Skills</h2>
         <div className="skills">
           <RadarChart
-            label="Correct per skill"
-            axes={skills.map((s) => ({ label: skillLabels[s.skill], value: s.answers ? accuracy(s) : null }))}
+            label="How you do in the exercises, per skill"
+            axes={skills.map((s) => ({ label: skillLabels[s.skill], value: s.score, uncertain: s.few }))}
           />
           <table className="table">
             <thead>
@@ -162,19 +162,29 @@ export function ResultsPage() {
                 <th>Skill</th>
                 <th className="num">Answers</th>
                 <th className="num">Correct</th>
+                <th className="num">Score</th>
               </tr>
             </thead>
             <tbody>
               {skills.map((s) => (
                 <tr key={s.skill}>
-                  <td>{skillLabels[s.skill]}</td>
+                  <td>
+                    {skillLabels[s.skill]}
+                    {s.answers > 0 && s.few && <span className="skill-few muted">few answers</span>}
+                  </td>
                   <td className="num">{s.answers}</td>
                   <td className="num">{s.answers ? percent(accuracy(s)) : "—"}</td>
+                  <td className="num">{s.score === null ? "—" : percent(s.score)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="chart-note muted">
+          How you do in the exercises, not an exam level. The score starts at your overall accuracy and moves with the
+          answers for the skill: recent answers count more (half after {SCORE_HALF_LIFE_DAYS} days), and an answer you wrote
+          counts double one you chose. A hollow point means few recent answers.
+        </p>
       </section>
       <section className="results-section">
         <h2 className="section-title">Difficult words</h2>
