@@ -1,5 +1,6 @@
+import { z } from "zod";
 import type { ItemResult } from "../exercises/types";
-import type { Skill } from "./skills";
+import { skillSchema, type Skill } from "./skills";
 
 /** One finished run of a set. This is what the results page and the export use. */
 export interface Attempt {
@@ -31,6 +32,43 @@ export interface ResultsExport {
   attempts: Attempt[];
 }
 
+const itemResultSchema = z.object({
+  part: z.string().optional(),
+  prompt: z.string(),
+  promptLang: z.enum(["nl", "en"]).optional(),
+  correct: z.boolean(),
+  given: z.string(),
+  expected: z.string(),
+  words: z.array(z.string()).optional(),
+  mode: z.enum(["recognize", "produce"]).optional(),
+  graded: z.boolean().optional(),
+});
+
+const attemptExerciseSchema = z.object({
+  exerciseId: z.string(),
+  setId: z.string().optional(),
+  type: z.string(),
+  skill: skillSchema.optional(),
+  ms: z.number(),
+  items: z.array(itemResultSchema),
+});
+
+const attemptSchema = z.object({
+  id: z.string().min(1),
+  setId: z.string().min(1),
+  setTitle: z.string(),
+  startedAt: z.string().min(1),
+  finishedAt: z.string().min(1),
+  exercises: z.array(attemptExerciseSchema),
+});
+
+const resultsExportSchema = z.object({
+  app: z.literal("oefenen"),
+  version: z.literal(1),
+  exportedAt: z.string(),
+  attempts: z.array(attemptSchema),
+});
+
 /** Adds the attempts that are not there yet (by id), sorted by time. */
 export function mergeAttempts(current: Attempt[], incoming: Attempt[]): Attempt[] {
   const ids = new Set(current.map((a) => a.id));
@@ -39,9 +77,9 @@ export function mergeAttempts(current: Attempt[], incoming: Attempt[]): Attempt[
 }
 
 export function parseExport(data: unknown): Attempt[] {
-  const file = data as Partial<ResultsExport> | null;
-  if (file?.app !== "oefenen" || file.version !== 1 || !Array.isArray(file.attempts)) {
+  const parsed = resultsExportSchema.safeParse(data);
+  if (!parsed.success) {
     throw new Error("This is not an Oefenen results file");
   }
-  return file.attempts;
+  return parsed.data.attempts;
 }

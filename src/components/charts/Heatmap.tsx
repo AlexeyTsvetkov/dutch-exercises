@@ -29,6 +29,15 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
   const height = TOP + 7 * (CELL + GAP);
   const at = (i: number) => ({ x: LEFT + Math.floor(i / 7) * (CELL + GAP), y: TOP + (i % 7) * (CELL + GAP) });
   const day = active === undefined ? undefined : days[active];
+  const daySummary = (d: Day) =>
+    d.answers && d.written
+      ? `${d.answers} answers (${Math.round(accuracy(d) * 100)}% correct), ${d.written} ${d.written === 1 ? "text" : "texts"}`
+      : d.answers
+        ? `${d.answers} answers, ${Math.round(accuracy(d) * 100)}% correct`
+        : d.written
+          ? `${d.written} ${d.written === 1 ? "text" : "texts"} written`
+          : "no practice";
+  const tooltipLeft = active === undefined ? 0 : width >= 180 ? Math.max(90, Math.min(width - 90, at(active).x + CELL / 2)) : width / 2;
 
   return (
     <div className="chart" ref={ref}>
@@ -52,22 +61,22 @@ export function Heatmap({ days: allDays }: { days: Day[] }) {
             width={CELL}
             height={CELL}
             rx={2}
+            tabIndex={0}
+            role="button"
+            aria-label={`${format(d.date, { weekday: "short", day: "numeric", month: "short" })}: ${daySummary(d)}`}
             className={`heat heat-${level(d.answers + (d.written ?? 0))} ${i === active ? "heat-active" : ""}`}
             onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            onBlur={() => setActive(undefined)}
+            onClick={() => setActive((cur) => (cur === i ? undefined : i))}
           />
         ))}
       </svg>
       {day && active !== undefined && (
-        <div className="chart-tooltip" style={{ left: at(active).x + CELL / 2, top: at(active).y }}>
+        <div className="chart-tooltip" style={{ left: tooltipLeft, top: at(active).y }}>
           <strong>{format(day.date, { weekday: "short", day: "numeric", month: "short" })}</strong>
           <br />
-          {day.answers && day.written
-            ? `${day.answers} answers (${Math.round(accuracy(day) * 100)}% correct), ${day.written} ${day.written === 1 ? "text" : "texts"}`
-            : day.answers
-              ? `${day.answers} answers, ${Math.round(accuracy(day) * 100)}% correct`
-              : day.written
-                ? `${day.written} ${day.written === 1 ? "text" : "texts"} written`
-                : "no practice"}
+          {daySummary(day)}
         </div>
       )}
       <div className="chart-legend" aria-hidden>

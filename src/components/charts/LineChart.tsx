@@ -86,7 +86,7 @@ export function LineChart<P extends { date: string }>({ points, series, label }:
         )}
       </svg>
       {point && active !== undefined && (
-        <div className="chart-tooltip" style={{ left: x(active), top: 0 }}>
+        <div className="chart-tooltip" style={{ left: W >= 160 ? Math.max(80, Math.min(W - 80, x(active))) : W / 2, top: 0 }}>
           <strong>{format(point.date, { day: "numeric", month: "short", year: "numeric" })}</strong>
           {series.map((s) => (
             <div key={s.key}>

@@ -67,8 +67,9 @@ describe("export", () => {
     expect(mergeAttempts([first], [first, second]).map((a) => a.id)).toEqual(["a", "b"]);
   });
 
-  it("rejects other files", () => {
+  it("rejects other files and malformed attempts", () => {
     expect(() => parseExport({ hello: 1 })).toThrow("not an Oefenen results file");
+    expect(() => parseExport({ app: "oefenen", version: 1, exportedAt: "", attempts: [{ id: "bad" }] })).toThrow("not an Oefenen results file");
     expect(parseExport({ app: "oefenen", version: 1, exportedAt: "", attempts: [first] })).toEqual([first]);
   });
 });
