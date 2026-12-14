@@ -40,6 +40,7 @@
     {
       "id": "bellen",
       "type": "dialogue",
+      "skill": "writing",
       "title": "Omar belt Linda",
       "instruction": "You are Omar. Write what you say.",
       "you": "Omar",
@@ -64,6 +65,7 @@
     {
       "id": "luisteren",
       "type": "listening",
+      "skill": "listening",
       "text": "De vergadering begint om tien uur.",
       "words": ["de vergadering", "beginnen"]
     }

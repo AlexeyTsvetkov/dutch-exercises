@@ -50,6 +50,7 @@
     {
       "id": "luisteren",
       "type": "listening",
+      "skill": "listening",
       "text": "Ik woon naast u. Wilt u koffie drinken?",
       "words": ["naast", "drinken"]
     }
