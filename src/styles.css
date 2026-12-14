@@ -964,7 +964,8 @@ textarea {
   line-height: 1.4;
 }
 
-.cloze-input:focus {
+.cloze-input:focus,
+.cloze-active {
   outline: none;
   border-bottom-color: var(--accent);
   background: var(--surface-2);

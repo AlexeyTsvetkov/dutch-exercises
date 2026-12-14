@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAccepted, normalizeAnswer } from "./answers";
+import { isAccentOnlyMismatch, isAccepted, normalizeAnswer } from "./answers";
 
 describe("answers", () => {
   it("ignores case, spaces and final punctuation", () => {
@@ -11,7 +11,11 @@ describe("answers", () => {
     expect(isAccepted("’s avonds", ["'s avonds"])).toBe(true);
   });
 
-  it("keeps accents", () => {
+  it("keeps accents and detects accent-only mismatches", () => {
     expect(isAccepted("een", ["één"])).toBe(false);
+    expect(isAccentOnlyMismatch("een", ["één"])).toBe(true);
+    expect(isAccentOnlyMismatch("cafe", ["café"])).toBe(true);
+    expect(isAccentOnlyMismatch("één", ["één"])).toBe(false);
+    expect(isAccentOnlyMismatch("twee", ["één"])).toBe(false);
   });
 });

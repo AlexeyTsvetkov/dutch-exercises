@@ -3,7 +3,7 @@ import { z } from "zod";
 import { Feedback } from "../components/Feedback";
 import { RichText } from "../components/RichText";
 import { TextAnswer } from "../components/TextAnswer";
-import { isAccepted } from "./answers";
+import { isAccentOnlyMismatch, isAccepted } from "./answers";
 import { baseExercise, type ExerciseKind, type ExerciseViewProps } from "./types";
 
 const schema = baseExercise.extend({
@@ -39,7 +39,14 @@ function TypedView({ exercise, onComplete }: ExerciseViewProps<TypedExercise>) {
       </p>
       {exercise.hint && <p className="hint">{exercise.hint}</p>}
       <TextAnswer locked={given !== undefined} correct={correct} onSubmit={submit} />
-      {given !== undefined && <Feedback correct={correct} expected={exercise.answers[0]} explanation={exercise.explanation} />}
+      {given !== undefined && (
+        <Feedback
+          correct={correct}
+          title={!correct && isAccentOnlyMismatch(given, exercise.answers) ? "Almost — check the accents" : undefined}
+          expected={exercise.answers[0]}
+          explanation={exercise.explanation}
+        />
+      )}
     </>
   );
 }

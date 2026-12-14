@@ -4,7 +4,7 @@ import { ChoiceList } from "../components/ChoiceList";
 import { Feedback } from "../components/Feedback";
 import { RichText } from "../components/RichText";
 import { TextAnswer } from "../components/TextAnswer";
-import { isAccepted } from "./answers";
+import { isAccentOnlyMismatch, isAccepted } from "./answers";
 import { shuffled } from "./shuffle";
 import { baseExercise, type ExerciseKind, type ExerciseViewProps, type ItemResult } from "./types";
 
@@ -96,7 +96,12 @@ function DialogueView({ exercise, onComplete }: ExerciseViewProps<DialogueExerci
                   <RichText text={isTurn(l) ? given[i] : l.text} />
                 </span>
                 {isTurn(l) && (
-                  <Feedback correct={ok!} expected={ok ? undefined : lineText(l)} explanation={l.explanation} />
+                  <Feedback
+                    correct={ok!}
+                    title={!ok && l.answers && isAccentOnlyMismatch(given[i], l.answers) ? "Almost — check the accents" : undefined}
+                    expected={ok ? undefined : lineText(l)}
+                    explanation={l.explanation}
+                  />
                 )}
               </li>
             );
