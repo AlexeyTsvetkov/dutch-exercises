@@ -7,6 +7,7 @@
 // or a really new word to put in `newWords` or a glossary).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { annotateText } from "../src/data/lookup";
 import { parseSet } from "../src/data/sets";
 import { knownWords, parseCoreWords, parseSeenWords, unknownWords } from "../src/data/vocabulary";
 import { getKind } from "../src/exercises/registry";
@@ -59,11 +60,23 @@ for (const file of files) {
         .filter((ex) => !ex.skill && ["reading", "listening", "writing", "dialogue"].includes(ex.type) && getKind(ex.type)!.skill !== set.skill)
         .map((ex) => `${ex.id} (${ex.type} -> ${set.skill})`)
     : [];
+  const unusedGlossary = set.exercises.flatMap((ex) => {
+    if (ex.type !== "reading" || !ex.glossary) return [];
+    const glossary = ex.glossary as Record<string, string>;
+    const matched = new Set<string>();
+    for (const line of String(ex.text).split("\n")) {
+      for (const k of annotateText(line, glossary).matchedKeys) matched.add(k);
+    }
+    return Object.keys(glossary)
+      .filter((key) => !matched.has(key))
+      .map((key) => `${ex.id}: "${key}"`);
+  });
   const notes = [
     unknown.size && `${unknown.size} unknown: ${list}`,
     untested.length && `no words: ${untested.join(", ")}`,
     strange.length && `words not as in Anki: ${strange.join(", ")}`,
     overridden.length && `set skill overrides exercise without its own skill: ${overridden.join(", ")}`,
+    unusedGlossary.length && `glossary words not found in text: ${unusedGlossary.join(", ")}`,
   ].filter(Boolean);
   console.log(`${notes.length ? "?" : "✓"} ${file}${notes.length ? `\n  ${notes.join("\n  ")}` : ""}`);
 }

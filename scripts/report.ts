@@ -64,6 +64,20 @@ for (const t of texts) {
   console.log(t.given.split("\n").map((line) => `  > ${line}`).join("\n"));
 }
 
+const lookupCounts = new Map<string, number>();
+for (const attempt of attempts) {
+  for (const exercise of attempt.exercises) {
+    for (const word of exercise.lookups ?? []) lookupCounts.set(word, (lookupCounts.get(word) ?? 0) + 1);
+  }
+}
+if (lookupCounts.size > 0) {
+  const ankiSet = new Set(anki.map((w) => w.word));
+  console.log(`\n## Words looked up while reading (${lookupCounts.size} unique)`);
+  for (const [word, count] of [...lookupCounts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
+    console.log(`${word.padEnd(28)} ${String(count).padStart(2)}x  ${ankiSet.has(word) ? "in Anki (shaky)" : "new"}`);
+  }
+}
+
 console.log("\n## Mistakes in the last 5 sets");
 for (const attempt of attempts.slice(-5)) {
   const mistakes = attempt.exercises.flatMap((e) => e.items.filter((i) => !i.correct).map((i) => ({ ...i, type: e.type })));

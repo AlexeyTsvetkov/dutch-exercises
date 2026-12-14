@@ -100,9 +100,16 @@ For "which word does not fit", use `choice` with the words as options and
 - **One correct answer.** For `typed`, list every correct variant in
   `answers`. Case, spaces and final punctuation are ignored; accents count.
 - **Reading texts are real-life texts**: a letter, e-mail, notice, advert,
-  website, chat message or a short story. Questions in Dutch. For the
-  `exam` tag, follow the exam: a practical text, three options, close
-  distractors taken from the text.
+  website, chat message or a short story. Aim for ~92–96% known running words
+  rather than twisting sentences into unnatural circumlocutions to stay at 100%;
+  put useful new/domain words (including separable verbs like `uitnodigen`) in
+  `glossary`. Glossed words are highlighted inline on hover/tap (with both
+  halves of split separable verbs co-highlighted), and known words can be
+  looked up by selecting them and clicking *Look up*. On `exam`-tagged sets,
+  word hints start hidden behind a toggle until enabled or finished. Looked-up
+  words are logged on the attempt (`lookups`) and reported by `pnpm report`.
+  Questions in Dutch. For the `exam` tag, follow the exam: a practical text,
+  three options, close distractors taken from the text.
 - **Grammar only from the plan's current phase**, and no idioms where the
   English uses another verb.
 - About 5–15 answers a set: one sitting of 5–10 minutes.

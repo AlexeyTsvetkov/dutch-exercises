@@ -23,7 +23,7 @@ export interface Exercise {
   words?: string[];
   skill?: Skill;
   /** In a mix: where the exercise comes from. */
-  source?: { setId: string; exerciseId: string };
+  source?: { setId: string; exerciseId: string; exam?: boolean };
   [key: string]: unknown;
 }
 
