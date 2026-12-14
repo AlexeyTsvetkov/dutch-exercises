@@ -16,7 +16,8 @@ export function ChoiceList({ options, answer, selected, onSelect, keyboard = tru
   useEffect(() => {
     if (!keyboard || locked) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLInputElement) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
       const index = Number(event.key) - 1;
       if (index >= 0 && index < options.length) onSelect(options[index]);
     };
