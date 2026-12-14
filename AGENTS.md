@@ -4,7 +4,7 @@ The app shows Dutch exercise sets to one learner. The goal is to learn
 Dutch in general: words from Anki, used in many contexts, for reading,
 listening, writing and speaking. The A2 Lezen exam (2027-01-25) is one
 milestone, not the frame. Agents write the sets; the learner does them in the
-browser (https://alexeytsvetkov.github.io/dutch-exercises/) and exports the
+browser (https://alexeytsvetkov.github.io/zendutch/) and exports the
 results for the teacher.
 
 ## Commands
@@ -137,7 +137,7 @@ screenshots unless the set uses something new.
 
 ## Reading the results
 
-The learner exports `oefenen-results-<date>.json` from the Results page
+The learner exports `zendutch-results-<date>.json` from the Results page
 (usually to `~/Downloads`). `pnpm report <file>` prints the trend, the
 correct % per exercise type, the weak words and the recent mistakes. Use
 it to choose the next sets.

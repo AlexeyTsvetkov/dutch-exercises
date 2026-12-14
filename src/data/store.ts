@@ -5,6 +5,7 @@ import { mergeAttempts, type Attempt } from "./attempts";
  * Attempts live in localStorage, so they stay on this device and browser.
  * Export and import move them between devices and to the teacher.
  */
+// The app's first name. Do not rename: the results saved in the browser are under this key.
 const KEY = "oefenen.attempts.v1";
 const listeners = new Set<() => void>();
 let cache: Attempt[] | undefined;
