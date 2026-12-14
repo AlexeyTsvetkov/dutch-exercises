@@ -20,24 +20,72 @@ const schema = baseExercise.extend({
 
 export type WritingExercise = z.infer<typeof schema>;
 
-/** Does the text contain the word, in one of its common forms? "het huis" matches "huizen" too. */
+const SEPARABLE_PREFIXES = ["terug", "over", "voor", "door", "aan", "bij", "mee", "toe", "uit", "weg", "af", "in", "na", "om", "op"];
+
+function verbForms(word: string): string[] {
+  const list = forms(word);
+  // Common irregular Dutch stems where the regular rule does not apply (komen → kom/komt, staan → sta/staat, etc.).
+  if (/(staan|gaan)$/.test(word)) {
+    const stem = word.slice(0, -2);
+    list.push(stem, stem + "t");
+  } else if (/(doen|zien)$/.test(word)) {
+    const stem = word.slice(0, -1);
+    list.push(stem, stem + "t");
+  } else if (word.endsWith("komen")) {
+    const stem = word.slice(0, -2);
+    list.push(stem, stem + "t");
+  }
+  return list;
+}
+
+/** Does the text contain the word, in one of its common forms? "het huis" matches "huizen", "opstaan" matches "sta ... op". */
 export function usesWord(text: string, word: string): boolean {
-  const tokens = new Set(splitWords(text.replace(/^./, (c) => c.toLowerCase())));
+  const tokens = new Set(splitWords(text.toLowerCase()));
   const parts = word.toLowerCase().replace(/^(de|het) /, "").split(" ");
-  return parts.every((part) => forms(part).some((form) => tokens.has(form)));
+  return parts.every((part) => {
+    if (verbForms(part).some((form) => tokens.has(form))) return true;
+    const prefix = SEPARABLE_PREFIXES.find((p) => part.startsWith(p) && part.length > p.length + 3);
+    if (!prefix) return false;
+    const rest = part.slice(prefix.length);
+    return tokens.has(prefix) && verbForms(rest).some((form) => tokens.has(form));
+  });
 }
 
 export function countSentences(text: string): number {
   return text.split(/[.!?]+/).filter((s) => s.trim().split(/\s+/).length >= 2).length;
 }
 
+function readDraft(key: string): string {
+  try {
+    return sessionStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+function writeDraft(key: string, value: string) {
+  try {
+    if (value) sessionStorage.setItem(key, value);
+    else sessionStorage.removeItem(key);
+  } catch {
+    // Private mode or full storage.
+  }
+}
+
 function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise>) {
-  const [text, setText] = useState("");
+  const draftKey = `oefenen.writing.${exercise.id}`;
+  const [text, setText] = useState(() => readDraft(draftKey));
   const [done, setDone] = useState(false);
   const count = countSentences(text);
 
+  const update = (value: string) => {
+    setText(value);
+    writeDraft(draftKey, value);
+  };
+
   const handIn = () => {
     setDone(true);
+    writeDraft(draftKey, "");
     onComplete([
       {
         prompt: exercise.prompt,
@@ -77,7 +125,7 @@ function WritingView({ exercise, onComplete }: ExerciseViewProps<WritingExercise
         autoFocus
         aria-label="Your text"
         placeholder="Write here…"
-        onChange={(event) => setText(event.target.value)}
+        onChange={(event) => update(event.target.value)}
       />
       <p className="muted writing-count">
         {count} / {exercise.sentences} sentences

@@ -23,8 +23,9 @@ async function answerAnything(page: Page) {
     const fields = page.locator(".cloze-input");
     for (let i = 0; i < (await fields.count()); i++) await fields.nth(i).fill("iets");
     // With a word bank, fill each empty slot with the first free tile.
-    while ((await page.locator(".cloze-slot:disabled").count()) > 0) await page.locator(".tile-bank .tile").first().click();
-    await page.getByRole("button", { name: "Check" }).click();
+    const check = page.getByRole("button", { name: "Check" });
+    while ((await page.locator(".cloze-slot").count()) > 0 && (await check.isDisabled())) await page.locator(".tile-bank .tile").first().click();
+    await check.click();
   } else if (await input.isVisible()) {
     await input.fill("iets");
     await input.press("Enter");

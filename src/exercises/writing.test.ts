@@ -5,13 +5,17 @@ import { wordProgress } from "../data/words";
 import { countSentences, usesWord } from "./writing";
 
 describe("free writing", () => {
-  it("sees a word in its common forms", () => {
+  it("sees a word in its common forms, mid-sentence capitals, and separable verbs", () => {
     const text = "Ik woon in een groot huis. Wij koken samen. De huizen zijn duur.";
     expect(usesWord(text, "wonen")).toBe(true);
     expect(usesWord(text, "het huis")).toBe(true);
     expect(usesWord(text, "koken")).toBe(true);
     expect(usesWord(text, "de keuken")).toBe(false);
     expect(usesWord("Met vriendelijke groet,", "Met vriendelijke groet")).toBe(true);
+    expect(usesWord("Ik kom Maandag terug.", "maandag")).toBe(true);
+    expect(usesWord("Ik sta vroeg op.", "opstaan")).toBe(true);
+    expect(usesWord("Hij stapt in Utrecht over.", "overstappen")).toBe(true);
+    expect(usesWord("Ik kom om vijf uur aan.", "aankomen")).toBe(true);
   });
 
   it("counts sentences of two words or more", () => {

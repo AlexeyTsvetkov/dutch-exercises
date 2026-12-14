@@ -5,7 +5,7 @@ import { ChoiceList } from "../components/ChoiceList";
 import { Feedback } from "../components/Feedback";
 import { RichText } from "../components/RichText";
 import { TextAnswer } from "../components/TextAnswer";
-import { isAccepted } from "./answers";
+import { isAccentOnlyMismatch, isAccepted } from "./answers";
 import { shuffled } from "./shuffle";
 import { baseExercise, type ExerciseKind, type ExerciseViewProps, type ItemResult } from "./types";
 
@@ -100,7 +100,18 @@ function ListeningView({ exercise, audio: src, onComplete }: ExerciseViewProps<L
       ) : (
         <>
           <TextAnswer locked={typed !== undefined} correct={dictationCorrect} onSubmit={write} />
-          {typed !== undefined && <Feedback correct={dictationCorrect} expected={exercise.text} explanation={exercise.explanation} />}
+          {typed !== undefined && (
+            <Feedback
+              correct={dictationCorrect}
+              title={
+                !dictationCorrect && isAccentOnlyMismatch(typed, [exercise.text, ...(exercise.alternatives ?? [])])
+                  ? "Almost — check the accents"
+                  : undefined
+              }
+              expected={exercise.text}
+              explanation={exercise.explanation}
+            />
+          )}
         </>
       )}
       {done && (

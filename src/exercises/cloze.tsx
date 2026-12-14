@@ -67,6 +67,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
   const [tiles] = useState(() => (exercise.bank ? shuffled([...gaps.map((g) => g.answers[0]), ...(exercise.distractors ?? [])]) : []));
   const [typed, setTyped] = useState(() => gaps.map(() => ""));
   const [placed, setPlaced] = useState<(number | undefined)[]>(() => gaps.map(() => undefined));
+  const [active, setActive] = useState(0);
   const [checked, setChecked] = useState(false);
 
   const value = (gap: number) => (exercise.bank ? (placed[gap] === undefined ? "" : tiles[placed[gap]!]) : typed[gap]);
@@ -92,12 +93,21 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
   };
 
   const place = (tile: number) => {
-    const empty = placed.indexOf(undefined);
-    if (empty !== -1) setPlaced(placed.map((p, i) => (i === empty ? tile : p)));
+    const target = placed[active] === undefined ? active : placed.indexOf(undefined);
+    if (target === -1) return;
+    const next = placed.map((p, i) => (i === target ? tile : p));
+    setPlaced(next);
+    const after = next.findIndex((p, i) => p === undefined && i > target);
+    setActive(after !== -1 ? after : next.indexOf(undefined) !== -1 ? next.indexOf(undefined) : target);
+  };
+
+  const selectGap = (gap: number) => {
+    if (placed[gap] !== undefined) setPlaced(placed.map((p, i) => (i === gap ? undefined : p)));
+    setActive(gap);
   };
 
   const renderGap = (gap: number) => {
-    const state = checked ? (correct(gap) ? "cloze-good" : "cloze-bad") : "";
+    const state = checked ? (correct(gap) ? "cloze-good" : "cloze-bad") : exercise.bank && gap === active ? "cloze-active" : "";
     const fix = checked && !correct(gap) && <span className="cloze-fix">{gaps[gap].answers[0]}</span>;
     if (exercise.bank) {
       return (
@@ -105,9 +115,9 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
           <button
             type="button"
             className={`cloze-slot ${state}`}
-            disabled={checked || placed[gap] === undefined}
+            disabled={checked}
             aria-label={`Gap ${gap + 1}`}
-            onClick={() => setPlaced(placed.map((p, i) => (i === gap ? undefined : p)))}
+            onClick={() => selectGap(gap)}
           >
             {value(gap) || " "}
           </button>
@@ -121,7 +131,7 @@ function ClozeView({ exercise, onComplete }: ExerciseViewProps<ClozeExercise>) {
           className={`cloze-input ${state}`}
           value={typed[gap]}
           readOnly={checked}
-          size={Math.max(4, ...gaps[gap].answers.map((a) => a.length)) + 1}
+          size={Math.max(4, exercise.hints?.[gap]?.length ?? 0, ...gaps[gap].answers.map((a) => a.length)) + 1}
           autoFocus={gap === 0}
           autoComplete="off"
           autoCapitalize="off"
