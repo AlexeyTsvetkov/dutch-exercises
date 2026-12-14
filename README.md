@@ -6,7 +6,7 @@ read, hear, choose and write, until they are really mine. An agent writes the
 exercise sets as JSON; the app shows them, picks a short daily mix and records
 the results. The A2 exam (January 2027) is one milestone, not the frame.
 
-https://alexeytsvetkov.github.io/dutch-exercises/
+https://alexeytsvetkov.github.io/zendutch/
 
 ## Development
 
