@@ -22,6 +22,8 @@ export interface AttemptExercise {
   /** Time from showing the exercise to the last answer. */
   ms: number;
   items: ItemResult[];
+  /** Words the learner looked up while reading this exercise. */
+  lookups?: string[];
 }
 
 /**
@@ -54,6 +56,7 @@ const attemptExerciseSchema = z.object({
   skill: skillSchema.optional(),
   ms: z.number(),
   items: z.array(itemResultSchema),
+  lookups: z.array(z.string()).optional(),
 });
 
 const attemptSchema = z.object({

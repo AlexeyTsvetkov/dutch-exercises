@@ -156,7 +156,7 @@ export function mixSet(mix: MixItem[]): ExerciseSet {
       ...exercise,
       id: `${set.id}/${exercise.id}`,
       skill: exerciseSkill(set, exercise),
-      source: { setId: set.id, exerciseId: exercise.id },
+      source: { setId: set.id, exerciseId: exercise.id, exam: set.tags.includes("exam") || undefined },
     })),
   };
 }

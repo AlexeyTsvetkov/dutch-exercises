@@ -32,12 +32,19 @@ export function scored(items: ItemResult[]): ItemResult[] {
   return items.filter((item) => item.graded !== false);
 }
 
+export interface CompleteMeta {
+  /** Words the learner hovered/tapped or looked up in a reading passage. */
+  lookups?: string[];
+}
+
 export interface ExerciseViewProps<T> {
   exercise: T;
   /** The URL of the exercise's audio clip, if there is one (see `src/data/audio.ts`). */
   audio?: string;
+  /** True when the exercise belongs to an `exam`-tagged set (word hints start hidden). */
+  exam?: boolean;
   /** Called once, when the learner has answered everything in the exercise. */
-  onComplete(results: ItemResult[]): void;
+  onComplete(results: ItemResult[], meta?: CompleteMeta): void;
 }
 
 /** An exercise type: how its JSON looks, how it is shown, and which Dutch it contains. */

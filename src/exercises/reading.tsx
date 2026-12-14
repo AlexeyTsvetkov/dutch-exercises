@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { z } from "zod";
 import { ChoiceList } from "../components/ChoiceList";
 import { Feedback } from "../components/Feedback";
@@ -40,16 +40,25 @@ const schema = baseExercise
 
 export type ReadingExercise = z.infer<typeof schema>;
 
-function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise>) {
+function ReadingView({ exercise, exam = false, onComplete }: ExerciseViewProps<ReadingExercise>) {
   const [options] = useState(() => exercise.questions.map((q) => shuffled(q.options)));
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const hasGlossary = Boolean(exercise.glossary && Object.keys(exercise.glossary).length > 0);
+  const [hintsShown, setHintsShown] = useState(!exam);
+  const lookupsRef = useRef(new Set<string>());
   const active = exercise.questions.findIndex((q) => answers[q.id] === undefined);
   const finished = active === -1;
+  const showHints = hintsShown || finished;
+
+  const recordLookup = useCallback((word: string) => {
+    lookupsRef.current.add(word);
+  }, []);
 
   const select = (questionId: string, option: string) => {
     const next = { ...answers, [questionId]: option };
     setAnswers(next);
     if (exercise.questions.every((q) => next[q.id] !== undefined)) {
+      const lookups = [...lookupsRef.current];
       onComplete(
         exercise.questions.map(
           (q): ItemResult => ({
@@ -61,29 +70,42 @@ function ReadingView({ exercise, onComplete }: ExerciseViewProps<ReadingExercise
             words: q.words,
           }),
         ),
+        lookups.length ? { lookups } : undefined,
       );
     }
   };
 
   return (
     <>
-      {exercise.timeLimitMinutes && (
-        <p className="instruction">
-          Time <Stopwatch limitMinutes={exercise.timeLimitMinutes} stopped={finished} />
-        </p>
+      {(exercise.timeLimitMinutes || (exam && hasGlossary && !finished)) && (
+        <div className="passage-bar">
+          {exercise.timeLimitMinutes ? (
+            <p className="instruction">
+              Time <Stopwatch limitMinutes={exercise.timeLimitMinutes} stopped={finished} />
+            </p>
+          ) : (
+            <span />
+          )}
+          {exam && hasGlossary && !finished && (
+            <button
+              type="button"
+              className="passage-hints-toggle"
+              aria-pressed={hintsShown}
+              onClick={() => setHintsShown((v) => !v)}
+            >
+              {hintsShown ? "Hide word hints" : "Show word hints"}
+            </button>
+          )}
+        </div>
       )}
-      <Passage label={exercise.label} title={exercise.title} text={exercise.text} />
-      {exercise.glossary && (
-        <dl className="glossary" aria-label="New words">
-          <span className="glossary-label">New words</span>
-          {Object.entries(exercise.glossary).map(([word, meaning]) => (
-            <div key={word}>
-              <dt lang="nl">{word}</dt>
-              <dd>{meaning}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      <Passage
+        label={exercise.label}
+        title={exercise.title}
+        text={exercise.text}
+        glossary={exercise.glossary}
+        showHints={showHints}
+        onLookup={recordLookup}
+      />
       <ol className="questions">
         {exercise.questions.map((q, i) => {
           const selected = answers[q.id];

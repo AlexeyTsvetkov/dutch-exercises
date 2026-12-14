@@ -726,12 +726,145 @@ textarea {
 /* Reading: the text looks like the document it is. */
 
 .passage {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 2px;
   padding: 24px;
   font-size: 18px;
   line-height: 1.65;
+}
+
+.passage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.passage-bar .instruction {
+  margin: 0;
+}
+
+.passage-hints-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.passage-hints-toggle:hover,
+.passage-hints-toggle[aria-pressed="true"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.gloss-word {
+  border-bottom: 1.5px dotted var(--accent);
+  cursor: help;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.gloss-word-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-bottom-style: solid;
+}
+
+.gloss-tooltip,
+.lookup-popover {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  max-width: 260px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+  z-index: 2;
+}
+
+.gloss-tooltip {
+  width: max-content;
+}
+
+.gloss-split {
+  opacity: 0.78;
+  font-style: italic;
+}
+
+.gloss-meaning {
+  display: block;
+  margin-top: 2px;
+}
+
+.lookup-trigger {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 5px 12px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lookup-trigger:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.lookup-popover {
+  min-width: 190px;
+  padding-right: 28px;
+}
+
+.lookup-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.75;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.lookup-close:hover {
+  opacity: 1;
+}
+
+.lookup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.lookup-empty {
+  margin: 0;
+}
+
+.lookup-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .passage p {

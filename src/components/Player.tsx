@@ -3,7 +3,7 @@ import type { Attempt, AttemptExercise } from "../data/attempts";
 import { audioUrl } from "../data/audio";
 import { exerciseSkill, type ExerciseSet } from "../data/sets";
 import { getKind } from "../exercises/registry";
-import type { ItemResult } from "../exercises/types";
+import type { CompleteMeta, ItemResult } from "../exercises/types";
 import { Button } from "./Button";
 import { href } from "../router";
 import { ProgressBar } from "./ProgressBar";
@@ -62,13 +62,21 @@ export function Player({ set, onFinish, onRestart, back = { label: "All exercise
   }
 
   const kind = getKind(exercise.type)!;
-  const complete = (items: ItemResult[]) => {
+  const complete = (items: ItemResult[], meta?: CompleteMeta) => {
     const ms = Date.now() - shownAt.current;
     const withMode = items.map((item) => ({ ...item, mode: item.mode ?? kind.mode }));
     const source = exercise.source;
     const next = [
       ...results,
-      { exerciseId: source?.exerciseId ?? exercise.id, setId: source?.setId, type: exercise.type, skill: exerciseSkill(set, exercise), ms, items: withMode },
+      {
+        exerciseId: source?.exerciseId ?? exercise.id,
+        setId: source?.setId,
+        type: exercise.type,
+        skill: exerciseSkill(set, exercise),
+        ms,
+        items: withMode,
+        ...(meta?.lookups?.length ? { lookups: meta.lookups } : {}),
+      },
     ];
     setResults(next);
     if (next.length === set.exercises.length) {
@@ -93,7 +101,12 @@ export function Player({ set, onFinish, onRestart, back = { label: "All exercise
       </div>
       <section className="exercise" key={`${round}-${exercise.id}`}>
         <span className="exercise-kind">{kind.label}</span>
-        <kind.View exercise={exercise} audio={audioUrl(exercise.source?.setId ?? set.id, exercise.source?.exerciseId ?? exercise.id)} onComplete={complete} />
+        <kind.View
+          exercise={exercise}
+          audio={audioUrl(exercise.source?.setId ?? set.id, exercise.source?.exerciseId ?? exercise.id)}
+          exam={set.tags.includes("exam") || Boolean(exercise.source?.exam)}
+          onComplete={complete}
+        />
       </section>
       {done && (
         <div className="player-actions">
