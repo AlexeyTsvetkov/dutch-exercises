@@ -163,7 +163,7 @@ test("dialogue", async ({ page }) => {
 
 test("listening", async ({ page }) => {
   await page.goto("/#/set/listening-01");
-  await page.getByRole("button", { name: "Luister" }).click();
+  await page.getByRole("button", { name: "Listen" }).click();
   await shot(page, "listening-dictation");
   await page.getByRole("textbox").fill("Ik heb morgen een afspraak bij de huisarts");
   await page.keyboard.press("Enter");
